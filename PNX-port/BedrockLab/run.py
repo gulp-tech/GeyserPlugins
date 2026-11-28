@@ -19,7 +19,10 @@ zone_dir.mkdir()
 (zone_dir / 'config.yml').write_text("enabled: true\ntrigger:\n  commands: ['labmark {player}']\n  as-console: true\n  cooldown-seconds: 1\n  skip-gamemodes: []\n", encoding='utf-8')
 (zone_dir / 'zones.yml').write_text("zones:\n  testzone:\n    world: world\n    dimension: 0\n    min-x: 100\n    min-y: -64\n    min-z: 100\n    max-x: 110\n    max-y: 319\n    max-z: 110\n", encoding='utf-8')
 # Unsigned login is ONLY for the network-namespace-isolated disposable test server.
-(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
+# The bot requests a radius of four chunks. PNX 3.0.6's default initial
+# threshold (56) can exceed that radius, so use a smaller threshold in the
+# disposable test config; this does not change the user's server settings.
+(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nchunk-settings:\n  spawnThreshold: 16\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
 log = work / 'server.log'
 with log.open('wb') as out:

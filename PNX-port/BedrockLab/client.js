@@ -71,6 +71,8 @@ function waitUntil (predicate, label, timeout = 15000) {
 client.on('status', state => print('STATUS', state))
 client.on('resource_packs_info', packet => { packCount = packet.texture_packs?.length || 0; print('RESOURCE_PACKS', { must_accept: packet.must_accept, count: packCount }) })
 for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output']) client.on(name, packet => {
+  // Ambient mob sounds are unrelated and can overwhelm test logs in a real world.
+  if (name === 'play_sound' && packet.name !== 'voidpe:spawn_music') return
   received.push({ name, packet }); print(name, packet)
 })
 client.on('kick', reason => fail('kick: ' + JSON.stringify(reason)))

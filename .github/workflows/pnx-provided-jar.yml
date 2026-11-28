@@ -1,0 +1,87 @@
+name: PNX provided JAR Bedrock lab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PNX-port/BedrockLab/**'
+      - 'PNX-port/VoidNV/**'
+      - 'PNX-port/VoidMusic/**'
+      - 'PNX-port/VoidRtpZone/**'
+      - 'PNX-port/VoidGifts/**'
+      - 'powernukkitx.part*.rar'
+      - '.github/workflows/pnx-provided-jar.yml'
+      - 'PowerNukkitX-beta.zip'
+      - 'VoidMusicPack-v1.0.1.mcpack'
+permissions:
+  contents: read
+jobs:
+  bedrock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify and extract provided multi-volume core
+        run: |
+          set -euo pipefail
+          sha256sum -c <<'HASHES'
+          166a6997fcc6175a2cac251cbcaa8b0c8210e9720981ad000807ab6fbf2bc2cd  powernukkitx.part1.rar
+          d2de119e460d5a99415733f908379e802d31667c65389ac7ec0de9bfd08103b3  powernukkitx.part2.rar
+          38c5d7bf55ce913b7706b2678a848e35f5ed983fc82fe3ad92e34e75f5198b92  powernukkitx.part3.rar
+          345c61d099a4686b19ef00f889f44e861f7a4e61d41530cb99dcc8e1fa7a0fb4  powernukkitx.part4.rar
+          1462f1233f872b63bcf13adcbc1712e0e4641d866351b0e5332f5e36ec8adf44  powernukkitx.part5.rar
+          HASHES
+          git init -q "$RUNNER_TEMP/unrar-src"
+          git -C "$RUNNER_TEMP/unrar-src" fetch --depth=1 https://github.com/pmachapman/unrar.git cacdcb8cbe1813b6151e3f92f2ccec7afe4d6a41
+          git -C "$RUNNER_TEMP/unrar-src" checkout --detach FETCH_HEAD
+          make -C "$RUNNER_TEMP/unrar-src" -j2
+          unrar="$RUNNER_TEMP/unrar-src/unrar"
+          "$unrar" t -p- powernukkitx.part1.rar
+          out="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build"
+          mkdir -p "$out"
+          "$unrar" x -p- -o- powernukkitx.part1.rar "$out/"
+          echo "10822d818c1f2c7d423092a235f3f04bd0eb915b2298b204ed1697d7a0dd9539  $out/powernukkitx.jar" | sha256sum -c -
+      - name: Compile experimental PNX plugins
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pnx-bedrock-build"
+          pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
+          for name in VoidNV VoidMusic VoidRtpZone; do
+            src="PNX-port/$name"; out="$RUNNER_TEMP/pnx-bedrock-build/$name"
+            mkdir -p "$out"
+            javac --release 25 -encoding UTF-8 -cp "$pnx" -d "$out" $(find "$src/src/main/java" -name '*.java' -print)
+            cp -r "$src/src/main/resources/." "$out/"
+            jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/$name.jar" -C "$out" .
+          done
+      - name: Compile experimental VoidGifts foundation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/gifts"
+          javac --release 25 -encoding UTF-8 -cp "$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar" -d "$RUNNER_TEMP/pnx-bedrock-build/gifts" $(find PNX-port/VoidGifts/src/main/java -name '*.java' -print)
+      - name: Build test-only teleport fixture
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pnx-bedrock-build/probe"
+          mkdir -p "$out"
+          javac --release 25 -encoding UTF-8 -cp "$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar" -d "$out" PNX-port/BedrockLab/probe/LabProbe.java
+          cp PNX-port/BedrockLab/probe/plugin.yml "$out/"
+          jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/BedrockLabProbe.jar" -C "$out" .
+      - name: Build isolated offline-discovery test shim
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pnx-bedrock-build/agent-classes"
+          mkdir -p "$out"
+          javac --release 25 -d "$out" PNX-port/BedrockLab/agent/OfflineDiscoveryAgent.java
+          printf 'Premain-Class: ru.voidpe.bedrocklab.OfflineDiscoveryAgent\n' > "$RUNNER_TEMP/pnx-bedrock-build/agent.mf"
+          jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/offline-discovery-agent.jar" --manifest "$RUNNER_TEMP/pnx-bedrock-build/agent.mf" -C "$out" .
+      - name: Install protocol bot dependencies
+        working-directory: PNX-port/BedrockLab
+        run: npm install --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Run server and bot in a loopback-only network namespace
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/run.py

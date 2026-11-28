@@ -1,6 +1,8 @@
 package ru.voidpe.pnx.music;
 
 import org.powernukkitx.Player;
+import org.powernukkitx.Server;
+import org.cloudburstmc.protocol.bedrock.packet.StopSoundPacket;
 import org.powernukkitx.command.Command;
 import org.powernukkitx.command.CommandSender;
 import org.powernukkitx.event.EventPriority;
@@ -85,8 +87,12 @@ public final class VoidMusic extends PluginBase implements Listener {
 
     private void stopSound(Player player, String soundName) {
         Level level = player.getLevel();
-        if (level != null && player.isOnline() && soundName != null && !soundName.isEmpty())
-            level.stopSound(player.getPosition(), soundName, player);
+        if (level != null && player.isOnline() && soundName != null && !soundName.isEmpty()) {
+            StopSoundPacket packet = new StopSoundPacket();
+            packet.setSoundName(soundName);
+            packet.setStopAllSounds(false);
+            Server.broadcastPacket(new Player[]{player}, packet);
+        }
     }
 
     private void startFor(Player player) {
