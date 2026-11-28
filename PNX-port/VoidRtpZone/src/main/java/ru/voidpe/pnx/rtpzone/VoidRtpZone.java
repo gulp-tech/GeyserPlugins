@@ -7,11 +7,8 @@ import org.powernukkitx.command.CommandSender;
 import org.powernukkitx.event.EventPriority;
 import org.powernukkitx.event.Listener;
 import org.powernukkitx.event.block.BlockBreakEvent;
-import org.powernukkitx.event.entity.EntityLevelChangeEvent;
 import org.powernukkitx.event.player.PlayerInteractEvent;
-import org.powernukkitx.event.player.PlayerMoveEvent;
 import org.powernukkitx.event.player.PlayerQuitEvent;
-import org.powernukkitx.event.player.PlayerTeleportEvent;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.plugin.PluginBase;
@@ -23,6 +20,7 @@ public final class VoidRtpZone extends PluginBase implements Listener {
     private final Map<String, Zone> zones = new LinkedHashMap<>();
     private final Map<UUID, Point[]> selections = new HashMap<>();
     private final EntryTracker tracker = new EntryTracker();
+    private final PositionMonitor positions = new PositionMonitor();
     private ZoneStore store;
     private record Point(String world, int dimension, int x, int y, int z) {}
 
@@ -34,10 +32,10 @@ public final class VoidRtpZone extends PluginBase implements Listener {
         var pm = getServer().getPluginManager();
         pm.registerEvent(PlayerInteractEvent.class, this, EventPriority.LOW, (l,e) -> ((VoidRtpZone) l).interact((PlayerInteractEvent)e), this, true);
         pm.registerEvent(BlockBreakEvent.class, this, EventPriority.LOW, (l,e) -> ((VoidRtpZone) l).breakBlock((BlockBreakEvent)e), this, true);
-        pm.registerEvent(PlayerMoveEvent.class, this, EventPriority.MONITOR, (l,e) -> ((VoidRtpZone) l).move((PlayerMoveEvent)e), this, true);
         pm.registerEvent(PlayerQuitEvent.class, this, EventPriority.NORMAL, (l,e) -> ((VoidRtpZone) l).quit((PlayerQuitEvent)e), this);
-        pm.registerEvent(PlayerTeleportEvent.class, this, EventPriority.MONITOR, (l,e) -> ((VoidRtpZone) l).teleport((PlayerTeleportEvent)e), this, true);
-        pm.registerEvent(EntityLevelChangeEvent.class, this, EventPriority.MONITOR, (l,e) -> { if (((EntityLevelChangeEvent)e).getEntity() instanceof Player p) ((VoidRtpZone) l).tracker.leave(p.getUniqueId()); }, this, true);
+        // Observe committed positions on the main thread. PNX teleport events are
+        // pre-commit, may fail later, and are absent for a null teleport cause.
+        getServer().getScheduler().scheduleRepeatingTask(this, this::observePlayers, 1);
         getLogger().info("VoidRtpZone включён, зон: " + zones.size());
     }
     private Item wand() {
@@ -71,11 +69,19 @@ public final class VoidRtpZone extends PluginBase implements Listener {
         }
         return false;
     }
-    private void move(PlayerMoveEvent event) {
-        Player p = event.getPlayer(); UUID id = p.getUniqueId();
-        Location from = event.getFrom(), to = event.getTo();
-        if (from == null || to == null || to.getLevel() == null || !getConfig().getBoolean("enabled", true)) { tracker.leave(id); return; }
-        if (from.getLevel() == to.getLevel() && from.getFloorX() == to.getFloorX() && from.getFloorY() == to.getFloorY() && from.getFloorZ() == to.getFloorZ()) return;
+    private void observePlayers() {
+        for (Player player : getServer().getOnlinePlayers().values()) {
+            if (!player.isOnline()) continue;
+            Location to = player.getLocation(); UUID id = player.getUniqueId();
+            if (to == null || to.getLevel() == null) { positions.forget(id); tracker.leave(id); continue; }
+            var position = new PositionMonitor.BlockPosition(to.getLevel().getFolderName(), to.getLevel().getDimension(), to.getFloorX(), to.getFloorY(), to.getFloorZ());
+            boolean moved = positions.changed(id, position);
+            if (!getConfig().getBoolean("enabled", true)) { tracker.leave(id); continue; }
+            if (moved) processPosition(player, to);
+        }
+    }
+    private void processPosition(Player p, Location to) {
+        UUID id = p.getUniqueId();
         boolean within = inZone(to);
         long seconds = Math.max(0, getConfig().getLong("trigger.cooldown-seconds", 10));
         long cooldown = seconds > Long.MAX_VALUE / 1000 ? Long.MAX_VALUE : seconds * 1000;
@@ -91,12 +97,7 @@ public final class VoidRtpZone extends PluginBase implements Listener {
         String world = location.getLevel().getFolderName();
         return zones.values().stream().anyMatch(z -> z.world().equals(world) && z.dimension() == location.getLevel().getDimension() && z.contains(location.getFloorX(),location.getFloorY(),location.getFloorZ()));
     }
-    // PNX teleports are not PlayerMoveEvents. A teleport out must reset the entry
-    // state even if the player never walks at the destination before returning.
-    private void teleport(PlayerTeleportEvent event) {
-        if (!inZone(event.getTo())) tracker.leave(event.getPlayer().getUniqueId());
-    }
-    private void quit(PlayerQuitEvent e) { UUID id = e.getPlayer().getUniqueId(); selections.remove(id); tracker.forget(id); }
+    private void quit(PlayerQuitEvent e) { UUID id = e.getPlayer().getUniqueId(); selections.remove(id); positions.forget(id); tracker.forget(id); }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!sender.hasPermission("voidrtpzone.admin")) { message(sender, "admin-only"); return true; }
