@@ -10,7 +10,7 @@ for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
     shutil.copy(runner / 'pnx-bedrock-build' / (name + '.jar'), work / 'plugins')
 shutil.copy(root / 'VoidMusicPack-v1.0.1.mcpack', work / 'resource_packs' / 'VoidMusicPack.mcpack')
 # Offline authentication is ONLY for this disposable loopback server.
-(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\n', encoding='utf-8')
+(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  nethernet:\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
 log = work / 'server.log'
 with log.open('wb') as out:

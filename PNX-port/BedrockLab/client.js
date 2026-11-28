@@ -1,9 +1,39 @@
 // Test-only unsigned bot. Only connect to the isolated loopback CI server.
 const bedrock = require('bedrock-protocol')
 const assert = require('node:assert/strict')
-const client = bedrock.createClient({
+// PNX 1.26.60 uses HTTP signalling + WebRTC, not RakNet. This bridge
+// supplies the missing local HTTP signalling transport to node-nethernet.
+const client = new bedrock.Client({
   host: '127.0.0.1', port: 19198, version: '1.26.60', offline: true,
-  username: 'ArenaTestBot', skipPing: true, raknetBackend: 'jsp-raknet', useRaknetWorkers: false
+  username: 'ArenaTestBot', transport: 'nethernet', nethernet: { networkId: 1n, signalling: 'lan' },
+  delayedInit: true, connectTimeout: 30000
+})
+client.once('connect_allowed', () => {
+  const transport = client.connection.nethernet
+  transport.signalHandler = signal => {
+    if (signal.type !== 'CONNECTREQUEST') return // SDP already contains gathered ICE candidates.
+    fetch('http://127.0.0.1:19198/v1/join/' + transport.networkId.toString(), {
+      method: 'POST', headers: { 'content-type': 'application/sdp', accept: 'application/sdp' },
+      body: signal.data, signal: AbortSignal.timeout(25000)
+    }).then(async response => {
+      const answer = await response.text()
+      if (!response.ok || !answer.startsWith('v=')) throw new Error('HTTP signalling ' + response.status + ': ' + answer.slice(0, 500))
+      transport.handleSignal({ type: 'CONNECTRESPONSE', connectionId: signal.connectionId, networkId: 1n, data: answer })
+    }).catch(error => fail('HTTP signalling: ' + error.stack))
+  }
+  client.connect()
+})
+client.on('network_stack_latency', packet => {
+  if (packet.needs_response) client.queue('network_stack_latency', { timestamp: packet.timestamp, needs_response: false })
+})
+const packsComplete = () => client.write('resource_pack_client_response', {
+  response_status: 'completed', response_status_name: 'resourcepackstackfinished', resourcepackids: []
+})
+client.once('resource_packs_info', () => {
+  packsComplete()
+  client.once('resource_pack_stack', packsComplete)
+  client.queue('client_cache_status', { enabled: false })
+  setTimeout(() => client.queue('request_chunk_radius', { chunk_radius: 4 }), 500)
 })
 let finished = false
 const received = []
@@ -53,3 +83,5 @@ client.once('spawn', async () => {
   } catch (e) { fail(e.stack) }
 })
 setTimeout(() => fail('overall timeout'), 90000).unref()
+
+client.init()
