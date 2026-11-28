@@ -44,6 +44,14 @@ jobs:
             cp -r "$src/src/main/resources/." "$out/"
             jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/$name.jar" -C "$out" .
           done
+      - name: Build isolated offline-discovery test shim
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pnx-bedrock-build/agent-classes"
+          mkdir -p "$out"
+          javac --release 25 -d "$out" PNX-port/BedrockLab/agent/OfflineDiscoveryAgent.java
+          printf 'Premain-Class: ru.voidpe.bedrocklab.OfflineDiscoveryAgent\n' > "$RUNNER_TEMP/pnx-bedrock-build/agent.mf"
+          jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/offline-discovery-agent.jar" --manifest "$RUNNER_TEMP/pnx-bedrock-build/agent.mf" -C "$out" .
       - name: Install protocol bot dependencies
         working-directory: PNX-port/BedrockLab
         run: npm install --omit=optional --ignore-scripts --no-audit --no-fund

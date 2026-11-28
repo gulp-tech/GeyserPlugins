@@ -19,7 +19,7 @@ shutil.copy(root / 'VoidMusicPack-v1.0.1.mcpack', work / 'resource_packs' / 'Voi
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
 log = work / 'server.log'
 with log.open('wb') as out:
-    p = subprocess.Popen(['java','-Xmx2g','-DdisableSentry=true','-jar',str(jar),'--disable-ansi','--skip-setup','--accept-license','--language=eng','--port=19198'], cwd=work, stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT)
+    p = subprocess.Popen(['java','-Xmx2g','-DdisableSentry=true','-javaagent:'+str(runner/'pnx-bedrock-build/offline-discovery-agent.jar'),'-jar',str(jar),'--disable-ansi','--skip-setup','--accept-license','--language=eng','--port=19198'], cwd=work, stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT)
     try:
         deadline = time.monotonic() + 180
         while time.monotonic() < deadline:
@@ -28,6 +28,7 @@ with log.open('wb') as out:
             if 'For help, type' in text: break
             time.sleep(1)
         else: raise RuntimeError('PNX startup timed out')
+        if 'BEDROCK_LAB_OFFLINE_DISCOVERY_STUB_ACTIVE' not in text: raise RuntimeError('offline test shim not active')
         for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
             if 'Enabling ' + name not in text or 'Disabling ' + name in text: raise RuntimeError(name + ' failed to enable')
         client = subprocess.run(['node',str(root/'PNX-port/BedrockLab/client.js')], cwd=root/'PNX-port/BedrockLab', capture_output=True, text=True, timeout=110)
