@@ -1,0 +1,7 @@
+{
+  "name": "voidpe-pnx-bedrock-lab",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Disposable local-only Bedrock protocol bot for PNX compatibility tests",
+  "dependencies": { "bedrock-protocol": "3.61.0" }
+}

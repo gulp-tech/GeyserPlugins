@@ -1,0 +1,43 @@
+"""Disposable local-only PNX process + unsigned Bedrock-protocol client, for CI."""
+import os, pathlib, shutil, subprocess, sys, time
+
+runner = pathlib.Path(os.environ['RUNNER_TEMP'])
+root = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+work = runner / 'pnx-bedrock-lab'
+(work / 'plugins').mkdir(parents=True, exist_ok=True)
+(work / 'resource_packs').mkdir(exist_ok=True)
+for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
+    shutil.copy(runner / 'pnx-bedrock-build' / (name + '.jar'), work / 'plugins')
+shutil.copy(root / 'VoidMusicPack-v1.0.1.mcpack', work / 'resource_packs' / 'VoidMusicPack.mcpack')
+# Offline authentication is ONLY for this disposable loopback server.
+(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\n', encoding='utf-8')
+jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
+log = work / 'server.log'
+with log.open('wb') as out:
+    p = subprocess.Popen(['java','-Xmx2g','-DdisableSentry=true','-jar',str(jar),'--disable-ansi','--skip-setup','--accept-license','--language=eng','--port=19198'], cwd=work, stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT)
+    try:
+        deadline = time.monotonic() + 180
+        while time.monotonic() < deadline:
+            text = log.read_text(encoding='utf-8', errors='replace')
+            if p.poll() is not None: raise RuntimeError('PNX exited during startup')
+            if 'For help, type' in text: break
+            time.sleep(1)
+        else: raise RuntimeError('PNX startup timed out')
+        for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
+            if 'Enabling ' + name not in text or 'Disabling ' + name in text: raise RuntimeError(name + ' failed to enable')
+        client = subprocess.run(['node',str(root/'PNX-port/BedrockLab/client.js')], cwd=root/'PNX-port/BedrockLab', capture_output=True, text=True, timeout=110)
+        print('--- Bedrock bot ---\n' + client.stdout + client.stderr)
+        if client.returncode != 0 or 'BEDROCK_LAB_PASS' not in client.stdout: raise RuntimeError('Bedrock bot test failed: '+(client.stdout+client.stderr)[-5000:])
+        p.stdin.write(b'stop\n'); p.stdin.flush(); p.wait(timeout=45)
+        if p.returncode: raise RuntimeError('PNX exit code ' + str(p.returncode))
+        print('Bedrock lab passed')
+    except BaseException as exc:
+        if p.poll() is None:
+            p.terminate()
+            try: p.wait(timeout=15)
+            except subprocess.TimeoutExpired: p.kill(); p.wait()
+        tail = log.read_text(encoding='utf-8',errors='replace')[-18000:]
+        print('--- PNX log ---\n' + tail, file=sys.stderr)
+        message = (str(exc)+'\n'+tail[-5000:]).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+        print('::error::'+message)
+        raise
