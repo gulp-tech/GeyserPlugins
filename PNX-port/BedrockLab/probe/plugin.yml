@@ -1,0 +1,17 @@
+name: BedrockLabProbe
+version: '0.0.1'
+main: ru.voidpe.bedrocklab.LabProbe
+api: ['3.0.0']
+description: 'Isolated CI-only test fixture. Never install on a real server.'
+commands:
+  labtp:
+    description: 'Test-only teleport controls'
+    permission: bedrocklab.test
+  labmark:
+    description: 'Test-only zone marker'
+    permission: bedrocklab.console
+permissions:
+  bedrocklab.test:
+    default: true
+  bedrocklab.console:
+    default: op

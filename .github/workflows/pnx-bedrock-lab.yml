@@ -44,6 +44,14 @@ jobs:
             cp -r "$src/src/main/resources/." "$out/"
             jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/$name.jar" -C "$out" .
           done
+      - name: Build test-only teleport fixture
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pnx-bedrock-build/probe"
+          mkdir -p "$out"
+          javac --release 25 -encoding UTF-8 -cp "$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar" -d "$out" PNX-port/BedrockLab/probe/LabProbe.java
+          cp PNX-port/BedrockLab/probe/plugin.yml "$out/"
+          jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/BedrockLabProbe.jar" -C "$out" .
       - name: Build isolated offline-discovery test shim
         run: |
           set -euo pipefail

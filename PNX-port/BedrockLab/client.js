@@ -91,8 +91,30 @@ client.once('spawn', async () => {
     sendCommand('/vmusic stop')
     await waitUntil(() => received.slice(prior).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stop packet')
     assert.ok(!received.some(x => x.name === 'stop_sound' && x.packet.stop_all), 'plugin must not stop all sounds')
+    const zoneCount = () => received.filter(x => x.name === 'text' && JSON.stringify(x.packet).includes('LAB_ZONE_ArenaTestBot')).length
+    const tp = async (action, expected) => {
+      const after = received.length
+      sendCommand('/labtp ' + action)
+      await waitUntil(() => received.slice(after).some(x => x.name === 'text' && (x.packet.message || '').includes('LAB_TP_' + action + '_' + expected)), 'test teleport ' + action)
+    }
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
+    assert.equal(zoneCount(), 0, 'zone must not trigger on spawn')
+    await tp('cancel', 'REJECTED')
+    await pause(700)
+    assert.equal(zoneCount(), 0, 'cancelled teleport must not trigger the zone')
+    await tp('inside', 'OK')
+    await waitUntil(() => zoneCount() === 1, 'zone trigger after teleport')
+    await tp('inside', 'OK')
+    await pause(1200)
+    assert.equal(zoneCount(), 1, 'remaining inside must not trigger again')
+    await tp('nulloutside', 'OK')
+    await pause(500) // Let the main-thread observer see the exit.
+    await tp('nullinside', 'OK')
+    await waitUntil(() => zoneCount() === 2, 'zone re-entry after null-cause teleport')
+    await pause(700)
+    assert.equal(zoneCount(), 2, 'zone should not repeat while idle')
     finished = true
-    console.log('BEDROCK_LAB_PASS spawn, pack announcement, NV effect and repeat, music play/stop packets')
+    console.log('BEDROCK_LAB_PASS spawn, pack announcement, NV effect and repeat, music play/stop packets, zone teleport and cancellation')
     client.close()
     setTimeout(() => process.exit(0), 250)
   } catch (e) { fail(e.stack) }

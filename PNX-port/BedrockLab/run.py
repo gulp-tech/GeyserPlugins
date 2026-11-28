@@ -11,9 +11,13 @@ root = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
 work = runner / 'pnx-bedrock-lab'
 (work / 'plugins').mkdir(parents=True, exist_ok=True)
 (work / 'resource_packs').mkdir(exist_ok=True)
-for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
+for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone', 'BedrockLabProbe'):
     shutil.copy(runner / 'pnx-bedrock-build' / (name + '.jar'), work / 'plugins')
 shutil.copy(root / 'VoidMusicPack-v1.0.1.mcpack', work / 'resource_packs' / 'VoidMusicPack.mcpack')
+zone_dir = work / 'plugins' / 'VoidRtpZone'
+zone_dir.mkdir()
+(zone_dir / 'config.yml').write_text("enabled: true\ntrigger:\n  commands: ['labmark {player}']\n  as-console: true\n  cooldown-seconds: 1\n  skip-gamemodes: []\n", encoding='utf-8')
+(zone_dir / 'zones.yml').write_text("zones:\n  testzone:\n    world: world\n    dimension: 0\n    min-x: 100\n    min-y: -64\n    min-z: 100\n    max-x: 110\n    max-y: 319\n    max-z: 110\n", encoding='utf-8')
 # Unsigned login is ONLY for the network-namespace-isolated disposable test server.
 (work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
@@ -29,7 +33,7 @@ with log.open('wb') as out:
             time.sleep(1)
         else: raise RuntimeError('PNX startup timed out')
         if 'BEDROCK_LAB_OFFLINE_DISCOVERY_STUB_ACTIVE' not in text: raise RuntimeError('offline test shim not active')
-        for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
+        for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone', 'BedrockLabProbe'):
             if 'Enabling ' + name not in text or 'Disabling ' + name in text: raise RuntimeError(name + ' failed to enable')
         client = subprocess.run(['node',str(root/'PNX-port/BedrockLab/client.js')], cwd=root/'PNX-port/BedrockLab', capture_output=True, text=True, timeout=110)
         print('--- Bedrock bot ---\n' + client.stdout + client.stderr)
