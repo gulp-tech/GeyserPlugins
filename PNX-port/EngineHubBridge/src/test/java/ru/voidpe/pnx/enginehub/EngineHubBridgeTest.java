@@ -79,6 +79,20 @@ public final class EngineHubBridgeTest {
         check(protection.testBuild(overworld, inside, null) == PnxProtectionQuery.Decision.UNAVAILABLE, "missing identity fails closed");
         PnxRegionSubject brokenGroups = new PnxRegionSubject(UUID.randomUUID(), group -> { throw new IllegalStateException("group provider unavailable"); });
         check(protection.testBuild(overworld, inside, brokenGroups) == PnxProtectionQuery.Decision.UNAVAILABLE, "group errors fail closed");
+        // VoidItems: exception region wins over the banned world, with no
+        // permissive fallback when a configured region manager is unavailable.
+        PnxVoidItemsRegionPolicy itemPolicy = new PnxVoidItemsRegionPolicy(adapter, List.of("world"), List.of("spawn"), List.of("arena"));
+        check(itemPolicy.check(overworld, new Vector3(1, 1, 1)) == PnxVoidItemsRegionPolicy.Decision.ALLOW, "allowed exception region");
+        check(itemPolicy.check(overworld, new Vector3(-1, 1, -1)) == PnxVoidItemsRegionPolicy.Decision.DENY, "banned world");
+        check(itemPolicy.check(nether, new Vector3(1, 1, 1)) == PnxVoidItemsRegionPolicy.Decision.DENY, "no region exception in other dimension");
+        check(itemPolicy.check(new PnxWorldKey("missing", 0), inside) == PnxVoidItemsRegionPolicy.Decision.UNAVAILABLE, "missing WG fails closed for items");
+        PnxVoidItemsRegionPolicy regionOnly = new PnxVoidItemsRegionPolicy(adapter, List.of(), List.of("spawn"), List.of());
+        check(regionOnly.check(overworld, new Vector3(0, 1, 0)) == PnxVoidItemsRegionPolicy.Decision.DENY, "banned region");
+        check(regionOnly.check(overworld, new Vector3(100, 1, 100)) == PnxVoidItemsRegionPolicy.Decision.ALLOW, "outside banned region");
+        check(regionOnly.check(new PnxWorldKey("missing", 0), inside) == PnxVoidItemsRegionPolicy.Decision.UNAVAILABLE, "missing WG banned regions fail closed");
+        PnxVoidItemsRegionPolicy worldOnly = new PnxVoidItemsRegionPolicy(adapter, List.of("world"), List.of(), List.of());
+        check(worldOnly.check(new PnxWorldKey("allowed", 0), inside) == PnxVoidItemsRegionPolicy.Decision.ALLOW, "no WG needed when no regions configured");
+        check(worldOnly.check(overworld, new Vector3(Double.NaN, 1, 0)) == PnxVoidItemsRegionPolicy.Decision.UNAVAILABLE, "invalid point denied");
         System.out.println("EngineHubBridgeTest passed");
     }
     private static void check(boolean ok, String name) { if (!ok) throw new AssertionError(name); }
