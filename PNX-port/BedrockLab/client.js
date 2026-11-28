@@ -21,6 +21,9 @@ client.once('connect_allowed', () => {
       transport.handleSignal({ type: 'CONNECTRESPONSE', connectionId: signal.connectionId, networkId: 1n, data: answer })
     }).catch(error => fail('HTTP signalling: ' + error.stack))
   }
+  // Offline token normally gets created only after transport establishment,
+  // but the PNX HTTP signalling endpoint needs its signed identity in the offer.
+  client.once('session', () => client.createClientChain(null, true))
   client.connect()
 })
 client.on('network_stack_latency', packet => {
