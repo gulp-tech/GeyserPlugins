@@ -39,6 +39,7 @@ client.once('resource_packs_info', () => {
   setTimeout(() => client.queue('request_chunk_radius', { chunk_radius: 4 }), 500)
 })
 let finished = false
+let packCount = 0
 const received = []
 const print = (name, value) => console.log(name, JSON.stringify(value, (_, v) => typeof v === 'bigint' ? v.toString() : v))
 function fail (why) {
@@ -62,7 +63,7 @@ function waitUntil (predicate, label, timeout = 15000) {
   })
 }
 client.on('status', state => print('STATUS', state))
-client.on('resource_packs_info', packet => print('RESOURCE_PACKS', { must_accept: packet.must_accept, count: packet.texture_packs?.length }))
+client.on('resource_packs_info', packet => { packCount = packet.texture_packs?.length || 0; print('RESOURCE_PACKS', { must_accept: packet.must_accept, count: packCount }) })
 for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output']) client.on(name, packet => {
   received.push({ name, packet }); print(name, packet)
 })
@@ -72,15 +73,20 @@ client.on('close', () => { if (!finished) fail('unexpected close') })
 client.once('spawn', async () => {
   try {
     console.log('BEDROCK_SPAWNED')
+    assert.ok(packCount >= 1, 'server did not advertise resource pack')
     await waitUntil(() => received.some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music packet on join', 30000)
     sendCommand('/nv')
     await waitUntil(() => received.some(x => x.name === 'mob_effect' && x.packet.effect_id === 16 && x.packet.event_id === 'add'), 'night vision add packet')
+    const afterEffect = received.length
+    sendCommand('/nv')
+    await waitUntil(() => received.slice(afterEffect).some(x => x.name === 'text' && (x.packet.message || '').includes('уже включено')), 'duplicate NV response')
+    assert.ok(!received.slice(afterEffect).some(x => x.name === 'mob_effect' && x.packet.effect_id === 16 && x.packet.event_id === 'add'), 'duplicate NV application')
     const prior = received.length
     sendCommand('/vmusic stop')
     await waitUntil(() => received.slice(prior).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stop packet')
     assert.ok(!received.some(x => x.name === 'stop_sound' && x.packet.stop_all), 'plugin must not stop all sounds')
     finished = true
-    console.log('BEDROCK_LAB_PASS spawn, NV effect, music play/stop packets')
+    console.log('BEDROCK_LAB_PASS spawn, pack announcement, NV effect and repeat, music play/stop packets')
     client.close()
     setTimeout(() => process.exit(0), 250)
   } catch (e) { fail(e.stack) }
