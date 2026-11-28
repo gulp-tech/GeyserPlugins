@@ -6,6 +6,7 @@ on:
       - 'PNX-port/EngineHubBridge/**'
       - '.github/workflows/pnx-enginehub.yml'
       - 'PowerNukkitX-beta.zip'
+      - 'powernukkitx.part*.rar'
       - 'WorldEdit-version-7.4.x.zip'
       - 'WorldGuard-version-7.0.x.zip'
 permissions:
@@ -28,6 +29,17 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon --max-workers=2 shadowJar -x test -x generateGitProperties 2>&1 | tee "$RUNNER_TEMP/pnx-enginehub-build.log"
           test -f build/powernukkitx.jar
+      - name: Extract and verify provided PNX 3.0.6 JAR
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/enginehub-unrar"
+          git -C "$RUNNER_TEMP/enginehub-unrar" fetch --depth=1 https://github.com/pmachapman/unrar.git cacdcb8cbe1813b6151e3f92f2ccec7afe4d6a41
+          git -C "$RUNNER_TEMP/enginehub-unrar" checkout --detach FETCH_HEAD
+          make -C "$RUNNER_TEMP/enginehub-unrar" -j2
+          mkdir -p "$RUNNER_TEMP/enginehub/provided"
+          "$RUNNER_TEMP/enginehub-unrar/unrar" t -p- powernukkitx.part1.rar
+          "$RUNNER_TEMP/enginehub-unrar/unrar" x -p- -o- powernukkitx.part1.rar "$RUNNER_TEMP/enginehub/provided/"
+          echo "10822d818c1f2c7d423092a235f3f04bd0eb915b2298b204ed1697d7a0dd9539  $RUNNER_TEMP/enginehub/provided/powernukkitx.jar" | sha256sum -c -
       - name: Compile uploaded WorldGuard core using uploaded WorldEdit core
         run: |
           set -euo pipefail
@@ -69,11 +81,14 @@ jobs:
         run: |
           set -euo pipefail
           src=PNX-port/EngineHubBridge
-          mkdir -p "$RUNNER_TEMP/enginehub-bridge/classes" "$RUNNER_TEMP/enginehub-bridge/test"
-          cp="$(cat "$RUNNER_TEMP/wg-classpath.txt"):$RUNNER_TEMP/enginehub/PowerNukkitX-beta/build/powernukkitx.jar"
-          javac --release 25 -encoding UTF-8 -cp "$cp" -d "$RUNNER_TEMP/enginehub-bridge/classes" $(find "$src/src/main/java" -name '*.java' -print) 2>&1 | tee "$RUNNER_TEMP/bridge-compile.log"
-          javac --release 25 -encoding UTF-8 -cp "$cp:$RUNNER_TEMP/enginehub-bridge/classes" -d "$RUNNER_TEMP/enginehub-bridge/test" $(find "$src/src/test/java" -name '*.java' -print) 2>&1 | tee -a "$RUNNER_TEMP/bridge-compile.log"
-          java -cp "$cp:$RUNNER_TEMP/enginehub-bridge/classes:$RUNNER_TEMP/enginehub-bridge/test" ru.voidpe.pnx.enginehub.EngineHubBridgeTest 2>&1 | tee "$RUNNER_TEMP/bridge-test.log"
+          for core in "$RUNNER_TEMP/enginehub/PowerNukkitX-beta/build/powernukkitx.jar" "$RUNNER_TEMP/enginehub/provided/powernukkitx.jar"; do
+            rm -rf "$RUNNER_TEMP/enginehub-bridge/classes" "$RUNNER_TEMP/enginehub-bridge/test"
+            mkdir -p "$RUNNER_TEMP/enginehub-bridge/classes" "$RUNNER_TEMP/enginehub-bridge/test"
+            cp="$(cat "$RUNNER_TEMP/wg-classpath.txt"):$core"
+            javac --release 25 -encoding UTF-8 -cp "$cp" -d "$RUNNER_TEMP/enginehub-bridge/classes" $(find "$src/src/main/java" -name '*.java' -print) 2>&1 | tee -a "$RUNNER_TEMP/bridge-compile.log"
+            javac --release 25 -encoding UTF-8 -cp "$cp:$RUNNER_TEMP/enginehub-bridge/classes" -d "$RUNNER_TEMP/enginehub-bridge/test" $(find "$src/src/test/java" -name '*.java' -print) 2>&1 | tee -a "$RUNNER_TEMP/bridge-compile.log"
+            java -cp "$cp:$RUNNER_TEMP/enginehub-bridge/classes:$RUNNER_TEMP/enginehub-bridge/test" ru.voidpe.pnx.enginehub.EngineHubBridgeTest 2>&1 | tee -a "$RUNNER_TEMP/bridge-test.log"
+          done
       - name: Expose failure summary
         if: failure()
         run: python3 PNX-port/EngineHubBridge/tools/error_annotation.py "$RUNNER_TEMP/worldedit-build.log" "$RUNNER_TEMP/worldguard-build.log" "$RUNNER_TEMP/bridge-compile.log" "$RUNNER_TEMP/bridge-test.log"
