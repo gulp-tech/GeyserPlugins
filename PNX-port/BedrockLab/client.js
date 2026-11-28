@@ -10,6 +10,12 @@ const client = new bedrock.Client({
 })
 client.once('connect_allowed', () => {
   const transport = client.connection.nethernet
+  // Werift deliberately excludes loopback by default. The entire process runs
+  // inside a loopback-only network namespace; advertise 127.0.0.1 explicitly.
+  const BasePeer = transport.webrtc.RTCPeerConnection
+  transport.webrtc = { ...transport.webrtc, RTCPeerConnection: class extends BasePeer {
+    constructor (config) { super({ ...config, iceAdditionalHostAddresses: ['127.0.0.1'], iceUseIpv6: false }) }
+  } }
   transport.signalHandler = signal => {
     if (signal.type !== 'CONNECTREQUEST') return // SDP already contains gathered ICE candidates.
     fetch('http://127.0.0.1:19198/v1/join/' + transport.networkId.toString(), {

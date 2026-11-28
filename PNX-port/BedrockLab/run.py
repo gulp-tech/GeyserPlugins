@@ -1,6 +1,11 @@
 """Disposable local-only PNX process + unsigned Bedrock-protocol client, for CI."""
 import os, pathlib, shutil, subprocess, sys, time
 
+# Refuse to start a server if isolation is absent, even when called directly.
+links = subprocess.check_output(['ip', '-o', 'link', 'show'], text=True)
+names = [line.split(':', 2)[1].strip().split('@')[0] for line in links.splitlines()]
+if names != ['lo'] or subprocess.check_output(['ip', '-4', 'route', 'show'], text=True).strip():
+    raise SystemExit('Refusing to start: expected loopback-only network namespace without routes')
 runner = pathlib.Path(os.environ['RUNNER_TEMP'])
 root = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
 work = runner / 'pnx-bedrock-lab'
@@ -9,8 +14,8 @@ work = runner / 'pnx-bedrock-lab'
 for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone'):
     shutil.copy(runner / 'pnx-bedrock-build' / (name + '.jar'), work / 'plugins')
 shutil.copy(root / 'VoidMusicPack-v1.0.1.mcpack', work / 'resource_packs' / 'VoidMusicPack.mcpack')
-# Offline authentication is ONLY for this disposable loopback server.
-(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  nethernet:\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
+# Unsigned login is ONLY for the network-namespace-isolated disposable test server.
+(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
 log = work / 'server.log'
 with log.open('wb') as out:
