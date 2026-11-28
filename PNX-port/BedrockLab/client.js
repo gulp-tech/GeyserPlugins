@@ -50,7 +50,7 @@ function fail (why) {
 }
 function sendCommand (command) {
   print('COMMAND', command)
-  client.queue('command_request', { command, origin: { type: 'player', uuid: client.profile.uuid, request_id: '', player_entity_id: 0n }, internal: false, version: '1' })
+  client.queue('command_request', { command, origin: { type: 'player', uuid: client.profile.uuid, request_id: '', player_entity_id: 0n }, internal: false, version: 'Latest' })
 }
 function waitUntil (predicate, label, timeout = 15000) {
   return new Promise((resolve, reject) => {
