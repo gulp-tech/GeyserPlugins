@@ -1,11 +1,13 @@
 // Test-only unsigned bot. Only connect to the isolated loopback CI server.
 const bedrock = require('bedrock-protocol')
 const assert = require('node:assert/strict')
+const username = process.env.BEDROCK_LAB_USERNAME || 'ArenaTestBot'
+if (!/^ArenaTestBot[0-9]*$/.test(username)) throw new Error('Invalid test bot username')
 // PNX 1.26.60 uses HTTP signalling + WebRTC, not RakNet. This bridge
 // supplies the missing local HTTP signalling transport to node-nethernet.
 const client = new bedrock.Client({
   host: '127.0.0.1', port: 19198, version: '1.26.60', offline: true,
-  username: 'ArenaTestBot', transport: 'nethernet', nethernet: { networkId: 1n, signalling: 'lan' },
+  username, transport: 'nethernet', nethernet: { networkId: 1n, signalling: 'lan' },
   delayedInit: true, connectTimeout: 30000
 })
 client.once('connect_allowed', () => {
@@ -29,7 +31,12 @@ client.once('connect_allowed', () => {
   }
   // Offline token normally gets created only after transport establishment,
   // but the PNX HTTP signalling endpoint needs its signed identity in the offer.
-  client.once('session', () => client.createClientChain(null, true))
+  client.once('session', () => {
+    // PNX derives player UUIDs from XUID. Offline defaults to 0 for every bot,
+    // which aliases their plugin state; use distinct, fake test-only XUIDs.
+    client.profile.xuid = username === 'ArenaTestBot2' ? '900000000000002' : '900000000000001'
+    client.createClientChain(null, true)
+  })
   client.connect()
 })
 client.on('network_stack_latency', packet => {
@@ -42,7 +49,7 @@ client.once('resource_packs_info', () => {
   packsComplete()
   client.once('resource_pack_stack', packsComplete)
   client.queue('client_cache_status', { enabled: false })
-  setTimeout(() => client.queue('request_chunk_radius', { chunk_radius: 4 }), 500)
+  setTimeout(() => client.queue('request_chunk_radius', { chunk_radius: 8 }), 500)
 })
 let finished = false
 let packCount = 0
@@ -89,11 +96,19 @@ client.once('spawn', async () => {
     sendCommand('/nv')
     await waitUntil(() => received.slice(afterEffect).some(x => x.name === 'text' && (x.packet.message || '').includes('уже включено')), 'duplicate NV response')
     assert.ok(!received.slice(afterEffect).some(x => x.name === 'mob_effect' && x.packet.effect_id === 16 && x.packet.event_id === 'add'), 'duplicate NV application')
+    // A normal player must not be able to administer another player's music.
+    const other = username === 'ArenaTestBot1' ? 'ArenaTestBot2' : 'ArenaTestBot1'
+    let deniedAt = received.length
+    sendCommand('/vmusic stop ' + other)
+    await waitUntil(() => received.slice(deniedAt).some(x => x.name === 'text' && (x.packet.message || '').includes('Нет прав')), 'music admin permission')
+    deniedAt = received.length
+    sendCommand('/vmusic reload')
+    await waitUntil(() => received.slice(deniedAt).some(x => x.name === 'text' && (x.packet.message || '').includes('Нет прав')), 'music reload permission')
     const prior = received.length
     sendCommand('/vmusic stop')
     await waitUntil(() => received.slice(prior).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stop packet')
     assert.ok(!received.some(x => x.name === 'stop_sound' && x.packet.stop_all), 'plugin must not stop all sounds')
-    const zoneCount = () => received.filter(x => x.name === 'text' && JSON.stringify(x.packet).includes('LAB_ZONE_ArenaTestBot')).length
+    const zoneCount = () => received.filter(x => x.name === 'text' && (x.packet.message || '') === 'LAB_ZONE_' + username).length
     const tp = async (action, expected) => {
       const after = received.length
       sendCommand('/labtp ' + action)

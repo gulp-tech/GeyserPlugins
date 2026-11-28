@@ -19,10 +19,9 @@ zone_dir.mkdir()
 (zone_dir / 'config.yml').write_text("enabled: true\ntrigger:\n  commands: ['labmark {player}']\n  as-console: true\n  cooldown-seconds: 1\n  skip-gamemodes: []\n", encoding='utf-8')
 (zone_dir / 'zones.yml').write_text("zones:\n  testzone:\n    world: world\n    dimension: 0\n    min-x: 100\n    min-y: -64\n    min-z: 100\n    max-x: 110\n    max-y: 319\n    max-z: 110\n", encoding='utf-8')
 # Unsigned login is ONLY for the network-namespace-isolated disposable test server.
-# The bot requests a radius of four chunks. PNX 3.0.6's default initial
-# threshold (56) can exceed that radius, so use a smaller threshold in the
-# disposable test config; this does not change the user's server settings.
-(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nchunk-settings:\n  spawnThreshold: 16\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
+# Keep PNX's default spawn threshold; bots request radius 8 to load enough
+# chunks for it. Never use this offline configuration publicly.
+(work / 'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf-8')
 jar = runner / 'pnx' / 'PowerNukkitX-beta' / 'build' / 'powernukkitx.jar'
 log = work / 'server.log'
 with log.open('wb') as out:
@@ -38,9 +37,31 @@ with log.open('wb') as out:
         if 'BEDROCK_LAB_OFFLINE_DISCOVERY_STUB_ACTIVE' not in text: raise RuntimeError('offline test shim not active')
         for name in ('VoidNV', 'VoidMusic', 'VoidRtpZone', 'BedrockLabProbe'):
             if 'Enabling ' + name not in text or 'Disabling ' + name in text: raise RuntimeError(name + ' failed to enable')
-        client = subprocess.run(['node',str(root/'PNX-port/BedrockLab/client.js')], cwd=root/'PNX-port/BedrockLab', capture_output=True, text=True, timeout=110)
-        print('--- Bedrock bot ---\n' + client.stdout + client.stderr)
-        if client.returncode != 0 or 'BEDROCK_LAB_PASS' not in client.stdout: raise RuntimeError('Bedrock bot test failed: '+(client.stdout+client.stderr)[-5000:])
+        # Two independent protocol clients exercise per-player behaviour concurrently.
+        # Write to files rather than pipes so an unconsumed log cannot deadlock a bot.
+        bots = []
+        try:
+            for number in (1, 2):
+                bot_log = work / ('bot-' + str(number) + '.log')
+                stream = bot_log.open('w', encoding='utf-8')
+                env = dict(os.environ, BEDROCK_LAB_USERNAME='ArenaTestBot' + str(number))
+                process = subprocess.Popen(['node', str(root/'PNX-port/BedrockLab/client.js')], cwd=root/'PNX-port/BedrockLab', stdout=stream, stderr=subprocess.STDOUT, env=env)
+                bots.append((process, stream, bot_log))
+            deadline = time.monotonic() + 110
+            for process, stream, bot_log in bots:
+                process.wait(timeout=max(1, deadline - time.monotonic()))
+                stream.flush()
+                output = bot_log.read_text(encoding='utf-8', errors='replace')
+                print('--- ' + bot_log.name + ' ---\n' + output)
+                if process.returncode != 0 or 'BEDROCK_LAB_PASS' not in output:
+                    raise RuntimeError('Bedrock bot test failed: ' + output[-5000:])
+        finally:
+            for process, stream, _ in bots:
+                if process.poll() is None:
+                    process.terminate()
+                    try: process.wait(timeout=10)
+                    except subprocess.TimeoutExpired: process.kill(); process.wait()
+                stream.close()
         p.stdin.write(b'stop\n'); p.stdin.flush(); p.wait(timeout=45)
         if p.returncode: raise RuntimeError('PNX exit code ' + str(p.returncode))
         print('Bedrock lab passed')
