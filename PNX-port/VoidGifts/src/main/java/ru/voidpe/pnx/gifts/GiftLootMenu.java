@@ -81,6 +81,9 @@ public final class GiftLootMenu {
         private void click(GuardedGiftChest current, GuardedGiftChest.Source source, int slot, Item item) {
             if(!current.active()) return;
             try {
+                if(view!=View.TYPES && !availableTypes().contains(type)) {
+                    view=View.TYPES; page=0; render(); return;
+                }
                 if(view==View.LOOT && source==GuardedGiftChest.Source.PLAYER) {
                     if(!availableTypes().contains(type)) { view=View.TYPES; page=0; render(); return; }
                     store.add(type,item); player.sendMessage("§aПредмет скопирован в лут с шансом 100%.");
@@ -112,7 +115,11 @@ public final class GiftLootMenu {
                     }
                 }
                 render();
-            } catch(IOException | RuntimeException e) { player.sendMessage("§cИзменение не сохранено: "+e.getMessage()); plugin.getLogger().error("Ошибка меню подарков: "+e.getMessage()); }
+            } catch(IOException | RuntimeException e) {
+                player.sendMessage("§cОшибка меню или данных подарков; проверьте лог сервера.");
+                plugin.getLogger().error("Ошибка меню подарков: "+e.getMessage());
+                if (player.getTopWindow().orElse(null)==chest) player.removeWindow(chest);
+            }
         }
     }
     static int page(int requested,int size) { return Math.max(0,Math.min(requested,Math.max(0,(size-1)/PAGE_SIZE))); }
