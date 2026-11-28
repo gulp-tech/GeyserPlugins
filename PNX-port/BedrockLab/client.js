@@ -88,7 +88,19 @@ client.on('close', () => { if (!finished) fail('unexpected close') })
 client.once('spawn', async () => {
   try {
     console.log('BEDROCK_SPAWNED')
-    assert.ok(packCount >= 1, 'server did not advertise resource pack')
+    assert.ok(packCount >= 2, 'server did not advertise both the music and generated gift packs')
+    let giftAt = received.length
+    sendCommand('/gift list')
+    await waitUntil(() => received.slice(giftAt).some(x => x.name === 'text' && (x.packet.message || '').includes('present')), 'gift type list')
+    giftAt = received.length
+    sendCommand('/gift menu')
+    await waitUntil(() => received.slice(giftAt).some(x => x.name === 'text' && (x.packet.message || '').includes('Нет прав')), 'gift menu permission')
+    giftAt = received.length
+    sendCommand('/gift reload')
+    await waitUntil(() => received.slice(giftAt).some(x => x.name === 'text' && (x.packet.message || '').includes('Нет прав')), 'gift reload permission')
+    giftAt = received.length
+    sendCommand('/gift create present')
+    await waitUntil(() => received.slice(giftAt).some(x => x.name === 'text' && (x.packet.message || '').includes('ещё не реализованы')), 'unfinished gift command must fail closed')
     await waitUntil(() => received.some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music packet on join', 30000)
     sendCommand('/nv')
     await waitUntil(() => received.some(x => x.name === 'mob_effect' && x.packet.effect_id === 16 && x.packet.event_id === 'add'), 'night vision add packet')

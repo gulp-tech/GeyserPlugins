@@ -1,0 +1,4 @@
+# Experimental type list only. Placement, rewards, commands and textures are not implemented.
+gifts:
+  present:
+    display-name: '&dПодарок'

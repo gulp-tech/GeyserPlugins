@@ -1,0 +1,4 @@
+# Experimental only: never install in place of the live Bukkit plugin.
+auto-pack: true
+# Disabled until real Bedrock transactions and duplication checks are complete.
+experimental-enable-loot-menu: false

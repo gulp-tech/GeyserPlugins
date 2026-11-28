@@ -1,0 +1,14 @@
+name: VoidGifts
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.gifts.VoidGifts
+api: ['3.0.0']
+author: VoidPE
+description: 'Experimental partial port. Not for production.'
+commands:
+  gift:
+    description: 'Экспериментальный список и настройки подарков'
+    usage: '/gift list|menu|reload'
+    aliases: [voidgifts]
+permissions:
+  voidgifts.admin:
+    default: op
