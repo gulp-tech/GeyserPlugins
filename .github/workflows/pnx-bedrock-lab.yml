@@ -64,14 +64,4 @@ jobs:
         working-directory: PNX-port/BedrockLab
         run: npm install --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Run server and bot in a loopback-only network namespace
-        run: |
-          set -euo pipefail
-          uid=$(id -u); gid=$(id -g)
-          # Fail closed if network namespaces are not available; never retry on the host network.
-          sudo --preserve-env=PATH,RUNNER_TEMP,GITHUB_WORKSPACE unshare --net --fork sh -eu -c '
-            ip link set lo up
-            interfaces=$(ip -o link show | cut -d: -f2 | tr -d " ")
-            test "$interfaces" = lo
-            test -z "$(ip -4 route show)"
-            exec setpriv --reuid "$1" --regid "$2" --init-groups python3 PNX-port/BedrockLab/run.py
-          ' sh "$uid" "$gid"
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/run.py

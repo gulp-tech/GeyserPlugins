@@ -1,6 +1,13 @@
 """Run PNX twice with fixture zones; test console commands and persistent deletion."""
 import os, pathlib, subprocess, sys, time
 
+# Never start the test server outside a loopback-only network namespace.
+_links = subprocess.check_output(['ip', '-o', 'link', 'show'], text=True)
+_names = [line.split(':', 2)[1].strip().split('@')[0] for line in _links.splitlines()]
+if _names != ['lo'] or subprocess.check_output(['ip', '-4', 'route', 'show'], text=True).strip():
+    raise SystemExit('Refusing to start: expected loopback-only network namespace without routes')
+
+
 root = pathlib.Path(os.environ['RUNNER_TEMP'])
 work = root / 'pnx-rtpzone-server'
 (work / 'plugins' / 'VoidRtpZone').mkdir(parents=True, exist_ok=True)

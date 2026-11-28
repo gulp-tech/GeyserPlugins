@@ -39,7 +39,7 @@ jobs:
           cp -r "$src/src/main/resources/." "$RUNNER_TEMP/pnx-rtpzone/classes/"
           jar --create --file "$RUNNER_TEMP/pnx-rtpzone/VoidRtpZone-1.0.0-pnx.1.jar" -C "$RUNNER_TEMP/pnx-rtpzone/classes" .
       - name: Smoke test isolated server and restart
-        run: python3 PNX-port/VoidRtpZone/tools/smoke.py
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/VoidRtpZone/tools/smoke.py
       - name: Expose compile errors
         if: failure()
         run: python3 PNX-port/EngineHubBridge/tools/error_annotation.py "$RUNNER_TEMP/rtpzone-compile.log"

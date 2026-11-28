@@ -1,5 +1,12 @@
 """CI only: exercise cold-start activation, runtime refusal, and persistent version."""
 import hashlib, json, os, pathlib, subprocess, sys, time, zipfile
+
+# Never start the test server outside a loopback-only network namespace.
+_links = subprocess.check_output(['ip', '-o', 'link', 'show'], text=True)
+_names = [line.split(':', 2)[1].strip().split('@')[0] for line in _links.splitlines()]
+if _names != ['lo'] or subprocess.check_output(['ip', '-4', 'route', 'show'], text=True).strip():
+    raise SystemExit('Refusing to start: expected loopback-only network namespace without routes')
+
 runner = pathlib.Path(os.environ['RUNNER_TEMP']); workspace = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
 work = runner / 'pnx-giftpack-server'
 plugin_dir = work / 'plugins'; music = plugin_dir / 'VoidGifts' / 'music'; packs = work / 'resource_packs'

@@ -46,7 +46,7 @@ jobs:
           cp "$RUNNER_TEMP/pnx-giftpack/tests/ru/voidpe/pnx/gifts/GiftMenuTest.class" "$RUNNER_TEMP/pnx-giftpack/classes/ru/voidpe/pnx/gifts/"
           jar --create --file "$RUNNER_TEMP/pnx-giftpack/GiftPackProbe.jar" -C "$RUNNER_TEMP/pnx-giftpack/classes" .
       - name: Test pack lifecycle on isolated PNX
-        run: python3 PNX-port/VoidGifts/tools/smoke_pack.py
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/VoidGifts/tools/smoke_pack.py
       - name: Expose build errors
         if: failure()
         run: python3 PNX-port/EngineHubBridge/tools/error_annotation.py "$RUNNER_TEMP/gift-compile.log" "$RUNNER_TEMP/gift-test.log"
