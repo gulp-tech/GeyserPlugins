@@ -15,6 +15,8 @@ public final class GiftPackProbe extends PluginBase {
         active = root.resolve("resource_packs/VoidGiftsPack.mcpack");
         staging = getDataFolder().toPath().resolve("staging");
         try {
+            GiftMarkerPnxTest.run();
+            getLogger().info("GIFT_MARKER_NBT_TEST_OK");
             GiftLootStoreTest.run();
             getLogger().info("GIFT_LOOT_STORAGE_TEST_OK");
             GiftMenuTest.run();

@@ -34,6 +34,7 @@ public final class GiftLootStoreTest {
             Item diamond=Item.get("minecraft:diamond",0,12); UUID diamondId=store.add("present",diamond);
             Item potion=Item.get("minecraft:potion",5,3); UUID potionId=store.add("present",potion);
             Item block=Item.get("minecraft:stone",0,5); UUID blockId=store.add("другой тип",block);
+            store.reload();
             GiftLootStore reload=new GiftLootStore(file);
             ok(reload.rewards("present").size()==3 && reload.rewards("present").get(0).chance()==15.5,"restart and chance");
             ok(ItemHelper.write(reload.rewards("present").get(0).stored()).toNetwork().equals(originalNbt),"item NBT after restart");
@@ -53,6 +54,8 @@ public final class GiftLootStoreTest {
                 Files.writeString(file,invalid,StandardCharsets.UTF_8);
                 try { new GiftLootStore(file); throw new AssertionError("invalid file accepted"); } catch (java.io.IOException expected) {}
                 ok(Files.readString(file).equals(invalid),"invalid file not overwritten");
+                try { reload.reload(); throw new AssertionError("invalid reload accepted"); } catch (java.io.IOException expected) {}
+                ok(reload.rewards("present").get(0).chance()==15.5,"failed reload retains previous state");
             }
             System.out.println("GiftLootStore actual PNX item and persistence tests passed");
         } finally { try (var walk=Files.walk(root)) { for(Path p:walk.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(p); } }

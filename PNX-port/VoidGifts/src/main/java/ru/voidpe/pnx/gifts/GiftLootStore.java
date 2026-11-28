@@ -40,6 +40,7 @@ public final class GiftLootStore {
         this.file = Objects.requireNonNull(file).toAbsolutePath().normalize();
         groups = load(this.file);
     }
+    public synchronized void reload() throws IOException { groups = load(file); }
     public synchronized List<Reward> rewards(String type) throws IOException {
         requireType(type); List<Reward> out = new ArrayList<>();
         for (Stored value : groups.getOrDefault(type, List.of())) out.add(new Reward(value.id(),value.chance(),decode(value.nbt())));
