@@ -8,6 +8,7 @@ on:
       - 'PNX-port/VoidMusic/**'
       - 'PNX-port/VoidRtpZone/**'
       - 'PNX-port/VoidGifts/**'
+      - 'PNX-port/VoidCombat/**'
       - '.github/workflows/pnx-bedrock-lab.yml'
       - 'PowerNukkitX-beta.zip'
       - 'VoidMusicPack-v1.0.1.mcpack'
@@ -38,13 +39,20 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pnx-bedrock-build"
           pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
-          for name in VoidNV VoidMusic VoidRtpZone VoidGifts; do
+          for name in VoidNV VoidMusic VoidRtpZone VoidGifts VoidCombat; do
             src="PNX-port/$name"; out="$RUNNER_TEMP/pnx-bedrock-build/$name"
             mkdir -p "$out"
             javac --release 25 -encoding UTF-8 -cp "$pnx" -d "$out" $(find "$src/src/main/java" -name '*.java' -print)
             cp -r "$src/src/main/resources/." "$out/"
             jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/$name.jar" -C "$out" .
           done
+      - name: Test experimental combat tracker
+        run: |
+          set -euo pipefail
+          pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
+          mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/combat-tests"
+          javac --release 25 -encoding UTF-8 -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat" -d "$RUNNER_TEMP/pnx-bedrock-build/combat-tests" PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/CombatTrackerTest.java
+          java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.CombatTrackerTest
       - name: Build test-only teleport fixture
         run: |
           set -euo pipefail
@@ -66,3 +74,5 @@ jobs:
         run: npm install --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Run server and bot in a loopback-only network namespace
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/run.py
+      - name: Test combat with two bots and test-only damage fixture
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/combat_run.py

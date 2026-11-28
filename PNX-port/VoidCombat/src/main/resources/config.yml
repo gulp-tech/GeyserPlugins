@@ -1,0 +1,5 @@
+# Not a complete port. Never enable on a live server.
+experimental-enable: false
+combat:
+  duration-seconds: 30
+  allowed-commands: []

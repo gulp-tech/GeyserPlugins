@@ -10,6 +10,9 @@ commands:
   labmark:
     description: 'Test-only zone marker'
     permission: bedrocklab.console
+  labattack:
+    description: 'Test-only synthetic combat scenarios'
+    permission: bedrocklab.test
 permissions:
   bedrocklab.test:
     default: true

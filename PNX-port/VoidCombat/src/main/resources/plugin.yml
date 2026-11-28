@@ -1,0 +1,14 @@
+name: VoidCombat
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.combat.VoidCombat
+api: ['3.0.0']
+author: VoidPE
+description: 'Partial test-only combat tag. Not for live servers.'
+commands:
+  combat:
+    description: 'Экспериментальный статус режима боя'
+    aliases: [vcombat]
+    permission: voidcombat.use
+permissions:
+  voidcombat.use:
+    default: true
