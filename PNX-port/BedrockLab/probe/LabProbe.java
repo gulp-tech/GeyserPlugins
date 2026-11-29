@@ -84,7 +84,7 @@ public final class LabProbe extends PluginBase implements Listener {
                 return true;
             }
             if (args[0].equals("safe")) {
-                var world = getServer().getLevelByName("world_the_nether");
+                var world = attacker.getLevel().getDimensionDestinationLevel(1);
                 boolean ok = false;
                 if (world != null) {
                     var floor = new org.powernukkitx.math.Vector3(0, 118, 0);
