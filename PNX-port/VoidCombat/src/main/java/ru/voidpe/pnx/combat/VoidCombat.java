@@ -9,12 +9,18 @@ import org.powernukkitx.event.EventPriority;
 import org.powernukkitx.event.Listener;
 import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
+import org.powernukkitx.event.entity.ProjectileLaunchEvent;
+import org.powernukkitx.entity.item.EntitySplashPotion;
+import org.powernukkitx.entity.effect.PotionType;
 import org.powernukkitx.event.player.PlayerCommandPreprocessEvent;
 import org.powernukkitx.event.player.PlayerDeathEvent;
 import org.powernukkitx.event.player.PlayerQuitEvent;
 import org.powernukkitx.event.player.PlayerToggleFlightEvent;
 import org.powernukkitx.event.player.PlayerItemConsumeEvent;
 import org.powernukkitx.item.Item;
+import org.powernukkitx.item.ItemPotion;
+import org.powernukkitx.utils.DummyBossBar;
+import org.powernukkitx.utils.BossBarColor;
 import org.powernukkitx.plugin.PluginBase;
 import java.util.*;
 
@@ -23,7 +29,11 @@ public final class VoidCombat extends PluginBase implements Listener {
     private CombatTracker tracker;
     private final ItemCooldowns cooldowns = new ItemCooldowns(System::nanoTime);
     private boolean cooldownsEnabled, cooldownsOnlyInCombat;
-    private int goldenAppleSeconds, enchantedAppleSeconds;
+    private int goldenAppleSeconds, enchantedAppleSeconds, healingPotionSeconds;
+    private boolean bossbarEnabled, actionbarEnabled;
+    private String bossbarFormat, actionbarFormat;
+    private BossBarColor bossbarColor;
+    private final Map<UUID, Long> bossbars = new HashMap<>();
     private boolean testEnabled;
     private Set<String> allowed;
     private final Set<String> blockedFlightCommands = new HashSet<>();
@@ -52,9 +62,16 @@ public final class VoidCombat extends PluginBase implements Listener {
         cooldownsOnlyInCombat = getConfig().getBoolean("cooldowns.only-in-combat", true);
         goldenAppleSeconds = getConfig().getInt("cooldowns.vanilla.golden-apple", 30);
         enchantedAppleSeconds = getConfig().getInt("cooldowns.vanilla.enchanted-golden-apple", 180);
-        if (goldenAppleSeconds < 0 || goldenAppleSeconds > 86400 || enchantedAppleSeconds < 0 || enchantedAppleSeconds > 86400) {
-            getLogger().error("Invalid apple cooldown; refusing to enable"); getServer().getPluginManager().disablePlugin(this); return;
+        healingPotionSeconds = getConfig().getInt("cooldowns.vanilla.healing-potion", 15);
+        if (goldenAppleSeconds < 0 || goldenAppleSeconds > 86400 || enchantedAppleSeconds < 0 || enchantedAppleSeconds > 86400 || healingPotionSeconds < 0 || healingPotionSeconds > 86400) {
+            getLogger().error("Invalid cooldown; refusing to enable"); getServer().getPluginManager().disablePlugin(this); return;
         }
+        bossbarEnabled = getConfig().getBoolean("combat.display.bossbar", true);
+        actionbarEnabled = getConfig().getBoolean("combat.display.actionbar", true);
+        bossbarFormat = getConfig().getString("combat.display.bossbar-format", "&cРежим боя: &f{seconds} сек.");
+        actionbarFormat = getConfig().getString("combat.display.actionbar-format", "&cРежим боя: &f{seconds} сек. &8[{bar}&8]");
+        try { bossbarColor = BossBarColor.valueOf(getConfig().getString("combat.display.bossbar-color", "RED").toUpperCase(Locale.ROOT)); }
+        catch (IllegalArgumentException ex) { bossbarColor = BossBarColor.RED; getLogger().warning("Invalid bossbar color, using RED"); }
         disableFly = getConfig().getBoolean("combat.disable-fly", true);
         blockAll = getConfig().getBoolean("combat.block-all-commands", true);
         for (String entry : getConfig().getStringList("combat.block-fly-commands")) {
@@ -73,18 +90,26 @@ public final class VoidCombat extends PluginBase implements Listener {
             (l, e) -> ((VoidCombat) l).checkConsume((PlayerItemConsumeEvent) e), this, true);
         pm.registerEvent(PlayerItemConsumeEvent.class, this, EventPriority.MONITOR,
             (l, e) -> ((VoidCombat) l).recordConsume((PlayerItemConsumeEvent) e), this, true);
+        pm.registerEvent(ProjectileLaunchEvent.class, this, EventPriority.HIGHEST,
+            (l, e) -> ((VoidCombat) l).checkProjectile((ProjectileLaunchEvent) e), this, true);
+        pm.registerEvent(ProjectileLaunchEvent.class, this, EventPriority.MONITOR,
+            (l, e) -> ((VoidCombat) l).recordProjectile((ProjectileLaunchEvent) e), this, true);
         pm.registerEvent(PlayerDeathEvent.class, this, EventPriority.MONITOR,
-            (l, e) -> ((VoidCombat) l).tracker.clear(((PlayerDeathEvent) e).getEntity().getUniqueId()), this, true);
+            (l, e) -> ((VoidCombat) l).clearCombat((Player) ((PlayerDeathEvent) e).getEntity()), this, true);
         pm.registerEvent(PlayerQuitEvent.class, this, EventPriority.NORMAL,
-            (l, e) -> { var plugin = (VoidCombat) l; var id = ((PlayerQuitEvent) e).getPlayer().getUniqueId(); plugin.tracker.clear(id); plugin.cooldowns.clear(id); }, this);
+            (l, e) -> { var plugin = (VoidCombat) l; var p = ((PlayerQuitEvent) e).getPlayer(); plugin.clearCombat(p); plugin.cooldowns.clear(p.getUniqueId()); }, this);
         getServer().getScheduler().scheduleRepeatingTask(this, () -> {
             if (!testEnabled) return;
             for (Player player : getServer().getOnlinePlayers().values()) {
-                if (safe(player)) tracker.clear(player.getUniqueId());
+                if (safe(player)) clearCombat(player);
                 else if (disableFly && fighting(player)) stopFlight(player);
             }
         }, 1);
-        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones, potion/custom-item cooldowns and fireworks are NOT implemented. Do not use on a live server.");
+        getServer().getScheduler().scheduleRepeatingTask(this, () -> {
+            if (!testEnabled) return;
+            for (Player player : getServer().getOnlinePlayers().values()) updateDisplay(player);
+        }, 20);
+        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones, custom-item cooldowns and fireworks are NOT implemented. Do not use on a live server.");
     }
     private void onDamage(EntityDamageEvent source) {
         if (!testEnabled || !(source instanceof EntityDamageByEntityEvent hit) || !(hit.getEntity() instanceof Player victim)
@@ -95,12 +120,13 @@ public final class VoidCombat extends PluginBase implements Listener {
                 || attacker.isCreative() || attacker.isSpectator() || victim.isCreative() || victim.isSpectator()) return;
         boolean attackerSafe = safe(attacker), victimSafe = safe(victim);
         if (attackerSafe || victimSafe) {
-            if (attackerSafe) tracker.clear(attacker.getUniqueId());
-            if (victimSafe) tracker.clear(victim.getUniqueId());
+            if (attackerSafe) clearCombat(attacker);
+            if (victimSafe) clearCombat(victim);
             return;
         }
         tracker.tag(attacker.getUniqueId()); tracker.tag(victim.getUniqueId());
         if (disableFly) { stopFlight(attacker); stopFlight(victim); }
+        updateDisplay(attacker); updateDisplay(victim);
         attacker.sendMessage("§cЭкспериментальная метка боя активна.");
         victim.sendMessage("§cЭкспериментальная метка боя активна.");
     }
@@ -111,32 +137,83 @@ public final class VoidCombat extends PluginBase implements Listener {
         return safeWorlds.contains(folder + "@" + dimension) || (dimension == 0 && safeWorlds.contains(folder));
     }
     private boolean fighting(Player player) {
-        if (safe(player)) { tracker.clear(player.getUniqueId()); return false; }
+        if (safe(player)) { clearCombat(player); return false; }
         return tracker.active(player.getUniqueId());
     }
-    private record Apple(String key, String label, int seconds) {}
-    private Apple apple(Item item) {
+    private record CooldownItem(String key, String label, int seconds) {}
+    private CooldownItem consumeItem(Item item) {
         if (item == null || item.isNull()) return null;
+        if (item instanceof ItemPotion && healingPotion(item.getDamage())) return healingItem();
         return switch (item.getId()) {
-            case "minecraft:golden_apple" -> goldenAppleSeconds > 0 ? new Apple("golden", "Золотое яблоко", goldenAppleSeconds) : null;
-            case "minecraft:enchanted_golden_apple" -> enchantedAppleSeconds > 0 ? new Apple("enchanted", "Зачарованное золотое яблоко", enchantedAppleSeconds) : null;
+            case "minecraft:golden_apple" -> goldenAppleSeconds > 0 ? new CooldownItem("golden", "Золотое яблоко", goldenAppleSeconds) : null;
+            case "minecraft:enchanted_golden_apple" -> enchantedAppleSeconds > 0 ? new CooldownItem("enchanted", "Зачарованное золотое яблоко", enchantedAppleSeconds) : null;
             default -> null;
         };
+    }
+    private boolean healingPotion(int id) { return id == PotionType.HEALING.id() || id == PotionType.HEALING_STRONG.id(); }
+    private CooldownItem healingItem() {
+        return healingPotionSeconds > 0 ? new CooldownItem("healing", "Зелье исцеления", healingPotionSeconds) : null;
+    }
+    private CooldownItem projectileItem(ProjectileLaunchEvent event) {
+        if (event.getEntity() instanceof EntitySplashPotion potion && healingPotion(potion.potionId)) return healingItem();
+        return null;
+    }
+    private void checkProjectile(ProjectileLaunchEvent event) {
+        if (!(event.getShooter() instanceof Player p)) return;
+        CooldownItem item = projectileItem(event);
+        if (blocked(p, item)) event.setCancelled();
+    }
+    private void recordProjectile(ProjectileLaunchEvent event) {
+        if (!(event.getShooter() instanceof Player p)) return;
+        CooldownItem item = projectileItem(event);
+        if (item != null && cooldownApplies(p)) cooldowns.start(p.getUniqueId(), item.key(), item.seconds());
+    }
+    private boolean blocked(Player p, CooldownItem item) {
+        if (item == null || !cooldownApplies(p)) return false;
+        long remaining = cooldowns.remainingNanos(p.getUniqueId(), item.key());
+        if (remaining <= 0) return false;
+        p.sendMessage("§c" + item.label() + " будет доступно через " + ((remaining + 999_999_999L) / 1_000_000_000L) + " сек.");
+        return true;
     }
     private boolean cooldownApplies(Player p) {
         return testEnabled && cooldownsEnabled && (!cooldownsOnlyInCombat || fighting(p));
     }
     private void checkConsume(PlayerItemConsumeEvent event) {
-        Player p = event.getPlayer(); Apple item = apple(event.getItem());
-        if (item == null || !cooldownApplies(p)) return;
-        long remaining = cooldowns.remainingNanos(p.getUniqueId(), item.key());
-        if (remaining <= 0) return;
-        event.setCancelled();
-        p.sendMessage("§c" + item.label() + " будет доступно через " + ((remaining + 999_999_999L) / 1_000_000_000L) + " сек.");
+        Player p = event.getPlayer(); CooldownItem item = consumeItem(event.getItem());
+        if (blocked(p, item)) event.setCancelled();
     }
     private void recordConsume(PlayerItemConsumeEvent event) {
-        Apple item = apple(event.getItem()); Player p = event.getPlayer();
+        CooldownItem item = consumeItem(event.getItem()); Player p = event.getPlayer();
         if (item != null && cooldownApplies(p)) cooldowns.start(p.getUniqueId(), item.key(), item.seconds());
+    }
+    private void clearCombat(Player player) {
+        tracker.clear(player.getUniqueId());
+        Long id = bossbars.remove(player.getUniqueId());
+        if (id != null) player.removeBossBar(id);
+    }
+    private String displayText(String format, long remaining) {
+        long seconds = (remaining + 999_999_999L) / 1_000_000_000L;
+        int length = Math.max(1, Math.min(40, getConfig().getInt("combat.display.bar-length", 10)));
+        int filled = (int) Math.ceil((double) remaining * length / tracker.durationNanos());
+        filled = Math.max(0, Math.min(length, filled));
+        String bar = "§c" + "█".repeat(filled) + "§7" + "░".repeat(length - filled);
+        return format.replace("{seconds}", Long.toString(seconds)).replace("{bar}", bar).replace('&', '§');
+    }
+    private void updateDisplay(Player player) {
+        if (!player.isOnline() || safe(player)) { clearCombat(player); return; }
+        long remaining = tracker.remainingNanos(player.getUniqueId());
+        if (remaining == 0) { clearCombat(player); return; }
+        if (bossbarEnabled) {
+            String text = displayText(bossbarFormat, remaining);
+            float percentage = (float) (100.0 * remaining / tracker.durationNanos());
+            Long id = bossbars.get(player.getUniqueId());
+            DummyBossBar bar = id == null ? null : player.getDummyBossBar(id);
+            if (bar == null) {
+                bar = new DummyBossBar.Builder(player).text(text).length(percentage).color(bossbarColor).build();
+                bossbars.put(player.getUniqueId(), player.createBossBar(bar));
+            } else { bar.setText(text); bar.setLength(percentage); }
+        }
+        if (actionbarEnabled) player.sendActionBar(displayText(actionbarFormat, remaining));
     }
     private void stopFlight(Player player) {
         if (player.isCreative() || player.isSpectator()) return;
@@ -169,5 +246,11 @@ public final class VoidCombat extends PluginBase implements Listener {
         if (!testEnabled) { sender.sendMessage("§eЭкспериментальный режим боя выключен."); return true; }
         player.sendMessage(fighting(player) ? "§cВы в режиме боя." : "§aВы не в режиме боя."); return true;
     }
-    @Override public void onDisable() { if (tracker != null) tracker.clearAll(); cooldowns.clearAll(); }
+    @Override public void onDisable() {
+        if (tracker != null) {
+            for (Player player : getServer().getOnlinePlayers().values()) clearCombat(player);
+            tracker.clearAll();
+        }
+        bossbars.clear(); cooldowns.clearAll();
+    }
 }

@@ -56,6 +56,11 @@ public final class VoidEnchants extends PluginBase implements Listener {
             sender.sendMessage("§cВозьмите кирку или лопату в руку."); return true;
         }
         tool = tool.clone(); var nbt = tool.getOrCreateNbt().copy(); nbt.putInt(TAG, 1); tool.setNbt(nbt);
+        String loreLine = getConfig().getString("enchant-names.autosmelt", "&6Автоплавка").replace('&', '§');
+        if (!loreLine.isBlank()) {
+            List<String> lore = new ArrayList<>(java.util.Arrays.asList(tool.getLore()));
+            if (!lore.contains(loreLine)) { lore.add(0, loreLine); tool.setLore(lore.toArray(String[]::new)); }
+        }
         if (!p.getInventory().setItemInHand(tool)) { sender.sendMessage("§cИнструмент не изменён."); return true; }
         sender.sendMessage("§aАвтоплавка добавлена к инструменту (эксперимент).\n§eМетка PNX не совместима со старой Bukkit-меткой.");
         return true;

@@ -9,8 +9,9 @@ public final class CombatTrackerTest {
         AtomicLong time = new AtomicLong(); CombatTracker tracker = new CombatTracker(3, time::get);
         UUID a = UUID.randomUUID(), b = UUID.randomUUID();
         check(!tracker.active(a), "no tag at startup"); tracker.tag(a);
-        time.set(2_999_999_999L); check(tracker.active(a), "tag before deadline");
-        time.set(3_000_000_000L); check(!tracker.active(a), "tag expires at deadline");
+        check(tracker.durationNanos() == 3_000_000_000L && tracker.remainingNanos(a) == 3_000_000_000L, "initial duration");
+        time.set(2_999_999_999L); check(tracker.active(a) && tracker.remainingNanos(a) == 1, "tag before deadline");
+        time.set(3_000_000_000L); check(!tracker.active(a) && tracker.remainingNanos(a) == 0, "tag expires at deadline");
         tracker.tag(a); time.addAndGet(2_000_000_000L); tracker.tag(a); tracker.tag(b);
         time.addAndGet(2_000_000_000L); check(tracker.active(a) && tracker.active(b), "refresh and separate players");
         tracker.clear(a); check(!tracker.active(a) && tracker.active(b), "clear only one player");

@@ -17,6 +17,8 @@ public final class LabProbe extends PluginBase implements Listener {
     private boolean cancelSeen;
     private boolean cancelBlock;
     private boolean cancelConsume;
+    private boolean cancelProjectile;
+    private final java.util.Map<java.util.UUID, Long> foreignBars = new java.util.HashMap<>();
     private final java.util.Set<String> ready = new java.util.HashSet<>();
     @Override public void onEnable() {
         try {
@@ -32,6 +34,8 @@ public final class LabProbe extends PluginBase implements Listener {
             (listener, event) -> { if (((LabProbe) listener).cancelNextDamage) { ((LabProbe) listener).cancelSeen = true; ((org.powernukkitx.event.entity.EntityDamageEvent) event).setCancelled(); } }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.player.PlayerItemConsumeEvent.class, this, EventPriority.HIGHEST,
             (listener, event) -> { if (((LabProbe) listener).cancelConsume) ((org.powernukkitx.event.player.PlayerItemConsumeEvent) event).setCancelled(); }, this);
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.ProjectileLaunchEvent.class, this, EventPriority.HIGHEST,
+            (listener, event) -> { if (((LabProbe) listener).cancelProjectile) ((org.powernukkitx.event.entity.ProjectileLaunchEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.block.BlockBreakEvent.class, this, EventPriority.HIGHEST,
             (listener, event) -> { if (((LabProbe) listener).cancelBlock) ((org.powernukkitx.event.block.BlockBreakEvent) event).setCancelled(); }, this);
     }
@@ -45,8 +49,14 @@ public final class LabProbe extends PluginBase implements Listener {
             if (args[0].equals("done")) { getServer().broadcastMessage("LAB_FEATURE_DONE"); return true; }
             if (args[0].equals("tool")) {
                 p.addAttachment(this, "voidenchants.admin", true);
-                boolean ok = p.getInventory().setItemInHand(org.powernukkitx.item.Item.get("minecraft:diamond_pickaxe"));
+                var tool = org.powernukkitx.item.Item.get("minecraft:diamond_pickaxe");
+                tool.setLore("§7Fixture lore"); var tag = tool.getOrCreateNbt().copy(); tag.putString("fixture_keep", "yes"); tool.setNbt(tag);
+                boolean ok = p.getInventory().setItemInHand(tool);
                 p.sendMessage("LAB_TOOL_" + ok); return true;
+            }
+            if (args[0].equals("lore")) {
+                var item = p.getItemInHand();
+                p.sendMessage("LAB_LORE_" + String.join("|", item.getLore()) + "_" + item.getNbt().getString("fixture_keep")); return true;
             }
             if (args[0].equals("silk")) {
                 var item = p.getItemInHand().clone();
@@ -55,13 +65,15 @@ public final class LabProbe extends PluginBase implements Listener {
                 getServer().getPluginManager().callEvent(ev);
                 p.sendMessage("LAB_SILK_" + ev.getDrops()[0].getId() + ":" + ev.getDrops()[0].getCount()); return true;
             }
-            if (args[0].equals("real") || args[0].equals("realcancel")) {
+            if (args[0].equals("real") || args[0].equals("realcancel") || args[0].equals("realsilk")) {
                 var level = p.getLevel();
                 var pos = new org.powernukkitx.math.Vector3(p.getFloorX() + 32, 100, p.getFloorZ() + 32);
                 if (!level.setBlock(pos, org.powernukkitx.block.Block.get("minecraft:iron_ore"))) { p.sendMessage("LAB_REAL_PLACE_FAIL"); return true; }
                 p.lastBreak = 0; cancelBlock = args[0].equals("realcancel");
                 org.powernukkitx.item.Item result;
-                try { result = level.useBreakOn(pos, p.getItemInHand(), p, false); }
+                var tool = p.getItemInHand().clone();
+                if (args[0].equals("realsilk")) tool.addEnchantment(org.powernukkitx.item.enchantment.Enchantment.getEnchantment(org.powernukkitx.item.enchantment.Enchantment.ID_SILK_TOUCH));
+                try { result = level.useBreakOn(pos, tool, p, false); }
                 finally { cancelBlock = false; }
                 StringBuilder found = new StringBuilder();
                 for (var entity : level.getEntities()) {
@@ -103,6 +115,30 @@ public final class LabProbe extends PluginBase implements Listener {
                 try { result = stack.foodOnUse(attacker, stack.getUsingTicks()); }
                 finally { cancelConsume = false; }
                 attacker.sendMessage("LAB_APPLE_" + args[0] + "_" + result + "_" + attacker.getItemInHand().getCount()); return true;
+            }
+            if (java.util.Set.of("drinkcancel", "drink", "drinkstrong", "splash", "splashcancel", "lingering", "water").contains(args[0])) {
+                String action = args[0];
+                boolean drink = action.startsWith("drink");
+                String type = drink ? "minecraft:potion" : action.equals("lingering") ? "minecraft:lingering_potion" : "minecraft:splash_potion";
+                int meta = action.equals("water") ? 0 : action.equals("drinkstrong") || action.equals("splash") || action.equals("splashcancel") ? 22 : 21;
+                var stack = org.powernukkitx.item.Item.get(type, meta, 1);
+                if (!attacker.getInventory().setItemInHand(stack)) { attacker.sendMessage("LAB_POTION_SETUP_FAILED"); return true; }
+                stack = attacker.getItemInHand();
+                cancelConsume = action.equals("drinkcancel"); cancelProjectile = action.equals("splashcancel");
+                boolean result;
+                try {
+                    result = drink ? stack.onUse(attacker, stack.getUsingTicks()) : stack.onClickAir(attacker, new org.powernukkitx.math.Vector3(0, 1, 0));
+                } finally { cancelConsume = false; cancelProjectile = false; }
+                int left = stack.getCount();
+                attacker.sendMessage("LAB_POTION_" + action + "_" + result + "_" + left); return true;
+            }
+            if (args[0].equals("foreignbar")) {
+                long id = attacker.createBossBar("LAB_OTHER_PLUGIN_BAR", 100);
+                foreignBars.put(attacker.getUniqueId(), id); attacker.sendMessage("LAB_FOREIGN_CREATED"); return true;
+            }
+            if (args[0].equals("foreigncheck")) {
+                Long id = foreignBars.get(attacker.getUniqueId());
+                attacker.sendMessage("LAB_FOREIGN_EXISTS_" + (id != null && attacker.getDummyBossBar(id) != null)); return true;
             }
             if (args[0].equals("flyon")) {
                 attacker.setAllowFlight(true); attacker.setFlying(true);

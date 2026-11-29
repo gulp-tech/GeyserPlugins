@@ -1,2 +1,5 @@
 # Partial port for disposable test servers only.
 experimental-enable: false
+
+enchant-names:
+  autosmelt: "&6Автоплавка"

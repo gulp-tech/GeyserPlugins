@@ -116,6 +116,8 @@ client.once('spawn', async () => {
     if (username === 'ArenaTestBot1') {
       n = received.length; sendCommand('/labfeatures tool'); await waitMessage('LAB_TOOL_true', n)
       n = received.length; sendCommand('/vench enchant autosmelt'); await waitMessage('Автоплавка добавлена', n)
+      n = received.length; sendCommand('/vench enchant autosmelt'); await waitMessage('Автоплавка добавлена', n)
+      n = received.length; sendCommand('/labfeatures lore'); await waitMessage('LAB_LORE_§6Автоплавка|§7Fixture lore_yes', n)
       n = received.length; sendCommand('/labfeatures silk'); await waitMessage('LAB_SILK_minecraft:raw_iron:3', n)
       const cases = [
         ['raw', 'minecraft:iron_ingot:3,'],
@@ -128,6 +130,8 @@ client.once('spawn', async () => {
         n = received.length; sendCommand('/labfeatures ' + mode)
         await waitMessage('LAB_SMELT_' + mode + '_' + expect, n)
       }
+      n = received.length; sendCommand('/labfeatures realsilk')
+      await waitMessage('LAB_REAL_realsilk_true_minecraft:air_minecraft:iron_ore:1,', n)
       n = received.length; sendCommand('/labfeatures realcancel')
       await waitMessage('LAB_REAL_realcancel_false_minecraft:iron_ore_', n)
       n = received.length; sendCommand('/labfeatures real')

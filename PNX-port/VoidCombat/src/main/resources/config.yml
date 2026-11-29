@@ -6,6 +6,13 @@ combat:
   block-all-commands: true
   block-fly-commands: [fly, efly, flight, eflight]
   allowed-commands: []
+  display:
+    bossbar: true
+    bossbar-format: '&cРежим боя: &f{seconds} сек.'
+    bossbar-color: RED
+    actionbar: true
+    actionbar-format: '&cРежим боя: &f{seconds} сек. &8[{bar}&8]'
+    bar-length: 10
   safe:
     # world = overworld only; world@1 = Nether, world@2 = End.
     worlds: []
@@ -13,10 +20,11 @@ combat:
     # Non-empty list disables experimental combat rather than ignoring protection.
     worldguard-regions: []
 
-# Only vanilla golden apples are implemented; other original cooldowns are absent.
+# Vanilla apples and basic healing potions; custom-item cooldowns are not implemented.
 cooldowns:
   enabled: true
   only-in-combat: true
   vanilla:
     golden-apple: 30
     enchanted-golden-apple: 180
+    healing-potion: 15

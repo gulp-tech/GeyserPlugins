@@ -77,7 +77,7 @@ function waitUntil (predicate, label, timeout = 15000) {
 }
 client.on('status', state => print('STATUS', state))
 client.on('resource_packs_info', packet => { packCount = packet.texture_packs?.length || 0; print('RESOURCE_PACKS', { must_accept: packet.must_accept, count: packCount }) })
-for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output']) client.on(name, packet => {
+for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output', 'boss_event', 'set_title']) client.on(name, packet => {
   // Ambient mob sounds are unrelated and can overwhelm test logs in a real world.
   if (name === 'play_sound' && packet.name !== 'voidpe:spawn_music') return
   received.push({ name, packet }); print(name, packet)
@@ -94,6 +94,8 @@ client.once('spawn', async () => {
     await waitMessage('LAB_COMBAT_BOTH_READY', 0, 45000)
     if (username === 'ArenaTestBot1') {
       await pause(5000) // PNX grants 60 ticks of spawn invulnerability
+      sendCommand('/labattack foreignbar'); await waitMessage('LAB_FOREIGN_CREATED')
+      await waitUntil(() => received.some(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && x.packet.title === 'LAB_OTHER_PLUGIN_BAR'), 'foreign bossbar')
       sendCommand('/labattack flyon'); await waitMessage('LAB_FLY_PREP_true_true')
       sendCommand('/labattack cancel ArenaTestBot2')
       await waitMessage('LAB_HIT_cancel_REJECTED_EVENT_CANCELLED')
@@ -106,14 +108,27 @@ client.once('spawn', async () => {
       sendCommand('/labattack flytest'); await waitMessage('LAB_FLY_TEST_true_false_false')
     }
     await waitMessage('метка боя активна', 0, 30000)
+    await waitUntil(() => received.some(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && (x.packet.title || '').includes('Режим боя')), 'combat bossbar')
+    await waitUntil(() => received.some(x => x.name === 'set_title' && (x.packet.text || '').includes('Режим боя')), 'combat actionbar')
+    const barId = received.find(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && (x.packet.title || '').includes('Режим боя')).packet.target_entity_id
     let n = received.length
     sendCommand('/labattack applecancel'); await waitMessage('LAB_APPLE_applecancel_false_3', n)
     n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
     n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_false_3', n)
     n = received.length; sendCommand('/labattack enchanted'); await waitMessage('LAB_APPLE_enchanted_true_2', n)
     n = received.length; sendCommand('/labattack enchanted'); await waitMessage('LAB_APPLE_enchanted_false_3', n)
-    await pause(2300)
+    n = received.length; sendCommand('/labattack drinkcancel'); await waitMessage('LAB_POTION_drinkcancel_false_1', n)
+    n = received.length; sendCommand('/labattack drink'); await waitMessage('LAB_POTION_drink_true_0', n)
+    n = received.length; sendCommand('/labattack drinkstrong'); await waitMessage('LAB_POTION_drinkstrong_false_1', n)
+    n = received.length; sendCommand('/labattack splash'); await waitMessage('LAB_POTION_splash_true_1', n)
+    n = received.length; sendCommand('/labattack lingering'); await waitMessage('LAB_POTION_lingering_true_1', n)
+    n = received.length; sendCommand('/labattack water'); await waitMessage('LAB_POTION_water_true_0', n)
+    await pause(4200)
+    n = received.length; sendCommand('/labattack splashcancel'); await waitMessage('LAB_POTION_splashcancel_true_1', n)
+    n = received.length; sendCommand('/labattack lingering'); await waitMessage('LAB_POTION_lingering_true_0', n)
+    n = received.length; sendCommand('/labattack drink'); await waitMessage('LAB_POTION_drink_false_1', n)
     n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
+    assert.ok(received.some(x => x.name === 'boss_event' && x.packet.type === 'set_bar_progress' && x.packet.target_entity_id === barId && x.packet.progress < 0.95), 'countdown progress updated')
     n = received.length
     sendCommand('/combat')
     await waitMessage('Вы в режиме боя', n)
@@ -125,7 +140,11 @@ client.once('spawn', async () => {
       // A successful world transition clears a live tag, without waiting for expiry.
       n = received.length; sendCommand('/labattack safe')
       await waitMessage('LAB_SAFE_OK', n)
+      const foreignBarId = received.find(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && x.packet.title === 'LAB_OTHER_PLUGIN_BAR').packet.target_entity_id
+      await waitUntil(() => received.slice(n).some(x => x.name === 'boss_event' && x.packet.type === 'hide_bar' && x.packet.target_entity_id === barId), 'bossbar removed in safe world')
       await waitUntil(() => received.slice(n).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stops in nether')
+      assert.ok(!received.some(x => x.name === 'boss_event' && x.packet.type === 'hide_bar' && x.packet.target_entity_id === foreignBarId), 'another plugin bossbar removed')
+      n = received.length; sendCommand('/labattack foreigncheck'); await waitMessage('LAB_FOREIGN_EXISTS_true', n)
       n = received.length; sendCommand('/combat')
       await waitMessage('Вы не в режиме боя', n)
       n = received.length; sendCommand('/labattack flytest')
@@ -137,7 +156,7 @@ client.once('spawn', async () => {
       await waitUntil(() => received.slice(n).some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music resumes in overworld')
     } else {
       // Victim stays in the unsafe world until the tag expires.
-      await pause(9500)
+      await waitUntil(() => received.some(x => x.name === 'boss_event' && x.packet.type === 'hide_bar' && x.packet.target_entity_id === barId), 'bossbar removed after expiry', 25000)
     }
     n = received.length
     sendCommand('/nv')

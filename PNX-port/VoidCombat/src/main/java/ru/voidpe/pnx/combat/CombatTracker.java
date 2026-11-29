@@ -15,13 +15,15 @@ public final class CombatTracker {
         this.clock = Objects.requireNonNull(clock);
     }
     public void tag(UUID player) { startNanos.put(Objects.requireNonNull(player), clock.getAsLong()); }
-    public boolean active(UUID player) {
+    public boolean active(UUID player) { return remainingNanos(player) > 0; }
+    public long remainingNanos(UUID player) {
         Long start = startNanos.get(Objects.requireNonNull(player));
-        if (start == null) return false;
+        if (start == null) return 0;
         long elapsed = clock.getAsLong() - start;
-        if (elapsed >= 0 && elapsed < durationNanos) return true;
-        startNanos.remove(player, start); return false;
+        if (elapsed >= 0 && elapsed < durationNanos) return durationNanos - elapsed;
+        startNanos.remove(player, start); return 0;
     }
+    public long durationNanos() { return durationNanos; }
     public void clear(UUID player) { startNanos.remove(Objects.requireNonNull(player)); }
     public void clearAll() { startNanos.clear(); }
 }
