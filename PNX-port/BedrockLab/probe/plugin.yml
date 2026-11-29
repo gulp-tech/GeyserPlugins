@@ -13,6 +13,9 @@ commands:
   labattack:
     description: 'Test-only synthetic combat scenarios'
     permission: bedrocklab.test
+  labfeatures:
+    description: 'Test-only enchanting fixtures'
+    permission: bedrocklab.test
 permissions:
   bedrocklab.test:
     default: true

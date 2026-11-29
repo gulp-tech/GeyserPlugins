@@ -1,0 +1,14 @@
+name: VoidEnchants
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.enchants.VoidEnchants
+api: ['3.0.0']
+author: VoidPE
+description: 'Partial autosmelt implementation, experimental'
+commands:
+  voidenchants:
+    aliases: [vench]
+    description: 'Экспериментальные чары'
+    permission: voidenchants.admin
+permissions:
+  voidenchants.admin:
+    default: op

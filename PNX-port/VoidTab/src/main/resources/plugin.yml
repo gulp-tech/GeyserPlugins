@@ -1,0 +1,14 @@
+name: VoidTab
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.tab.VoidTab
+api: ['3.0.0']
+author: VoidPE
+description: 'Experimental sidebar and join title, incomplete port'
+commands:
+  voidtab:
+    description: 'Показать или скрыть тестовый скорборд'
+    aliases: [ftab]
+    permission: voidtab.toggle
+permissions:
+  voidtab.toggle:
+    default: true

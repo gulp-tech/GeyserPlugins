@@ -1,0 +1,15 @@
+# Partial test implementation; do not use on a live server.
+experimental-enable: false
+join-delay-ticks: 20
+update-interval-ticks: 40
+join-title:
+  enabled: true
+  title: '&b&lVoidPE'
+  subtitle: '&fДобро пожаловать, {player}!'
+scoreboard:
+  title: '&b&lVoidPE'
+  lines:
+    - '&fИмя: &e{player}'
+    - '&fМир: &e{world}'
+    - '&fОнлайн: &e{online}/{max}'
+    - '&fПинг: &e{ping} мс'

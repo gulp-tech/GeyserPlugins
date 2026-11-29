@@ -3,3 +3,9 @@ experimental-enable: false
 combat:
   duration-seconds: 30
   allowed-commands: []
+  safe:
+    # world = overworld only; world@1 = Nether, world@2 = End.
+    worlds: []
+    # Cannot be used until a real PNX WorldGuard adapter exists.
+    # Non-empty list disables experimental combat rather than ignoring protection.
+    worldguard-regions: []

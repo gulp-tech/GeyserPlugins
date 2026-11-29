@@ -110,8 +110,16 @@ client.once('spawn', async () => {
     n = received.length
     sendCommand('/minecraft:nv')
     await waitMessage('Команды недоступны во время боя', n)
-    // Leave ample time for the 4-second tag to expire; then a command works.
-    await pause(5500)
+    if (username === 'ArenaTestBot1') {
+      // A successful world transition clears a live tag, without waiting for expiry.
+      n = received.length; sendCommand('/labattack safe')
+      await waitMessage('LAB_SAFE_OK', n)
+      n = received.length; sendCommand('/combat')
+      await waitMessage('Вы не в режиме боя', n)
+    } else {
+      // Victim stays in the unsafe world until the tag expires.
+      await pause(9500)
+    }
     n = received.length
     sendCommand('/nv')
     await waitUntil(() => received.slice(n).some(x => x.name === 'mob_effect' && x.packet.effect_id === 16 && x.packet.event_id === 'add'), 'NV after combat expiry')
