@@ -77,7 +77,7 @@ public final class VoidMusic extends PluginBase implements Listener {
 
     private boolean isInWorld(Player player) {
         Level level = player.getLevel();
-        return level != null && (MusicPolicy.isWorld(worldName, level.getFolderName()) || MusicPolicy.isWorld(worldName, level.getName()));
+        return level != null && MusicPolicy.isWorld(worldName, level.getFolderName(), level.getName(), level.getDimension());
     }
 
     private void playFor(Player player) {

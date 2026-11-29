@@ -6,10 +6,10 @@ if names != ['lo'] or subprocess.check_output(['ip', '-4', 'route', 'show'], tex
     raise SystemExit('Refusing to start: expected loopback-only network namespace without routes')
 runner = pathlib.Path(os.environ['RUNNER_TEMP']); root = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
 work = runner/'pnx-combat-lab'; (work/'plugins').mkdir(parents=True)
-for name in ('VoidNV', 'VoidCombat', 'BedrockLabProbe'):
+for name in ('VoidNV', 'VoidMusic', 'VoidCombat', 'BedrockLabProbe'):
     shutil.copy(runner/'pnx-bedrock-build'/(name+'.jar'), work/'plugins')
 settings = work/'plugins'/'VoidCombat'; settings.mkdir()
-(settings/'config.yml').write_text('experimental-enable: true\ncombat:\n  duration-seconds: 8\n  allowed-commands: [combat, labattack]\n  safe:\n    worlds: [world@1]\n', encoding='utf8')
+(settings/'config.yml').write_text('experimental-enable: true\ncombat:\n  duration-seconds: 8\n  allowed-commands: [combat, labattack]\n  safe:\n    worlds: [world@1]\ncooldowns:\n  vanilla:\n    golden-apple: 2\n    enchanted-golden-apple: 4\n', encoding='utf8')
 (work/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf8')
 jar=runner/'pnx'/'PowerNukkitX-beta'/'build'/'powernukkitx.jar'; log=work/'server.log'
 with log.open('wb') as stream:
@@ -23,7 +23,7 @@ with log.open('wb') as stream:
             if 'For help, type' in text: break
             time.sleep(1)
         else: raise RuntimeError('server startup timed out')
-        for marker in ('BEDROCK_LAB_OFFLINE_DISCOVERY_STUB_ACTIVE', 'Enabling VoidCombat', 'combat=true', 'Enabling BedrockLabProbe', 'Enabling VoidNV'):
+        for marker in ('BEDROCK_LAB_OFFLINE_DISCOVERY_STUB_ACTIVE', 'Enabling VoidCombat', 'combat=true', 'Enabling BedrockLabProbe', 'Enabling VoidNV', 'Enabling VoidMusic'):
             if marker not in text: raise RuntimeError('startup marker missing: '+marker)
         for number in (1,2):
             path=work/f'bot-{number}.log'; out=path.open('w',encoding='utf8')

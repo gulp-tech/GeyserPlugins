@@ -7,6 +7,7 @@ import org.powernukkitx.event.EventPriority;
 import org.powernukkitx.event.Listener;
 import org.powernukkitx.event.block.BlockBreakEvent;
 import org.powernukkitx.item.Item;
+import org.powernukkitx.item.enchantment.Enchantment;
 import org.powernukkitx.plugin.PluginBase;
 import org.powernukkitx.recipe.FurnaceRecipe;
 import java.util.ArrayList;
@@ -24,7 +25,7 @@ public final class VoidEnchants extends PluginBase implements Listener {
     }
     private void breakBlock(BlockBreakEvent event) {
         Item tool = event.getItem();
-        if (tool == null || tool.getNbt() == null || tool.getNbt().getInt(TAG) != 1 || event.getPlayer().isCreative()) return;
+        if (tool == null || tool.getNbt() == null || tool.getNbt().getInt(TAG) != 1 || tool.getEnchantment(Enchantment.ID_SILK_TOUCH) != null || event.getPlayer().isCreative()) return;
         List<Item> output = new ArrayList<>();
         for (Item drop : event.getDrops()) {
             if (drop == null || drop.isNull() || drop.getCount() <= 0 || drop.hasNbt()) { output.add(drop); continue; }
@@ -51,8 +52,8 @@ public final class VoidEnchants extends PluginBase implements Listener {
             sender.sendMessage("§7Использование: /vench enchant autosmelt"); return true;
         }
         Item tool = p.getItemInHand();
-        if (tool == null || tool.isNull() || !(tool.isPickaxe() || tool.isAxe() || tool.isShovel() || tool.isHoe())) {
-            sender.sendMessage("§cВозьмите инструмент в руку."); return true;
+        if (tool == null || tool.isNull() || !(tool.isPickaxe() || tool.isShovel())) {
+            sender.sendMessage("§cВозьмите кирку или лопату в руку."); return true;
         }
         tool = tool.clone(); var nbt = tool.getOrCreateNbt().copy(); nbt.putInt(TAG, 1); tool.setNbt(nbt);
         if (!p.getInventory().setItemInHand(tool)) { sender.sendMessage("§cИнструмент не изменён."); return true; }

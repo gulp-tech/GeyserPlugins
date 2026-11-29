@@ -12,3 +12,11 @@ combat:
     # Cannot be used until a real PNX WorldGuard adapter exists.
     # Non-empty list disables experimental combat rather than ignoring protection.
     worldguard-regions: []
+
+# Only vanilla golden apples are implemented; other original cooldowns are absent.
+cooldowns:
+  enabled: true
+  only-in-combat: true
+  vanilla:
+    golden-apple: 30
+    enchanted-golden-apple: 180

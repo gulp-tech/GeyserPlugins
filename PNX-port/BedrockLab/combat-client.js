@@ -107,19 +107,34 @@ client.once('spawn', async () => {
     }
     await waitMessage('метка боя активна', 0, 30000)
     let n = received.length
+    sendCommand('/labattack applecancel'); await waitMessage('LAB_APPLE_applecancel_false_3', n)
+    n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
+    n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_false_3', n)
+    n = received.length; sendCommand('/labattack enchanted'); await waitMessage('LAB_APPLE_enchanted_true_2', n)
+    n = received.length; sendCommand('/labattack enchanted'); await waitMessage('LAB_APPLE_enchanted_false_3', n)
+    await pause(2300)
+    n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
+    n = received.length
     sendCommand('/combat')
     await waitMessage('Вы в режиме боя', n)
     n = received.length
     sendCommand('/minecraft:nv')
     await waitMessage('Команды недоступны во время боя', n)
     if (username === 'ArenaTestBot1') {
+      await waitUntil(() => received.some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music start')
       // A successful world transition clears a live tag, without waiting for expiry.
       n = received.length; sendCommand('/labattack safe')
       await waitMessage('LAB_SAFE_OK', n)
+      await waitUntil(() => received.slice(n).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stops in nether')
       n = received.length; sendCommand('/combat')
       await waitMessage('Вы не в режиме боя', n)
       n = received.length; sendCommand('/labattack flytest')
       await waitMessage('LAB_FLY_TEST_false_false_false', n)
+      n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
+      n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
+      n = received.length; sendCommand('/labattack return')
+      await waitMessage('LAB_RETURN_OK', n)
+      await waitUntil(() => received.slice(n).some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music resumes in overworld')
     } else {
       // Victim stays in the unsafe world until the tag expires.
       await pause(9500)

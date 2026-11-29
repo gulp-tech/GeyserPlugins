@@ -12,6 +12,20 @@ final class MusicPolicy {
         return configured != null && actual != null && configured.equalsIgnoreCase(actual);
     }
 
+    static boolean isWorld(String configured, String folder, String name, int dimension) {
+        if (configured == null) return false;
+        String text = configured.trim();
+        int sep = text.lastIndexOf('@');
+        int requested = 0;
+        if (sep >= 0) {
+            try { requested = Integer.parseInt(text.substring(sep + 1)); }
+            catch (NumberFormatException e) { return false; }
+            text = text.substring(0, sep);
+        }
+        if (text.isEmpty() || requested < 0 || requested > 2 || dimension != requested) return false;
+        return isWorld(text, folder) || isWorld(text, name);
+    }
+
     static float boundedVolume(double volume) {
         return !Double.isFinite(volume) ? 1.0f : (float) Math.max(0.0, Math.min(1.0, volume));
     }

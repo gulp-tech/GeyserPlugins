@@ -16,6 +16,7 @@ public final class LabProbe extends PluginBase implements Listener {
     private boolean cancelNextDamage;
     private boolean cancelSeen;
     private boolean cancelBlock;
+    private boolean cancelConsume;
     private final java.util.Set<String> ready = new java.util.HashSet<>();
     @Override public void onEnable() {
         try {
@@ -29,6 +30,8 @@ public final class LabProbe extends PluginBase implements Listener {
             (listener, event) -> { if (((LabProbe) listener).cancelNext) ((PlayerTeleportEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.EntityDamageEvent.class, this, EventPriority.LOWEST,
             (listener, event) -> { if (((LabProbe) listener).cancelNextDamage) { ((LabProbe) listener).cancelSeen = true; ((org.powernukkitx.event.entity.EntityDamageEvent) event).setCancelled(); } }, this);
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.player.PlayerItemConsumeEvent.class, this, EventPriority.HIGHEST,
+            (listener, event) -> { if (((LabProbe) listener).cancelConsume) ((org.powernukkitx.event.player.PlayerItemConsumeEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.block.BlockBreakEvent.class, this, EventPriority.HIGHEST,
             (listener, event) -> { if (((LabProbe) listener).cancelBlock) ((org.powernukkitx.event.block.BlockBreakEvent) event).setCancelled(); }, this);
     }
@@ -44,6 +47,13 @@ public final class LabProbe extends PluginBase implements Listener {
                 p.addAttachment(this, "voidenchants.admin", true);
                 boolean ok = p.getInventory().setItemInHand(org.powernukkitx.item.Item.get("minecraft:diamond_pickaxe"));
                 p.sendMessage("LAB_TOOL_" + ok); return true;
+            }
+            if (args[0].equals("silk")) {
+                var item = p.getItemInHand().clone();
+                item.addEnchantment(org.powernukkitx.item.enchantment.Enchantment.getEnchantment(org.powernukkitx.item.enchantment.Enchantment.ID_SILK_TOUCH));
+                var ev = new org.powernukkitx.event.block.BlockBreakEvent(p, org.powernukkitx.block.Block.get("minecraft:stone"), item, new org.powernukkitx.item.Item[]{org.powernukkitx.item.Item.get("minecraft:raw_iron", 0, 3)});
+                getServer().getPluginManager().callEvent(ev);
+                p.sendMessage("LAB_SILK_" + ev.getDrops()[0].getId() + ":" + ev.getDrops()[0].getCount()); return true;
             }
             if (args[0].equals("real") || args[0].equals("realcancel")) {
                 var level = p.getLevel();
@@ -83,6 +93,17 @@ public final class LabProbe extends PluginBase implements Listener {
                 if (ready.contains("ArenaTestBot1") && ready.contains("ArenaTestBot2")) getServer().broadcastMessage("LAB_COMBAT_BOTH_READY");
                 return true;
             }
+            if (java.util.Set.of("applecancel", "apple", "enchanted").contains(args[0])) {
+                String type = args[0].equals("enchanted") ? "minecraft:enchanted_golden_apple" : "minecraft:golden_apple";
+                var stack = org.powernukkitx.item.Item.get(type, 0, 3);
+                if (!attacker.getInventory().setItemInHand(stack)) { attacker.sendMessage("LAB_APPLE_SETUP_FAILED"); return true; }
+                stack = attacker.getItemInHand();
+                cancelConsume = args[0].equals("applecancel");
+                boolean result;
+                try { result = stack.foodOnUse(attacker, stack.getUsingTicks()); }
+                finally { cancelConsume = false; }
+                attacker.sendMessage("LAB_APPLE_" + args[0] + "_" + result + "_" + attacker.getItemInHand().getCount()); return true;
+            }
             if (args[0].equals("flyon")) {
                 attacker.setAllowFlight(true); attacker.setFlying(true);
                 attacker.sendMessage("LAB_FLY_PREP_" + attacker.isFlying() + "_" + attacker.getAllowFlight()); return true;
@@ -91,6 +112,18 @@ public final class LabProbe extends PluginBase implements Listener {
                 var ev = new org.powernukkitx.event.player.PlayerToggleFlightEvent(attacker, true);
                 getServer().getPluginManager().callEvent(ev);
                 attacker.sendMessage("LAB_FLY_TEST_" + ev.isCancelled() + "_" + attacker.isFlying() + "_" + attacker.getAllowFlight()); return true;
+            }
+            if (args[0].equals("return")) {
+                var world = attacker.getLevel().getDimensionDestinationLevel(0);
+                boolean ok = false;
+                if (world != null) {
+                    var floor = new org.powernukkitx.math.Vector3(0, 118, 0);
+                    world.setBlock(floor, org.powernukkitx.block.Block.get("minecraft:bedrock"));
+                    world.setBlock(floor.add(0, 1, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                    world.setBlock(floor.add(0, 2, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                    ok = attacker.teleport(new Location(0.5, 119, 0.5, world));
+                }
+                attacker.sendMessage("LAB_RETURN_" + (ok ? "OK" : "REJECTED")); return true;
             }
             if (args[0].equals("safe")) {
                 var world = attacker.getLevel().getDimensionDestinationLevel(1);

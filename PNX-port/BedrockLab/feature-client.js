@@ -116,6 +116,7 @@ client.once('spawn', async () => {
     if (username === 'ArenaTestBot1') {
       n = received.length; sendCommand('/labfeatures tool'); await waitMessage('LAB_TOOL_true', n)
       n = received.length; sendCommand('/vench enchant autosmelt'); await waitMessage('Автоплавка добавлена', n)
+      n = received.length; sendCommand('/labfeatures silk'); await waitMessage('LAB_SILK_minecraft:raw_iron:3', n)
       const cases = [
         ['raw', 'minecraft:iron_ingot:3,'],
         ['cancel', 'minecraft:raw_iron:3,'],
