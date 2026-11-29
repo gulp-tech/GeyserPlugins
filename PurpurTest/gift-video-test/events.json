@@ -1,0 +1,152 @@
+[
+  {
+    "time": 1795994536.528,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"yellow\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaTestOne \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[1772168013,1943550511,-1378425368,133243693]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"multiplayer.player.joined\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994536.564,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"yellow\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"multiplayer.player.joined\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994536.57,
+    "type": "player_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"yellow\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"multiplayer.player.joined\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994537.813,
+    "type": "command",
+    "text": "tp ArenaTestOne 150.5 90 -152.5"
+  },
+  {
+    "time": 1795994537.818,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaTestOne \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[1772168013,1943550511,-1378425368,133243693]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaTestOne\"}},{\"\":{\"type\":\"string\",\"value\":\"150.500000\"}},{\"\":{\"type\":\"string\",\"value\":\"90.000000\"}},{\"\":{\"type\":\"string\",\"value\":\"-152.500000\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"commands.teleport.success.location.single\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994538.763,
+    "type": "command",
+    "text": "gamemode spectator ArenaTestOne"
+  },
+  {
+    "time": 1795994539.713,
+    "type": "command",
+    "text": "gamemode survival ArenaVideo03"
+  },
+  {
+    "time": 1795994540.664,
+    "type": "command",
+    "text": "clear ArenaVideo03"
+  },
+  {
+    "time": 1795994540.666,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"red\"},\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"string\",\"value\":[\"ArenaVideo03\"]}},\"translate\":{\"type\":\"string\",\"value\":\"clear.failed.single\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994541.614,
+    "type": "command",
+    "text": "tp ArenaVideo03 150.5 90 -150.5"
+  },
+  {
+    "time": 1795994541.617,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}},{\"\":{\"type\":\"string\",\"value\":\"150.500000\"}},{\"\":{\"type\":\"string\",\"value\":\"90.000000\"}},{\"\":{\"type\":\"string\",\"value\":\"-150.500000\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"commands.teleport.success.location.single\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994545.154,
+    "type": "ready",
+    "text": "Prepared view; waiting for recording"
+  },
+  {
+    "time": 1795994558.839,
+    "type": "stage",
+    "text": "Подходим к подарку"
+  },
+  {
+    "time": 1795994562.49,
+    "type": "stage",
+    "text": "Открываем подарок — первый раз"
+  },
+  {
+    "time": 1795994564.291,
+    "type": "action",
+    "text": "click 150 90 -154"
+  },
+  {
+    "time": 1795994564.305,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}},{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"hover_event\":{\"type\":\"compound\",\"value\":{\"action\":{\"type\":\"string\",\"value\":\"show_text\"},\"value\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"string\",\"value\":\"\\n\"}},{\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.description\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.title\"}}}}},\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.title\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.square_brackets\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.type.advancement.task\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994564.307,
+    "type": "player_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}},{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"hover_event\":{\"type\":\"compound\",\"value\":{\"action\":{\"type\":\"string\",\"value\":\"show_text\"},\"value\":{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"string\",\"value\":\"\\n\"}},{\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.description\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.title\"}}}}},\"translate\":{\"type\":\"string\",\"value\":\"advancements.story.mine_diamond.title\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.square_brackets\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.type.advancement.task\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994564.32,
+    "type": "player_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"italic\":{\"type\":\"byte\",\"value\":0},\"underlined\":{\"type\":\"byte\",\"value\":0},\"bold\":{\"type\":\"byte\",\"value\":0},\"color\":{\"type\":\"string\",\"value\":\"green\"},\"obfuscated\":{\"type\":\"byte\",\"value\":0},\"strikethrough\":{\"type\":\"byte\",\"value\":0},\"text\":{\"type\":\"string\",\"value\":\"Вы открыли подарок «\"}},{\"italic\":{\"type\":\"byte\",\"value\":0},\"color\":{\"type\":\"string\",\"value\":\"light_purple\"},\"text\":{\"type\":\"string\",\"value\":\"Подарок»!\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994564.321,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"italic\":{\"type\":\"byte\",\"value\":1},\"color\":{\"type\":\"string\",\"value\":\"gray\"},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"string\",\"value\":\"Server\"}},{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"int\",\"value\":1}},{\"color\":{\"type\":\"string\",\"value\":\"white\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"id\":{\"type\":\"string\",\"value\":\"minecraft:diamond\"},\"action\":{\"type\":\"string\",\"value\":\"show_item\"}}},\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"translate\":{\"type\":\"string\",\"value\":\"item.minecraft.diamond\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.square_brackets\"}},{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"commands.give.success.single\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"chat.type.admin\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994566.091,
+    "type": "check",
+    "text": "Подарок открыт",
+    "pass": true
+  },
+  {
+    "time": 1795994566.091,
+    "type": "stage",
+    "text": "Пробуем открыть повторно"
+  },
+  {
+    "time": 1795994567.692,
+    "type": "action",
+    "text": "click 150 90 -154"
+  },
+  {
+    "time": 1795994567.693,
+    "type": "player_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"italic\":{\"type\":\"byte\",\"value\":0},\"underlined\":{\"type\":\"byte\",\"value\":0},\"bold\":{\"type\":\"byte\",\"value\":0},\"color\":{\"type\":\"string\",\"value\":\"gray\"},\"obfuscated\":{\"type\":\"byte\",\"value\":0},\"strikethrough\":{\"type\":\"byte\",\"value\":0},\"text\":{\"type\":\"string\",\"value\":\"Ты уже открывал этот подарок.\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994569.292,
+    "type": "check",
+    "text": "Повторно открыть нельзя",
+    "pass": true
+  },
+  {
+    "time": 1795994569.293,
+    "type": "stage",
+    "text": "Проверяем инвентарь на сервере"
+  },
+  {
+    "time": 1795994570.293,
+    "type": "command",
+    "text": "data get entity ArenaVideo03 Inventory"
+  },
+  {
+    "time": 1795994570.297,
+    "type": "admin_chat",
+    "text": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}},{\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"string\",\"value\":\"[\"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"\":{\"type\":\"string\",\"value\":\"{\"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"Slot\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"color\":{\"type\":\"string\",\"value\":\"gold\"},\"text\":{\"type\":\"string\",\"value\":\"0\"}},{\"color\":{\"type\":\"string\",\"value\":\"red\"},\"text\":{\"type\":\"string\",\"value\":\"b\"}},{\"\":{\"type\":\"string\",\"value\":\",\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"id\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\\\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"text\":{\"type\":\"string\",\"value\":\"minecraft:diamond\"}},{\"\":{\"type\":\"string\",\"value\":\"\\\"\"}},{\"\":{\"type\":\"string\",\"value\":\",\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"count\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"color\":{\"type\":\"string\",\"value\":\"gold\"},\"text\":{\"type\":\"string\",\"value\":\"1\"}},{\"\":{\"type\":\"string\",\"value\":\"}\"}},{\"\":{\"type\":\"string\",\"value\":\"]\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"commands.data.entity.query\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994571.245,
+    "type": "check",
+    "text": "Сервер подтвердил один алмаз",
+    "pass": true,
+    "server_reply": "{\"content\":{\"type\":\"compound\",\"value\":{\"with\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"click_event\":{\"type\":\"compound\",\"value\":{\"command\":{\"type\":\"string\",\"value\":\"/tell ArenaVideo03 \"},\"action\":{\"type\":\"string\",\"value\":\"suggest_command\"}}},\"insertion\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"hover_event\":{\"type\":\"compound\",\"value\":{\"name\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"},\"id\":{\"type\":\"string\",\"value\":\"minecraft:player\"},\"action\":{\"type\":\"string\",\"value\":\"show_entity\"},\"uuid\":{\"type\":\"intArray\",\"value\":[-1179753086,2060205514,-2026749714,-1807146758]}}},\"text\":{\"type\":\"string\",\"value\":\"ArenaVideo03\"}},{\"extra\":{\"type\":\"list\",\"value\":{\"type\":\"compound\",\"value\":[{\"\":{\"type\":\"string\",\"value\":\"[\"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"\":{\"type\":\"string\",\"value\":\"{\"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"Slot\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"color\":{\"type\":\"string\",\"value\":\"gold\"},\"text\":{\"type\":\"string\",\"value\":\"0\"}},{\"color\":{\"type\":\"string\",\"value\":\"red\"},\"text\":{\"type\":\"string\",\"value\":\"b\"}},{\"\":{\"type\":\"string\",\"value\":\",\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"id\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\\\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"green\"},\"text\":{\"type\":\"string\",\"value\":\"minecraft:diamond\"}},{\"\":{\"type\":\"string\",\"value\":\"\\\"\"}},{\"\":{\"type\":\"string\",\"value\":\",\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"\":{\"type\":\"string\",\"value\":\"\"}},{\"color\":{\"type\":\"string\",\"value\":\"aqua\"},\"text\":{\"type\":\"string\",\"value\":\"count\"}},{\"\":{\"type\":\"string\",\"value\":\":\"}},{\"\":{\"type\":\"string\",\"value\":\" \"}},{\"color\":{\"type\":\"string\",\"value\":\"gold\"},\"text\":{\"type\":\"string\",\"value\":\"1\"}},{\"\":{\"type\":\"string\",\"value\":\"}\"}},{\"\":{\"type\":\"string\",\"value\":\"]\"}}]}},\"text\":{\"type\":\"string\",\"value\":\"\"}}]}},\"translate\":{\"type\":\"string\",\"value\":\"commands.data.entity.query\"}}},\"isActionBar\":false}"
+  },
+  {
+    "time": 1795994573.445,
+    "type": "finished",
+    "text": "Сценарий закончен",
+    "passed": true
+  }
+]
