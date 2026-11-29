@@ -1,0 +1,13 @@
+name: LMtops
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.tops.LMtops
+api: ['3.0.0']
+author: musd348
+description: 'Partial PNX statistics experiment, not for production'
+commands:
+  top:
+    description: 'Experimental statistics leaderboard'
+    aliases: [tops]
+permissions:
+  lmtops.use:
+    default: true

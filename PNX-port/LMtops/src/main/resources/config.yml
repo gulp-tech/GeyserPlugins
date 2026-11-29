@@ -1,0 +1,5 @@
+# Partial port; not for a live server.
+experimental-enable: false
+top-limit: 10
+kill-farm-interval-seconds: 60
+auto-save-seconds: 60

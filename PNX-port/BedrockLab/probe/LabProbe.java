@@ -152,6 +152,21 @@ public final class LabProbe extends PluginBase implements Listener {
                 }
                 return true;
             }
+            if (args[0].equals("lmtweaken")) {
+                Player victim = getServer().getPlayerExact("ArenaTestBot2");
+                if (victim == null) return true;
+                victim.noDamageTicks = 0; victim.setHealth(2);
+                attacker.sendMessage("LAB_LMT_WEAKENED"); return true;
+            }
+            if (args[0].equals("lmtsynth")) {
+                Player victim = getServer().getPlayerExact("ArenaTestBot2");
+                if (victim == null) return true;
+                var cancelled = new org.powernukkitx.event.player.PlayerDeathEvent(victim, org.powernukkitx.item.Item.EMPTY_ARRAY, "fixture", 0);
+                cancelled.setCancelled(); getServer().getPluginManager().callEvent(cancelled);
+                var accepted = new org.powernukkitx.event.player.PlayerDeathEvent(victim, org.powernukkitx.item.Item.EMPTY_ARRAY, "fixture", 0);
+                getServer().getPluginManager().callEvent(accepted);
+                attacker.sendMessage("LAB_LMT_SYNTH_DONE"); return true;
+            }
             if (args[0].equals("pvphealth")) {
                 Player victim = getServer().getPlayerExact("ArenaTestBot2");
                 attacker.sendMessage("LAB_PVP_HEALTH_" + (victim == null ? "missing" : victim.getHealthCurrent())); return true;

@@ -11,6 +11,10 @@ public final class HelpersTest {
         check(Helpers.remainingSeconds(1000, 6000) == 5, "5 seconds");
         check(Helpers.remainingSeconds(1001, 6000) == 5, "round up");
         check(Helpers.remainingSeconds(6000, 6000) == 0, "expired");
+        java.util.Map<String,Long> cooldowns = new java.util.HashMap<>();
+        cooldowns.put("expired", 5000L); cooldowns.put("boundary", 6000L); cooldowns.put("active", 6001L);
+        Helpers.pruneExpired(cooldowns, 6000);
+        check(cooldowns.equals(java.util.Map.of("active", 6001L)), "only expired cooldowns removed");
         System.out.println("HelpersTest passed");
     }
     private static void check(boolean ok, String name) { if (!ok) throw new AssertionError(name); }

@@ -31,6 +31,9 @@ public final class VoidNV extends PluginBase implements Listener {
                 EventPriority.MONITOR, (listener, event) -> ((VoidNV) listener).onDeath((PlayerDeathEvent) event), this, true);
         getServer().getPluginManager().registerEvent(PlayerQuitEvent.class, this,
                 EventPriority.NORMAL, (listener, event) -> ((VoidNV) listener).onQuit((PlayerQuitEvent) event), this);
+        // Keep reconnect cooldowns, but don't retain expired UUIDs forever.
+        getServer().getScheduler().scheduleRepeatingTask(this,
+                () -> Helpers.pruneExpired(cooldowns, System.currentTimeMillis()), 1200);
     }
 
     @Override

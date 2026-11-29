@@ -51,5 +51,9 @@ final class Helpers {
         return delta / 1000 + (delta % 1000 == 0 ? 0 : 1);
     }
 
+    static <K> void pruneExpired(java.util.Map<K, Long> cooldowns, long now) {
+        cooldowns.values().removeIf(deadline -> deadline <= now);
+    }
+
     private Helpers() {}
 }
