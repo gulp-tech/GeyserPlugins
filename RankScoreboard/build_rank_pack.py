@@ -21,7 +21,7 @@ OLD_CELL = 128
 CELL = 32
 HEIGHT = 7
 MAX_WIDTH = 30
-Y = 24
+Y = 13  # V2: move the artwork 11px up, calibrated from the supplied Bedrock screenshot.
 RANKS = 15
 
 
@@ -59,16 +59,16 @@ def build(source: Path, output: Path) -> None:
             scale = min(MAX_WIDTH / art.width, HEIGHT / art.height)
             size = (max(1, round(art.width * scale)), max(1, round(art.height * scale)))
             art = art.resize(size, Image.Resampling.LANCZOS)
-            # Keep every sprite in the bottom 8 pixels: 7 art + 1 transparent.
+            # Placement is based on the user screenshot, not a guaranteed Bedrock baseline.
             atlas.paste(art, (index * CELL, Y + (HEIGHT - size[1])))
         glyph = io.BytesIO()
         atlas.save(glyph, format='PNG', optimize=True)
         manifest = json.loads(original.read('manifest.json'))
         # Keep both original UUIDs; bump version so clients can identify an update.
-        manifest['header']['version'] = [1, 0, 13]
+        manifest['header']['version'] = [1, 0, 14]
         for module in manifest['modules']:
             if module.get('type') == 'resources':
-                module['version'] = [1, 0, 13]
+                module['version'] = [1, 0, 14]
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, 'w') as result:
             for entry in original.infolist():

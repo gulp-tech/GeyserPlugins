@@ -18,9 +18,9 @@ with zipfile.ZipFile(io.BytesIO(inner)) as old, zipfile.ZipFile(output) as new:
             assert old.read(name) == new.read(name), name
     previous, manifest = map(json.loads, (old.read('manifest.json'), new.read('manifest.json')))
     assert manifest['header']['uuid'] == previous['header']['uuid']
-    assert manifest['header']['version'] == [1, 0, 13]
+    assert manifest['header']['version'] == [1, 0, 14]
     assert manifest['modules'][0]['uuid'] == previous['modules'][0]['uuid']
-    assert manifest['modules'][0]['version'] == [1, 0, 13]
+    assert manifest['modules'][0]['version'] == [1, 0, 14]
     atlas = Image.open(io.BytesIO(new.read('font/glyph_E2.png'))).convert('RGBA')
     assert atlas.size == (512, 512)
     for i in range(256):
@@ -29,7 +29,14 @@ with zipfile.ZipFile(io.BytesIO(inner)) as old, zipfile.ZipFile(output) as new:
         bounds = tile.getchannel('A').getbbox()
         if 1 <= i <= 15:
             assert bounds is not None and bounds[0] == 0 and bounds[2] <= 30, (i, bounds)
-            assert 24 <= bounds[1] < bounds[3] <= 31, (i, bounds)
+            assert 13 <= bounds[1] < bounds[3] <= 20, (i, bounds)
         else:
             assert bounds is None, (i, bounds)
-print('PASS: package, manifest, unchanged assets and 15 glyph bounds; not a Bedrock client test')
+# V2 changes only vertical placement of rank pixels, compared with V1.
+if len(sys.argv) > 3:
+    with zipfile.ZipFile(sys.argv[3]) as prior:
+        old_atlas = Image.open(io.BytesIO(prior.read('font/glyph_E2.png'))).convert('RGBA')
+        for i in range(1, 16):
+            x = i * 32
+            assert atlas.crop((x, 13, x + 32, 20)).tobytes() == old_atlas.crop((x, 24, x + 32, 31)).tobytes(), i
+print('PASS: package, unchanged assets, glyph bounds and V1 shift; not a Bedrock client test')
