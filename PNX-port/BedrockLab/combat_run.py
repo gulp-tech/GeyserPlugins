@@ -9,7 +9,7 @@ work = runner/'pnx-combat-lab'; (work/'plugins').mkdir(parents=True)
 for name in ('VoidNV', 'VoidMusic', 'VoidCombat', 'BedrockLabProbe'):
     shutil.copy(runner/'pnx-bedrock-build'/(name+'.jar'), work/'plugins')
 settings = work/'plugins'/'VoidCombat'; settings.mkdir()
-(settings/'config.yml').write_text('experimental-enable: true\ncombat:\n  duration-seconds: 15\n  allowed-commands: [combat, labattack]\n  safe:\n    worlds: [world@1]\ncooldowns:\n  vanilla:\n    golden-apple: 2\n    enchanted-golden-apple: 4\n    healing-potion: 4\n', encoding='utf8')
+(settings/'config.yml').write_text('experimental-enable: true\ncombat:\n  duration-seconds: 15\n  allowed-commands: [combat, labattack]\n  safe:\n    worlds: [world@1]\ncooldowns:\n  vanilla:\n    golden-apple: 2\n    enchanted-golden-apple: 4\n    healing-potion: 4\nfireworks:\n  block-in-combat: true\n  banned-worlds: [world@1]\nelytra:\n  banned-worlds: [world@1]\n', encoding='utf8')
 (work/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf8')
 jar=runner/'pnx'/'PowerNukkitX-beta'/'build'/'powernukkitx.jar'; log=work/'server.log'
 with log.open('wb') as stream:
@@ -37,9 +37,12 @@ with log.open('wb') as stream:
             if proc.returncode or 'COMBAT_BOT_PASS' not in result: raise RuntimeError('combat bot failed: '+result[-5000:])
         p.stdin.write(b'stop\n'); p.stdin.flush(); p.wait(timeout=45)
         if p.returncode: raise RuntimeError('server exit '+str(p.returncode))
-        print('COMBAT_LAB_PASS: synthetic cancelled and accepted damage; two players, blocked commands and expiry')
+        print('COMBAT_LAB_PASS: synthetic combat, firework network use, glide rules, cooldowns, bossbar and expiry')
     except BaseException as e:
         print('--- PNX log ---\n'+log.read_text(encoding='utf8',errors='replace')[-16000:],file=sys.stderr)
+        server_detail = log.read_text(encoding='utf8', errors='replace')[-6000:]
+        escaped_server = server_detail.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+        print('::error title=offline PNX server log::' + escaped_server, flush=True)
         # Keep failure details available as annotations even when CI log archives
         # cannot be downloaded. These are disposable offline test identities.
         for proc,out,path in bots:

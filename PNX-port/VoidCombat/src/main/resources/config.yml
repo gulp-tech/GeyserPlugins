@@ -28,3 +28,10 @@ cooldowns:
     golden-apple: 30
     enchanted-golden-apple: 180
     healing-potion: 15
+
+# Unqualified folder names select the overworld only; add @1/@2 for other dimensions.
+fireworks:
+  block-in-combat: true
+  banned-worlds: [world, pvp]
+elytra:
+  banned-worlds: [world, pvp]

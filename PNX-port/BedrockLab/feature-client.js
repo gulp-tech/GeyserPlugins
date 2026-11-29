@@ -93,6 +93,10 @@ client.once('spawn', async () => {
       await waitPacket('set_title', p => (p.text || '').includes('VoidPE'))
       await new Promise(resolve => setTimeout(resolve, 3500))
       assert.ok(!received.some(x => x.name === 'set_display_objective' && x.packet.objective_name?.startsWith('vt')), 'hidden sidebar reappeared after restart')
+      if (username === 'ArenaTestBot1') {
+        let n = received.length; sendCommand('/labfeatures lore'); await waitMessage('LAB_LORE_§6Автоплавка|§7Fixture lore_yes', n)
+        n = received.length; sendCommand('/labfeatures real'); await waitMessage('LAB_REAL_real_true_minecraft:air_minecraft:iron_ingot:1,', n)
+      }
       const n = received.length; sendCommand('/voidtab toggle')
       await waitMessage('Скорборд включён', n)
       await waitPacket('set_score', p => p.entries?.some(e => (e.custom_name || '').includes(username)), n)
@@ -132,6 +136,8 @@ client.once('spawn', async () => {
       }
       n = received.length; sendCommand('/labfeatures realsilk')
       await waitMessage('LAB_REAL_realsilk_true_minecraft:air_minecraft:iron_ore:1,', n)
+      n = received.length; sendCommand('/labfeatures realfortune')
+      await waitUntil(() => received.slice(n).some(x => x.name === 'text' && /LAB_REAL_realfortune_true_minecraft:air_minecraft:iron_ingot:[1-4],/.test(x.packet.message || '')), 'fortune smelted drops')
       n = received.length; sendCommand('/labfeatures realcancel')
       await waitMessage('LAB_REAL_realcancel_false_minecraft:iron_ore_', n)
       n = received.length; sendCommand('/labfeatures real')

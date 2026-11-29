@@ -18,6 +18,7 @@ public final class LabProbe extends PluginBase implements Listener {
     private boolean cancelBlock;
     private boolean cancelConsume;
     private boolean cancelProjectile;
+    private final java.util.Set<java.util.UUID> watchInteract = new java.util.HashSet<>();
     private final java.util.Map<java.util.UUID, Long> foreignBars = new java.util.HashMap<>();
     private final java.util.Set<String> ready = new java.util.HashSet<>();
     @Override public void onEnable() {
@@ -32,6 +33,11 @@ public final class LabProbe extends PluginBase implements Listener {
             (listener, event) -> { if (((LabProbe) listener).cancelNext) ((PlayerTeleportEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.EntityDamageEvent.class, this, EventPriority.LOWEST,
             (listener, event) -> { if (((LabProbe) listener).cancelNextDamage) { ((LabProbe) listener).cancelSeen = true; ((org.powernukkitx.event.entity.EntityDamageEvent) event).setCancelled(); } }, this);
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.player.PlayerInteractEvent.class, this, EventPriority.MONITOR,
+            (listener, event) -> {
+                var plugin = (LabProbe) listener; var ev = (org.powernukkitx.event.player.PlayerInteractEvent) event;
+                if (plugin.watchInteract.remove(ev.getPlayer().getUniqueId())) ev.getPlayer().sendMessage("LAB_NET_INTERACT_" + ev.isCancelled());
+            }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.player.PlayerItemConsumeEvent.class, this, EventPriority.HIGHEST,
             (listener, event) -> { if (((LabProbe) listener).cancelConsume) ((org.powernukkitx.event.player.PlayerItemConsumeEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.ProjectileLaunchEvent.class, this, EventPriority.HIGHEST,
@@ -65,7 +71,7 @@ public final class LabProbe extends PluginBase implements Listener {
                 getServer().getPluginManager().callEvent(ev);
                 p.sendMessage("LAB_SILK_" + ev.getDrops()[0].getId() + ":" + ev.getDrops()[0].getCount()); return true;
             }
-            if (args[0].equals("real") || args[0].equals("realcancel") || args[0].equals("realsilk")) {
+            if (args[0].equals("real") || args[0].equals("realcancel") || args[0].equals("realsilk") || args[0].equals("realfortune")) {
                 var level = p.getLevel();
                 var pos = new org.powernukkitx.math.Vector3(p.getFloorX() + 32, 100, p.getFloorZ() + 32);
                 if (!level.setBlock(pos, org.powernukkitx.block.Block.get("minecraft:iron_ore"))) { p.sendMessage("LAB_REAL_PLACE_FAIL"); return true; }
@@ -73,6 +79,7 @@ public final class LabProbe extends PluginBase implements Listener {
                 org.powernukkitx.item.Item result;
                 var tool = p.getItemInHand().clone();
                 if (args[0].equals("realsilk")) tool.addEnchantment(org.powernukkitx.item.enchantment.Enchantment.getEnchantment(org.powernukkitx.item.enchantment.Enchantment.ID_SILK_TOUCH));
+                if (args[0].equals("realfortune")) tool.addEnchantment(org.powernukkitx.item.enchantment.Enchantment.getEnchantment(org.powernukkitx.item.enchantment.Enchantment.ID_FORTUNE_DIGGING).setLevel(3));
                 try { result = level.useBreakOn(pos, tool, p, false); }
                 finally { cancelBlock = false; }
                 StringBuilder found = new StringBuilder();
@@ -139,6 +146,44 @@ public final class LabProbe extends PluginBase implements Listener {
             if (args[0].equals("foreigncheck")) {
                 Long id = foreignBars.get(attacker.getUniqueId());
                 attacker.sendMessage("LAB_FOREIGN_EXISTS_" + (id != null && attacker.getDummyBossBar(id) != null)); return true;
+            }
+            if (args[0].equals("netrocket") || args[0].equals("netcross")) {
+                boolean cross = args[0].equals("netcross");
+                var item = org.powernukkitx.item.Item.get(cross ? "minecraft:crossbow" : "minecraft:firework_rocket");
+                if (cross) ((org.powernukkitx.item.ItemCrossbow) item).loadArrow(attacker, org.powernukkitx.item.Item.get("minecraft:firework_rocket"));
+                attacker.getInventory().setItemInMainHand(item);
+                int slot = attacker.getInventory().getHeldItemIndex();
+                watchInteract.add(attacker.getUniqueId()); attacker.getInventory().sendSlot(slot, attacker);
+                attacker.sendMessage("LAB_NET_READY_" + slot); return true;
+            }
+            if (args[0].equals("netcheck")) {
+                var item = attacker.getItemInHand();
+                boolean charged = item instanceof org.powernukkitx.item.ItemCrossbow bow && bow.isLoaded();
+                attacker.sendMessage("LAB_NET_CHECK_" + item.getId() + "_" + item.getCount() + "_" + charged); return true;
+            }
+            if (args[0].startsWith("testglide")) {
+                String mode = args[0].substring("testglide".length());
+                if (mode.equals("set")) { attacker.getInventory().setChestplate(org.powernukkitx.item.Item.get("minecraft:elytra")); attacker.setGliding(true); attacker.sendMessage("LAB_GLIDE_SET_" + attacker.isGliding()); return true; }
+                if (mode.equals("status")) { attacker.sendMessage("LAB_GLIDE_STATUS_" + attacker.isGliding()); return true; }
+                boolean start = mode.equals("start");
+                var ev = new org.powernukkitx.event.player.PlayerToggleGlideEvent(attacker, start);
+                getServer().getPluginManager().callEvent(ev);
+                attacker.sendMessage("LAB_GLIDE_" + mode + "_" + ev.isCancelled()); return true;
+            }
+            if (args[0].startsWith("testfire")) {
+                String mode = args[0].substring("testfire".length());
+                boolean cross = mode.startsWith("cross");
+                var item = org.powernukkitx.item.Item.get(cross ? "minecraft:crossbow" : "minecraft:firework_rocket");
+                if (cross && !mode.equals("crossempty")) {
+                    var bow = (org.powernukkitx.item.ItemCrossbow) item;
+                    bow.loadArrow(attacker, org.powernukkitx.item.Item.get(mode.equals("crossarrow") ? "minecraft:arrow" : "minecraft:firework_rocket"));
+                }
+                var action = mode.equals("left") ? org.powernukkitx.event.player.PlayerInteractEvent.Action.LEFT_CLICK_BLOCK : mode.equals("block") ? org.powernukkitx.event.player.PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK : mode.equals("hold") ? org.powernukkitx.event.player.PlayerInteractEvent.Action.RIGHT_HOLD_BLOCK : org.powernukkitx.event.player.PlayerInteractEvent.Action.RIGHT_CLICK_AIR;
+                var ev = new org.powernukkitx.event.player.PlayerInteractEvent(attacker, item, attacker.getPosition(), org.powernukkitx.math.BlockFace.UP, action);
+                getServer().getPluginManager().callEvent(ev);
+                if (mode.equals("crossfire") && !ev.isCancelled()) item.onClickAir(attacker, attacker.getDirectionVector());
+                String charged = item instanceof org.powernukkitx.item.ItemCrossbow bow ? "_" + bow.isLoaded() : "";
+                attacker.sendMessage("LAB_FIRE_" + mode + "_" + ev.isCancelled() + charged); return true;
             }
             if (args[0].equals("flyon")) {
                 attacker.setAllowFlight(true); attacker.setFlying(true);

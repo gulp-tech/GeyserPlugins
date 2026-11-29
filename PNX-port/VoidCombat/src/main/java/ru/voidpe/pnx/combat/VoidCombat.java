@@ -16,15 +16,19 @@ import org.powernukkitx.event.player.PlayerCommandPreprocessEvent;
 import org.powernukkitx.event.player.PlayerDeathEvent;
 import org.powernukkitx.event.player.PlayerQuitEvent;
 import org.powernukkitx.event.player.PlayerToggleFlightEvent;
+import org.powernukkitx.event.player.PlayerToggleGlideEvent;
+import org.powernukkitx.event.player.PlayerInteractEvent;
 import org.powernukkitx.event.player.PlayerItemConsumeEvent;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.item.ItemPotion;
+import org.powernukkitx.item.ItemCrossbow;
+import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.utils.DummyBossBar;
 import org.powernukkitx.utils.BossBarColor;
 import org.powernukkitx.plugin.PluginBase;
 import java.util.*;
 
-/** Partial test-only combat tagging; safe-zone integration and item rules are not implemented. */
+/** Experimental PNX subset; region protection and custom item rules are not implemented. */
 public final class VoidCombat extends PluginBase implements Listener {
     private CombatTracker tracker;
     private final ItemCooldowns cooldowns = new ItemCooldowns(System::nanoTime);
@@ -38,6 +42,9 @@ public final class VoidCombat extends PluginBase implements Listener {
     private Set<String> allowed;
     private final Set<String> blockedFlightCommands = new HashSet<>();
     private final Set<String> safeWorlds = new HashSet<>();
+    private final Set<String> noFireworkWorlds = new HashSet<>();
+    private final Set<String> noElytraWorlds = new HashSet<>();
+    private boolean blockFireworksInCombat;
     private boolean disableFly;
     private boolean blockAll;
     @Override public void onEnable() {
@@ -72,6 +79,9 @@ public final class VoidCombat extends PluginBase implements Listener {
         actionbarFormat = getConfig().getString("combat.display.actionbar-format", "&cРежим боя: &f{seconds} сек. &8[{bar}&8]");
         try { bossbarColor = BossBarColor.valueOf(getConfig().getString("combat.display.bossbar-color", "RED").toUpperCase(Locale.ROOT)); }
         catch (IllegalArgumentException ex) { bossbarColor = BossBarColor.RED; getLogger().warning("Invalid bossbar color, using RED"); }
+        noFireworkWorlds.addAll(getConfig().getStringList("fireworks.banned-worlds"));
+        noElytraWorlds.addAll(getConfig().getStringList("elytra.banned-worlds"));
+        blockFireworksInCombat = getConfig().getBoolean("fireworks.block-in-combat", true);
         disableFly = getConfig().getBoolean("combat.disable-fly", true);
         blockAll = getConfig().getBoolean("combat.block-all-commands", true);
         for (String entry : getConfig().getStringList("combat.block-fly-commands")) {
@@ -86,6 +96,10 @@ public final class VoidCombat extends PluginBase implements Listener {
             (l, e) -> ((VoidCombat) l).onPlayerCommand((PlayerCommandPreprocessEvent) e), this, true);
         pm.registerEvent(PlayerToggleFlightEvent.class, this, EventPriority.HIGH,
             (l, e) -> ((VoidCombat) l).onFlight((PlayerToggleFlightEvent) e), this, true);
+        pm.registerEvent(PlayerToggleGlideEvent.class, this, EventPriority.HIGH,
+            (l, e) -> ((VoidCombat) l).onGlide((PlayerToggleGlideEvent) e), this, true);
+        pm.registerEvent(PlayerInteractEvent.class, this, EventPriority.LOWEST,
+            (l, e) -> ((VoidCombat) l).onInteract((PlayerInteractEvent) e), this, true);
         pm.registerEvent(PlayerItemConsumeEvent.class, this, EventPriority.HIGHEST,
             (l, e) -> ((VoidCombat) l).checkConsume((PlayerItemConsumeEvent) e), this, true);
         pm.registerEvent(PlayerItemConsumeEvent.class, this, EventPriority.MONITOR,
@@ -103,13 +117,14 @@ public final class VoidCombat extends PluginBase implements Listener {
             for (Player player : getServer().getOnlinePlayers().values()) {
                 if (safe(player)) clearCombat(player);
                 else if (disableFly && fighting(player)) stopFlight(player);
+                if (noElytra(player) && player.isGliding()) player.setGliding(false);
             }
         }, 1);
         getServer().getScheduler().scheduleRepeatingTask(this, () -> {
             if (!testEnabled) return;
             for (Player player : getServer().getOnlinePlayers().values()) updateDisplay(player);
         }, 20);
-        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones, custom-item cooldowns and fireworks are NOT implemented. Do not use on a live server.");
+        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones and custom-item cooldowns are NOT implemented; firework restrictions require real-client testing. Do not use on a live server.");
     }
     private void onDamage(EntityDamageEvent source) {
         if (!testEnabled || !(source instanceof EntityDamageByEntityEvent hit) || !(hit.getEntity() instanceof Player victim)
@@ -132,9 +147,31 @@ public final class VoidCombat extends PluginBase implements Listener {
     }
     private boolean safe(Player player) {
         if (player.getLevel() == null) return true;
-        String folder = player.getLevel().getFolderName().toLowerCase(Locale.ROOT);
-        int dimension = player.getLevel().getDimension();
-        return safeWorlds.contains(folder + "@" + dimension) || (dimension == 0 && safeWorlds.contains(folder));
+        return WorldRules.matches(safeWorlds, player.getLevel().getFolderName(), player.getLevel().getDimension());
+    }
+    private boolean inWorlds(Player p, Set<String> worlds) {
+        return p.getLevel() != null && WorldRules.matches(worlds, p.getLevel().getFolderName(), p.getLevel().getDimension());
+    }
+    private boolean noElytra(Player p) { return testEnabled && inWorlds(p, noElytraWorlds); }
+    private boolean noFireworks(Player p) {
+        return testEnabled && (inWorlds(p, noFireworkWorlds) || (blockFireworksInCombat && fighting(p)) || (noElytra(p) && p.isGliding()));
+    }
+    private void onGlide(PlayerToggleGlideEvent event) {
+        if (event.isGliding() && noElytra(event.getPlayer())) {
+            event.setCancelled(); event.getPlayer().sendMessage("§cЭлитры в этом мире запрещены.");
+        }
+    }
+    private void onInteract(PlayerInteractEvent event) {
+        PlayerInteractEvent.Action action = event.getAction();
+        if (action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR && action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK
+                && action != PlayerInteractEvent.Action.RIGHT_HOLD_BLOCK) return;
+        Item item = event.getItem();
+        if (item == null || !noFireworks(event.getPlayer())) return;
+        boolean rocket = item.getId().equals(Item.FIREWORK_ROCKET);
+        if (item instanceof ItemCrossbow && item.getNbtEntry("chargedItem") instanceof CompoundTag charged)
+            rocket = charged.getByte("Count") > 0 && Item.FIREWORK_ROCKET.equals(charged.getString("Name"));
+        if (!rocket) return;
+        event.setCancelled(); event.getPlayer().sendMessage("§cФейерверки здесь запрещены.");
     }
     private boolean fighting(Player player) {
         if (safe(player)) { clearCombat(player); return false; }

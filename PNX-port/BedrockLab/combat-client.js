@@ -77,7 +77,7 @@ function waitUntil (predicate, label, timeout = 15000) {
 }
 client.on('status', state => print('STATUS', state))
 client.on('resource_packs_info', packet => { packCount = packet.texture_packs?.length || 0; print('RESOURCE_PACKS', { must_accept: packet.must_accept, count: packCount }) })
-for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output', 'boss_event', 'set_title']) client.on(name, packet => {
+for (const name of ['play_sound', 'stop_sound', 'mob_effect', 'text', 'command_output', 'boss_event', 'set_title', 'inventory_slot']) client.on(name, packet => {
   // Ambient mob sounds are unrelated and can overwhelm test logs in a real world.
   if (name === 'play_sound' && packet.name !== 'voidpe:spawn_music') return
   received.push({ name, packet }); print(name, packet)
@@ -92,8 +92,30 @@ client.once('spawn', async () => {
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
     sendCommand('/labattack ready')
     await waitMessage('LAB_COMBAT_BOTH_READY', 0, 45000)
+    const networkUse = async (kind, expectCancelled, expectedItem) => {
+      let n = received.length; sendCommand('/labattack net' + kind); await waitMessage('LAB_NET_READY_', n)
+      const ready = received.slice(n).find(x => x.name === 'text' && (x.packet.message || '').includes('LAB_NET_READY_')).packet.message
+      const slot = Number(ready.split('LAB_NET_READY_')[1])
+      await waitUntil(() => received.slice(n).some(x => x.name === 'inventory_slot' && x.packet.slot === slot && x.packet.item?.count > 0), 'network inventory slot')
+      const packet = received.slice(n).filter(x => x.name === 'inventory_slot' && x.packet.slot === slot && x.packet.item?.count > 0).at(-1).packet
+      n = received.length
+      client.queue('inventory_transaction', { transaction: {
+        legacy: { legacy_request_id: 0 }, transaction_type: 'item_use', actions: [], transaction_data: {
+          action_type: 'click_air', trigger_type: 'player_input', block_position: { x: 0, y: 0, z: 0 }, face: 1,
+          hotbar_slot: slot, hand: 'main_hand', held_item: packet.item, player_pos: { x: 0, y: 0, z: 0 },
+          click_pos: { x: 0, y: 0, z: 0 }, block_runtime_id: 0, client_prediction: 'failure', client_cooldown_state: 'off'
+        }
+      } })
+      await waitMessage('LAB_NET_INTERACT_' + expectCancelled, n)
+      n = received.length; sendCommand('/labattack netcheck'); await waitMessage('LAB_NET_CHECK_' + expectedItem, n)
+    }
     if (username === 'ArenaTestBot1') {
       await pause(5000) // PNX grants 60 ticks of spawn invulnerability
+      await networkUse('rocket', false, 'minecraft:firework_rocket_1_false')
+      await networkUse('cross', false, 'minecraft:crossbow_1_false')
+      let t = received.length; sendCommand('/labattack testfireair'); await waitMessage('LAB_FIRE_air_false', t)
+      t = received.length; sendCommand('/labattack testfirecrossfire'); await waitMessage('LAB_FIRE_crossfire_false_false', t)
+      t = received.length; sendCommand('/labattack testglidestart'); await waitMessage('LAB_GLIDE_start_false', t)
       sendCommand('/labattack foreignbar'); await waitMessage('LAB_FOREIGN_CREATED')
       await waitUntil(() => received.some(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && x.packet.title === 'LAB_OTHER_PLUGIN_BAR'), 'foreign bossbar')
       sendCommand('/labattack flyon'); await waitMessage('LAB_FLY_PREP_true_true')
@@ -111,7 +133,19 @@ client.once('spawn', async () => {
     await waitUntil(() => received.some(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && (x.packet.title || '').includes('Режим боя')), 'combat bossbar')
     await waitUntil(() => received.some(x => x.name === 'set_title' && (x.packet.text || '').includes('Режим боя')), 'combat actionbar')
     const barId = received.find(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && (x.packet.title || '').includes('Режим боя')).packet.target_entity_id
+    if (username === 'ArenaTestBot1') {
+      await networkUse('rocket', true, 'minecraft:firework_rocket_1_false')
+      await networkUse('cross', true, 'minecraft:crossbow_1_true')
+    }
     let n = received.length
+    for (const mode of ['air', 'block', 'hold']) {
+      n = received.length; sendCommand('/labattack testfire' + mode); await waitMessage('LAB_FIRE_' + mode + '_true', n)
+    }
+    n = received.length; sendCommand('/labattack testfireleft'); await waitMessage('LAB_FIRE_left_false', n)
+    n = received.length; sendCommand('/labattack testfirecrossfire'); await waitMessage('LAB_FIRE_crossfire_true_true', n)
+    n = received.length; sendCommand('/labattack testfirecrossarrow'); await waitMessage('LAB_FIRE_crossarrow_false_true', n)
+    n = received.length; sendCommand('/labattack testfirecrossempty'); await waitMessage('LAB_FIRE_crossempty_false_false', n)
+    n = received.length
     sendCommand('/labattack applecancel'); await waitMessage('LAB_APPLE_applecancel_false_3', n)
     n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_true_2', n)
     n = received.length; sendCommand('/labattack apple'); await waitMessage('LAB_APPLE_apple_false_3', n)
@@ -138,12 +172,20 @@ client.once('spawn', async () => {
     if (username === 'ArenaTestBot1') {
       await waitUntil(() => received.some(x => x.name === 'play_sound' && x.packet.name === 'voidpe:spawn_music'), 'music start')
       // A successful world transition clears a live tag, without waiting for expiry.
+      n = received.length; sendCommand('/labattack testglideset'); await waitMessage('LAB_GLIDE_SET_true', n)
       n = received.length; sendCommand('/labattack safe')
       await waitMessage('LAB_SAFE_OK', n)
       const foreignBarId = received.find(x => x.name === 'boss_event' && x.packet.type === 'show_bar' && x.packet.title === 'LAB_OTHER_PLUGIN_BAR').packet.target_entity_id
       await waitUntil(() => received.slice(n).some(x => x.name === 'boss_event' && x.packet.type === 'hide_bar' && x.packet.target_entity_id === barId), 'bossbar removed in safe world')
       await waitUntil(() => received.slice(n).some(x => x.name === 'stop_sound' && x.packet.name === 'voidpe:spawn_music' && !x.packet.stop_all), 'music stops in nether')
       assert.ok(!received.some(x => x.name === 'boss_event' && x.packet.type === 'hide_bar' && x.packet.target_entity_id === foreignBarId), 'another plugin bossbar removed')
+      n = received.length; sendCommand('/labattack testglidestatus'); await waitMessage('LAB_GLIDE_STATUS_false', n)
+      n = received.length; sendCommand('/labattack testglidestart'); await waitMessage('LAB_GLIDE_start_true', n)
+      n = received.length; sendCommand('/labattack testglidestop'); await waitMessage('LAB_GLIDE_stop_false', n)
+      n = received.length; sendCommand('/labattack testfireair'); await waitMessage('LAB_FIRE_air_true', n)
+      n = received.length; sendCommand('/labattack testfirecrossfire'); await waitMessage('LAB_FIRE_crossfire_true_true', n)
+      await networkUse('rocket', true, 'minecraft:firework_rocket_1_false')
+      await networkUse('cross', true, 'minecraft:crossbow_1_true')
       n = received.length; sendCommand('/labattack foreigncheck'); await waitMessage('LAB_FOREIGN_EXISTS_true', n)
       n = received.length; sendCommand('/combat')
       await waitMessage('Вы не в режиме боя', n)
