@@ -14,6 +14,9 @@ public final class CombatTrackerTest {
         time.set(3_000_000_000L); check(!tracker.active(a) && tracker.remainingNanos(a) == 0, "tag expires at deadline");
         tracker.tag(a); time.addAndGet(2_000_000_000L); tracker.tag(a); tracker.tag(b);
         time.addAndGet(2_000_000_000L); check(tracker.active(a) && tracker.active(b), "refresh and separate players");
+        tracker.setDuration(1); check(tracker.tagDurationNanos(a) == 3_000_000_000L && tracker.active(a), "existing deadline unchanged");
+        tracker.tag(b); check(tracker.tagDurationNanos(b) == 1_000_000_000L, "new tag uses new duration");
+        tracker.setDuration(3);
         tracker.clear(a); check(!tracker.active(a) && tracker.active(b), "clear only one player");
         tracker.clearAll(); check(!tracker.active(b), "clear all on disable");
         time.set(Long.MAX_VALUE - 1_000_000_000L); tracker.tag(a); time.addAndGet(2_000_000_000L);

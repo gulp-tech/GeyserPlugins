@@ -12,3 +12,5 @@ commands:
 permissions:
   voidcombat.use:
     default: true
+  voidcombat.admin:
+    default: op

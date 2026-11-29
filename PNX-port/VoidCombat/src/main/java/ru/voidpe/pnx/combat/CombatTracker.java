@@ -4,26 +4,32 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.LongSupplier;
 
-/** Ephemeral monotonic combat tags. Never claim persistence across a restart. */
+/** Monotonic, in-memory combat tags; changing duration affects only future tags. */
 public final class CombatTracker {
-    private final Map<UUID, Long> startNanos = new ConcurrentHashMap<>();
+    private record Tag(long start, long duration) {}
+    private final Map<UUID, Tag> tags = new ConcurrentHashMap<>();
     private final LongSupplier clock;
-    private final long durationNanos;
+    private volatile long durationNanos;
     public CombatTracker(long seconds, LongSupplier clock) {
+        this.clock = Objects.requireNonNull(clock); setDuration(seconds);
+    }
+    public void setDuration(long seconds) {
         if (seconds < 1 || seconds > 3600) throw new IllegalArgumentException("duration must be 1..3600 seconds");
         this.durationNanos = seconds * 1_000_000_000L;
-        this.clock = Objects.requireNonNull(clock);
     }
-    public void tag(UUID player) { startNanos.put(Objects.requireNonNull(player), clock.getAsLong()); }
+    public void tag(UUID player) { tags.put(Objects.requireNonNull(player), new Tag(clock.getAsLong(), durationNanos)); }
     public boolean active(UUID player) { return remainingNanos(player) > 0; }
     public long remainingNanos(UUID player) {
-        Long start = startNanos.get(Objects.requireNonNull(player));
-        if (start == null) return 0;
-        long elapsed = clock.getAsLong() - start;
-        if (elapsed >= 0 && elapsed < durationNanos) return durationNanos - elapsed;
-        startNanos.remove(player, start); return 0;
+        Tag tag = tags.get(Objects.requireNonNull(player));
+        if (tag == null) return 0;
+        long elapsed = clock.getAsLong() - tag.start();
+        if (elapsed >= 0 && elapsed < tag.duration()) return tag.duration() - elapsed;
+        tags.remove(player, tag); return 0;
     }
     public long durationNanos() { return durationNanos; }
-    public void clear(UUID player) { startNanos.remove(Objects.requireNonNull(player)); }
-    public void clearAll() { startNanos.clear(); }
+    public long tagDurationNanos(UUID player) {
+        Tag tag = tags.get(Objects.requireNonNull(player)); return tag == null ? durationNanos : tag.duration();
+    }
+    public void clear(UUID player) { tags.remove(Objects.requireNonNull(player)); }
+    public void clearAll() { tags.clear(); }
 }

@@ -53,10 +53,11 @@ jobs:
           set -euo pipefail
           pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
           mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/combat-tests"
-          javac --release 25 -encoding UTF-8 -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat" -d "$RUNNER_TEMP/pnx-bedrock-build/combat-tests" PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/CombatTrackerTest.java PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/ItemCooldownsTest.java PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/WorldRulesTest.java
+          javac --release 25 -encoding UTF-8 -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat" -d "$RUNNER_TEMP/pnx-bedrock-build/combat-tests" PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/CombatTrackerTest.java PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/ItemCooldownsTest.java PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/WorldRulesTest.java PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/CombatStateStoreTest.java
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.CombatTrackerTest
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.ItemCooldownsTest
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.WorldRulesTest
+          java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.CombatStateStoreTest
       - name: Test persistent sidebar settings
         run: |
           set -euo pipefail
@@ -91,3 +92,5 @@ jobs:
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/safe_run.py
       - name: Test sidebar and autosmelt with two bots
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/feature_run.py
+      - name: Test combat state persistence with two bots
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/state_run.py

@@ -107,6 +107,23 @@ public final class LabProbe extends PluginBase implements Listener {
         }
         if (command.getName().equalsIgnoreCase("labattack")) {
             if (!(sender instanceof Player attacker) || args.length < 1) return true;
+            if (args[0].equals("admin")) {
+                attacker.addAttachment(this, "voidcombat.admin", true);
+                attacker.sendMessage("LAB_ADMIN_GRANTED"); return true;
+            }
+            if (args[0].equals("signal") && args.length == 2 && args[1].matches("[A-Za-z0-9_]{1,32}")) {
+                getServer().broadcastMessage("LAB_SIGNAL_" + args[1]); return true;
+            }
+            if (args[0].equals("center") || args[0].equals("outside")) {
+                int x = args[0].equals("center") ? 200 : 230;
+                var floor = new org.powernukkitx.math.Vector3(x, 118, 200);
+                var level = attacker.getLevel();
+                level.setBlock(floor, org.powernukkitx.block.Block.get("minecraft:bedrock"));
+                level.setBlock(floor.add(0, 1, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                level.setBlock(floor.add(0, 2, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                boolean ok = attacker.teleport(new Location(x + 0.5, 119, 200.5, level));
+                attacker.sendMessage("LAB_POSITION_" + args[0] + "_" + ok); return true;
+            }
             if (args[0].equals("ready")) {
                 ready.add(attacker.getName());
                 if (ready.contains("ArenaTestBot1") && ready.contains("ArenaTestBot2")) getServer().broadcastMessage("LAB_COMBAT_BOTH_READY");

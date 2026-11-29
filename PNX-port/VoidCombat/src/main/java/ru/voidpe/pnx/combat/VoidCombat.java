@@ -31,6 +31,9 @@ import java.util.*;
 /** Experimental PNX subset; region protection and custom item rules are not implemented. */
 public final class VoidCombat extends PluginBase implements Listener {
     private CombatTracker tracker;
+    private CombatState state = CombatState.empty();
+    private CombatStateStore stateStore;
+    private boolean combatEnabled, ignoreZoneY;
     private final ItemCooldowns cooldowns = new ItemCooldowns(System::nanoTime);
     private boolean cooldownsEnabled, cooldownsOnlyInCombat;
     private int goldenAppleSeconds, enchantedAppleSeconds, healingPotionSeconds;
@@ -59,7 +62,14 @@ public final class VoidCombat extends PluginBase implements Listener {
         if (duration < 1 || duration > 3600) {
             getLogger().error("Invalid combat duration; refusing to enable"); getServer().getPluginManager().disablePlugin(this); return;
         }
-        tracker = new CombatTracker(duration, System::nanoTime);
+        stateStore = new CombatStateStore(getDataFolder().toPath().resolve("state.yml"));
+        if (testEnabled) {
+            try { state = stateStore.load(); }
+            catch (java.io.IOException e) { testEnabled = false; getLogger().error("Не удалось загрузить state.yml: " + e.getMessage() + "; эксперимент выключен, файл не изменён."); }
+        }
+        combatEnabled = state.enabled() != null ? state.enabled() : getConfig().getBoolean("combat.enabled", true);
+        ignoreZoneY = getConfig().getBoolean("combat.safe.ignore-y", true);
+        tracker = new CombatTracker(state.durationSeconds() != null ? state.durationSeconds() : duration, System::nanoTime);
         allowed = new HashSet<>();
         for (String entry : getConfig().getStringList("combat.allowed-commands")) {
             String label = commandLabel(entry);
@@ -127,7 +137,7 @@ public final class VoidCombat extends PluginBase implements Listener {
         getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones and custom-item cooldowns are NOT implemented; firework restrictions require real-client testing. Do not use on a live server.");
     }
     private void onDamage(EntityDamageEvent source) {
-        if (!testEnabled || !(source instanceof EntityDamageByEntityEvent hit) || !(hit.getEntity() instanceof Player victim)
+        if (!testEnabled || !combatEnabled || !(source instanceof EntityDamageByEntityEvent hit) || !(hit.getEntity() instanceof Player victim)
                 || !Float.isFinite(hit.getFinalDamage()) || hit.getFinalDamage() <= 0) return;
         Entity damager = hit.getDamager();
         if (damager instanceof EntityProjectile projectile) damager = projectile.shootingEntity;
@@ -147,7 +157,11 @@ public final class VoidCombat extends PluginBase implements Listener {
     }
     private boolean safe(Player player) {
         if (player.getLevel() == null) return true;
-        return WorldRules.matches(safeWorlds, player.getLevel().getFolderName(), player.getLevel().getDimension());
+        String folder = player.getLevel().getFolderName(); int dim = player.getLevel().getDimension();
+        if (WorldRules.matches(safeWorlds, folder, dim) || WorldRules.matches(state.safeWorlds(), folder, dim)) return true;
+        for (CombatState.Zone zone : state.zones().values())
+            if (zone.contains(folder, dim, player.x, player.y, player.z, ignoreZoneY)) return true;
+        return false;
     }
     private boolean inWorlds(Player p, Set<String> worlds) {
         return p.getLevel() != null && WorldRules.matches(worlds, p.getLevel().getFolderName(), p.getLevel().getDimension());
@@ -174,7 +188,7 @@ public final class VoidCombat extends PluginBase implements Listener {
         event.setCancelled(); event.getPlayer().sendMessage("§cФейерверки здесь запрещены.");
     }
     private boolean fighting(Player player) {
-        if (safe(player)) { clearCombat(player); return false; }
+        if (!combatEnabled || safe(player)) { clearCombat(player); return false; }
         return tracker.active(player.getUniqueId());
     }
     private record CooldownItem(String key, String label, int seconds) {}
@@ -228,21 +242,22 @@ public final class VoidCombat extends PluginBase implements Listener {
         Long id = bossbars.remove(player.getUniqueId());
         if (id != null) player.removeBossBar(id);
     }
-    private String displayText(String format, long remaining) {
+    private String displayText(String format, long remaining, long duration) {
         long seconds = (remaining + 999_999_999L) / 1_000_000_000L;
         int length = Math.max(1, Math.min(40, getConfig().getInt("combat.display.bar-length", 10)));
-        int filled = (int) Math.ceil((double) remaining * length / tracker.durationNanos());
+        int filled = (int) Math.ceil((double) remaining * length / duration);
         filled = Math.max(0, Math.min(length, filled));
         String bar = "§c" + "█".repeat(filled) + "§7" + "░".repeat(length - filled);
         return format.replace("{seconds}", Long.toString(seconds)).replace("{bar}", bar).replace('&', '§');
     }
     private void updateDisplay(Player player) {
-        if (!player.isOnline() || safe(player)) { clearCombat(player); return; }
+        if (!player.isOnline() || !combatEnabled || safe(player)) { clearCombat(player); return; }
         long remaining = tracker.remainingNanos(player.getUniqueId());
         if (remaining == 0) { clearCombat(player); return; }
+        long tagDuration = tracker.tagDurationNanos(player.getUniqueId());
         if (bossbarEnabled) {
-            String text = displayText(bossbarFormat, remaining);
-            float percentage = (float) (100.0 * remaining / tracker.durationNanos());
+            String text = displayText(bossbarFormat, remaining, tagDuration);
+            float percentage = (float) (100.0 * remaining / tagDuration);
             Long id = bossbars.get(player.getUniqueId());
             DummyBossBar bar = id == null ? null : player.getDummyBossBar(id);
             if (bar == null) {
@@ -250,7 +265,7 @@ public final class VoidCombat extends PluginBase implements Listener {
                 bossbars.put(player.getUniqueId(), player.createBossBar(bar));
             } else { bar.setText(text); bar.setLength(percentage); }
         }
-        if (actionbarEnabled) player.sendActionBar(displayText(actionbarFormat, remaining));
+        if (actionbarEnabled) player.sendActionBar(displayText(actionbarFormat, remaining, tagDuration));
     }
     private void stopFlight(Player player) {
         if (player.isCreative() || player.isSpectator()) return;
@@ -278,10 +293,100 @@ public final class VoidCombat extends PluginBase implements Listener {
         String label = trimmed.substring(0, whitespace).toLowerCase(Locale.ROOT);
         int colon = label.lastIndexOf(':'); return colon >= 0 ? label.substring(colon + 1) : label;
     }
+    private boolean saveState(CommandSender sender, CombatState next) {
+        try { stateStore.save(next); state = next; return true; }
+        catch (java.io.IOException e) { getLogger().error("VoidCombat: " + e.getMessage()); sender.sendMessage("§cНе удалось сохранить настройки; изменения не применены."); return false; }
+    }
+    private static Integer parseInt(String value) {
+        try { return Integer.valueOf(value); } catch (NumberFormatException e) { return null; }
+    }
+    private String currentWorld(Player player) {
+        return player.getLevel().getFolderName().toLowerCase(Locale.ROOT) + "@" + player.getLevel().getDimension();
+    }
+    private boolean loadedWorld(String requested) {
+        for (var level : getServer().getLevels().values())
+            if (WorldRules.matches(List.of(requested), level.getFolderName(), level.getDimension())) return true;
+        return false;
+    }
+    private void commandWorld(CommandSender sender, String[] args) {
+        if (args.length == 2 && args[1].equalsIgnoreCase("list")) {
+            Set<String> all = new TreeSet<>(safeWorlds); all.addAll(state.safeWorlds());
+            sender.sendMessage("§eБезопасные миры: " + (all.isEmpty() ? "нет" : String.join(", ", all))); return;
+        }
+        if (args.length < 2 || args.length > 3 || !(args[1].equalsIgnoreCase("add") || args[1].equalsIgnoreCase("remove"))) {
+            sender.sendMessage("§e/combat world add|remove [мир@измерение] | list"); return;
+        }
+        String world;
+        if (args.length == 3) world = args[2].trim().toLowerCase(Locale.ROOT);
+        else if (sender instanceof Player p && p.getLevel() != null) world = currentWorld(p);
+        else { sender.sendMessage("§cУкажите мир."); return; }
+        boolean add = args[1].equalsIgnoreCase("add");
+        if (add && !loadedWorld(world)) { sender.sendMessage("§cМир или измерение не загружены."); return; }
+        Set<String> next = new TreeSet<>(state.safeWorlds());
+        boolean changed = add ? next.add(world) : next.remove(world);
+        if (!changed) { sender.sendMessage("§eМир уже добавлен или отсутствует в state.yml."); return; }
+        if (saveState(sender, new CombatState(state.enabled(), state.durationSeconds(), next, state.zones()))) {
+            boolean configured = getServer().getLevels().values().stream().anyMatch(level ->
+                WorldRules.matches(List.of(world), level.getFolderName(), level.getDimension())
+                    && WorldRules.matches(safeWorlds, level.getFolderName(), level.getDimension()));
+            sender.sendMessage(!add && configured ? "§eУдалено из state.yml, но мир всё ещё указан в config.yml." : "§aБезопасный мир " + (add ? "добавлен: " : "удалён: ") + world);
+        }
+    }
+    private void commandZone(CommandSender sender, String[] args) {
+        if (args.length == 2 && args[1].equalsIgnoreCase("list")) {
+            sender.sendMessage("§eБезопасные зоны: " + (state.zones().isEmpty() ? "нет" : String.join(", ", state.zones().keySet()))); return;
+        }
+        if (args.length < 3 || args.length > 4 || !args[2].matches("[A-Za-z0-9_-]{1,32}")) {
+            sender.sendMessage("§e/combat zone add <имя> [радиус] | remove <имя> | list"); return;
+        }
+        String name = args[2].toLowerCase(Locale.ROOT); Map<String, CombatState.Zone> zones = new TreeMap<>(state.zones());
+        if (args[1].equalsIgnoreCase("remove") && args.length == 3) {
+            if (zones.remove(name) == null) { sender.sendMessage("§cЗона не найдена."); return; }
+            if (saveState(sender, new CombatState(state.enabled(), state.durationSeconds(), state.safeWorlds(), zones))) sender.sendMessage("§aЗона удалена: " + name);
+            return;
+        }
+        if (!args[1].equalsIgnoreCase("add") || !(sender instanceof Player p) || p.getLevel() == null) {
+            sender.sendMessage("§cСоздавать зону может только игрок: /combat zone add <имя> [радиус]"); return;
+        }
+        if (zones.containsKey(name)) { sender.sendMessage("§cЗона уже существует."); return; }
+        Integer radius = args.length == 4 ? parseInt(args[3]) : getConfig().getInt("combat.safe.default-zone-radius", 30);
+        if (radius == null || radius < 1 || radius > 1000) { sender.sendMessage("§cРадиус должен быть от 1 до 1000."); return; }
+        zones.put(name, new CombatState.Zone(name, p.getLevel().getFolderName(), p.getLevel().getDimension(), p.x, p.y, p.z, radius));
+        if (saveState(sender, new CombatState(state.enabled(), state.durationSeconds(), state.safeWorlds(), zones))) sender.sendMessage("§aЗона добавлена: " + name + ", радиус " + radius);
+    }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!(sender instanceof Player player)) { sender.sendMessage("Экспериментальная версия VoidCombat: только для тестов."); return true; }
         if (!testEnabled) { sender.sendMessage("§eЭкспериментальный режим боя выключен."); return true; }
-        player.sendMessage(fighting(player) ? "§cВы в режиме боя." : "§aВы не в режиме боя."); return true;
+        if (args.length == 0) {
+            if (!(sender instanceof Player player)) sender.sendMessage("§eИспользование: /combat help");
+            else if (!combatEnabled) sender.sendMessage("§eРежим боя выключен.");
+            else player.sendMessage(fighting(player) ? "§cВы в режиме боя." : "§aВы не в режиме боя.");
+            return true;
+        }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (!sender.hasPermission("voidcombat.admin")) { sender.sendMessage("§cНет прав (voidcombat.admin)."); return true; }
+        switch (sub) {
+            case "on", "off" -> {
+                if (args.length != 1) { sender.sendMessage("§e/combat on|off"); break; }
+                boolean enabled = sub.equals("on");
+                if (saveState(sender, new CombatState(enabled, state.durationSeconds(), state.safeWorlds(), state.zones()))) {
+                    combatEnabled = enabled;
+                    if (!enabled) { for (Player p : getServer().getOnlinePlayers().values()) clearCombat(p); tracker.clearAll(); }
+                    sender.sendMessage(enabled ? "§aРежим боя включён." : "§eРежим боя выключен; метки сняты.");
+                }
+            }
+            case "settime", "time", "duration" -> {
+                Integer seconds = args.length == 2 ? parseInt(args[1]) : null;
+                if (seconds == null || seconds < 1 || seconds > 3600) { sender.sendMessage("§cВремя должно быть от 1 до 3600 секунд."); break; }
+                if (saveState(sender, new CombatState(state.enabled(), seconds, state.safeWorlds(), state.zones()))) {
+                    tracker.setDuration(seconds); sender.sendMessage("§aДлительность боя: " + seconds + " сек. для новых меток.");
+                }
+            }
+            case "zone" -> commandZone(sender, args);
+            case "world" -> commandWorld(sender, args);
+            case "info" -> sender.sendMessage("§eРежим=" + (combatEnabled ? "включён" : "выключен") + ", секунд=" + (tracker.durationNanos() / 1_000_000_000L) + ", зон=" + state.zones().size() + ", миров в state=" + state.safeWorlds().size());
+            default -> sender.sendMessage("§e/combat on|off|settime|world|zone|info (эксперимент)");
+        }
+        return true;
     }
     @Override public void onDisable() {
         if (tracker != null) {

@@ -1,6 +1,7 @@
 # Not a complete port. Never enable on a live server.
 experimental-enable: false
 combat:
+  enabled: true
   duration-seconds: 30
   disable-fly: true
   block-all-commands: true
@@ -14,6 +15,8 @@ combat:
     actionbar-format: '&cРежим боя: &f{seconds} сек. &8[{bar}&8]'
     bar-length: 10
   safe:
+    ignore-y: true
+    default-zone-radius: 30
     # world = overworld only; world@1 = Nether, world@2 = End.
     worlds: []
     # Cannot be used until a real PNX WorldGuard adapter exists.
