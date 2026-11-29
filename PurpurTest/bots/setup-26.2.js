@@ -19,6 +19,25 @@ if (!s.includes("    '26.2': {")) {
   s = s.slice(0, end) + ',\n' + block + s.slice(end)
   fs.writeFileSync(index, s)
 }
+// This experimental fork misnumbers interaction packets for this 26.2 Purpur.
+// Cross-checked against DuGueDark's 26.2 protocol schema at
+// 0dac6b8de419195abd4ee95b8c1606ea6d1f73b3 and actual isolated-server decode.
+// The remaining protocol and complex container-component decoding are NOT certified.
+const protocolPath = path.join(dest, 'protocol.json')
+const protocol = JSON.parse(fs.readFileSync(protocolPath, 'utf8'))
+const mapping = protocol.play.toServer.types.packet[1][0].type[1].mappings
+if (mapping['0x42'] === 'use_item' && mapping['0x41'] === 'block_place') {
+  delete mapping['0x3e']
+  mapping['0x3f'] = 'arm_animation'
+  mapping['0x40'] = 'spectator_action'
+  mapping['0x41'] = 'test_instance_block_action'
+  mapping['0x42'] = 'block_place'
+  mapping['0x43'] = 'use_item'
+  mapping['0x44'] = 'custom_click_action'
+  fs.writeFileSync(protocolPath, JSON.stringify(protocol))
+} else if (mapping['0x42'] !== 'block_place' || mapping['0x43'] !== 'use_item') {
+  throw new Error('Unexpected packet map; refusing to guess 26.2 IDs')
+}
 const version = require('minecraft-data')('26.2')?.version
 if (!version || version.version !== 776) throw new Error('Could not register protocol 776')
 console.log('Registered experimental 26.2 protocol', version.version)
