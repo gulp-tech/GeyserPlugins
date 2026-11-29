@@ -1,0 +1,14 @@
+name: VoidPvP
+version: '0.1.0-pnx-experimental'
+main: ru.voidpe.pnx.pvp.VoidPvP
+api: ['3.0.0']
+author: VoidPE
+description: 'Partial experimental PNX combat; not for live servers'
+commands:
+  voidpvp:
+    description: 'Experimental combat status'
+permissions:
+  voidpvp.admin:
+    default: op
+  voidpvp.off:
+    default: false

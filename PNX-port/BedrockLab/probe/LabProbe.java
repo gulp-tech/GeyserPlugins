@@ -33,6 +33,16 @@ public final class LabProbe extends PluginBase implements Listener {
             (listener, event) -> { if (((LabProbe) listener).cancelNext) ((PlayerTeleportEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.EntityDamageEvent.class, this, EventPriority.LOWEST,
             (listener, event) -> { if (((LabProbe) listener).cancelNextDamage) { ((LabProbe) listener).cancelSeen = true; ((org.powernukkitx.event.entity.EntityDamageEvent) event).setCancelled(); } }, this);
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.EntityDamageEvent.class, this, EventPriority.MONITOR,
+            (listener, event) -> {
+                var ev = (org.powernukkitx.event.entity.EntityDamageEvent) event;
+                if (ev instanceof org.powernukkitx.event.entity.EntityDamageByEntityEvent hit
+                    && hit.getDamager() instanceof Player p && p.getName().equals("ArenaTestBot1")
+                    && hit.getEntity() instanceof Player target && target.getName().equals("ArenaTestBot2")
+                    && ev.getCause() == org.powernukkitx.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
+                    p.sendMessage("LAB_PVP_EVENT_" + ev.isCancelled() + "_" + ev.getDamage() + "_" + hit.getKnockBack() + "_" + ev.getAttackCooldown());
+                }
+            }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.player.PlayerInteractEvent.class, this, EventPriority.MONITOR,
             (listener, event) -> {
                 var plugin = (LabProbe) listener; var ev = (org.powernukkitx.event.player.PlayerInteractEvent) event;
@@ -92,8 +102,8 @@ public final class LabProbe extends PluginBase implements Listener {
                 p.sendMessage("LAB_REAL_" + args[0] + "_" + (result != null) + "_" + level.getBlock(pos).getId() + "_" + found);
                 level.setBlock(pos, org.powernukkitx.block.Block.get("minecraft:air")); return true;
             }
-            if (!java.util.Set.of("raw", "cancel", "plain", "nbt", "mixed").contains(args[0])) return true;
-            var iron = org.powernukkitx.item.Item.get("minecraft:raw_iron", 0, 3);
+            if (!java.util.Set.of("raw", "cancel", "plain", "nbt", "mixed", "mapped", "unmapped").contains(args[0])) return true;
+            var iron = org.powernukkitx.item.Item.get(args[0].equals("mapped") ? "minecraft:raw_copper" : args[0].equals("unmapped") ? "minecraft:raw_gold" : "minecraft:raw_iron", 0, 3);
             if (args[0].equals("nbt")) { var tag = iron.getOrCreateNbt(); tag.putString("fixture_custom", "do_not_smelt"); iron.setNbt(tag); }
             var other = org.powernukkitx.item.Item.get("minecraft:diamond", 0, 2);
             org.powernukkitx.item.Item tool = args[0].equals("plain") ? org.powernukkitx.item.Item.get("minecraft:diamond_pickaxe") : p.getItemInHand();
@@ -107,6 +117,45 @@ public final class LabProbe extends PluginBase implements Listener {
         }
         if (command.getName().equalsIgnoreCase("labattack")) {
             if (!(sender instanceof Player attacker) || args.length < 1) return true;
+            if (args[0].equals("pvpsetup")) {
+                Player victim = getServer().getPlayerExact("ArenaTestBot2");
+                if (victim == null || victim == attacker) { attacker.sendMessage("LAB_PVP_NO_VICTIM"); return true; }
+                var level = attacker.getLevel();
+                for (int x = 200; x <= 202; x++) for (int z = 199; z <= 201; z++) {
+                    var floor = new org.powernukkitx.math.Vector3(x, 118, z);
+                    level.setBlock(floor, org.powernukkitx.block.Block.get("minecraft:bedrock"));
+                    level.setBlock(floor.add(0, 1, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                    level.setBlock(floor.add(0, 2, 0), org.powernukkitx.block.Block.get("minecraft:air"));
+                }
+                boolean a = attacker.teleport(new Location(200.5, 119, 200.5, level));
+                boolean v = victim.teleport(new Location(201.5, 119, 200.5, level));
+                victim.noDamageTicks = 0; victim.setHealth(victim.getMaxHealth());
+                boolean item = attacker.getInventory().setItemInHand(org.powernukkitx.item.Item.get("minecraft:diamond_sword"));
+                attacker.sendMessage("LAB_PVP_SETUP_" + a + "_" + v + "_" + item + "_" + victim.getId() + "_" + attacker.getInventory().getHeldItemIndex());
+                return true;
+            }
+            if (args[0].equals("pvpsynthetic") && args.length == 2) {
+                Player victim = getServer().getPlayerExact("ArenaTestBot2");
+                if (victim == null) return true;
+                String mode = args[1];
+                var original = attacker.getItemInHand().clone();
+                if (mode.equals("mace")) attacker.getInventory().setItemInHand(org.powernukkitx.item.Item.get("minecraft:mace"));
+                var bypass = mode.equals("bypass") ? attacker.addAttachment(this, "voidpvp.off", true) : null;
+                try {
+                    var ev = new org.powernukkitx.event.entity.EntityDamageByEntityEvent(attacker, victim, org.powernukkitx.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK, 7f);
+                    if (mode.equals("cancel")) ev.setCancelled();
+                    getServer().getPluginManager().callEvent(ev);
+                    attacker.sendMessage("LAB_PVP_SYN_" + mode + "_" + ev.isCancelled() + "_" + ev.getDamage() + "_" + ev.getKnockBack() + "_" + ev.getAttackCooldown());
+                } finally {
+                    if (bypass != null) bypass.remove();
+                    if (mode.equals("mace")) attacker.getInventory().setItemInHand(original);
+                }
+                return true;
+            }
+            if (args[0].equals("pvphealth")) {
+                Player victim = getServer().getPlayerExact("ArenaTestBot2");
+                attacker.sendMessage("LAB_PVP_HEALTH_" + (victim == null ? "missing" : victim.getHealthCurrent())); return true;
+            }
             if (args[0].equals("admin")) {
                 attacker.addAttachment(this, "voidcombat.admin", true);
                 attacker.sendMessage("LAB_ADMIN_GRANTED"); return true;

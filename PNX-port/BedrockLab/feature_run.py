@@ -12,7 +12,7 @@ for plugin in ('VoidTab', 'VoidEnchants'):
     settings = work/'plugins'/plugin; settings.mkdir()
     if plugin == 'VoidTab':
         (settings/'config.yml').write_text("experimental-enable: true\njoin-delay-ticks: 10\nupdate-interval-ticks: 40\njoin-title:\n  enabled: true\n  title: '&b&lVoidPE'\nscoreboard:\n  title: '&b&lVoidPE'\n  lines: ['&fИмя: {player}', '&fМир: {world}', '&fОнлайн: {online}', '', '']\n", encoding='utf8')
-    else: (settings/'config.yml').write_text('experimental-enable: true\n', encoding='utf8')
+    else: (settings/'config.yml').write_text('experimental-enable: true\nsmelt-map:\n  RAW_IRON: IRON_INGOT\n  RAW_COPPER: DIAMOND\n', encoding='utf8')
 (work/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19198\n  language: eng\n  xboxAuth: false\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    udpPort: 19199\n    stun-servers: []\n    advertise-addresses: [127.0.0.1]\n', encoding='utf8')
 jar=runner/'pnx'/'PowerNukkitX-beta'/'build'/'powernukkitx.jar'; log=work/'server.log'
 with log.open('wb') as stream:

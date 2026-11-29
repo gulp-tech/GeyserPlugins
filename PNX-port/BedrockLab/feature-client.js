@@ -125,6 +125,8 @@ client.once('spawn', async () => {
       n = received.length; sendCommand('/labfeatures silk'); await waitMessage('LAB_SILK_minecraft:raw_iron:3', n)
       const cases = [
         ['raw', 'minecraft:iron_ingot:3,'],
+        ['mapped', 'minecraft:diamond:3,'],
+        ['unmapped', 'minecraft:raw_gold:3,'],
         ['cancel', 'minecraft:raw_iron:3,'],
         ['plain', 'minecraft:raw_iron:3,'],
         ['nbt', 'minecraft:raw_iron:3:nbt,'],

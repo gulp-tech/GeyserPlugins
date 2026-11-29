@@ -3,3 +3,21 @@ experimental-enable: false
 
 enchant-names:
   autosmelt: "&6Автоплавка"
+
+# One-to-one item conversions, matching the old configuration's intent.
+# Omit smelt-map entirely to use the PNX furnace recipe registry instead.
+smelt-map:
+  RAW_IRON: IRON_INGOT
+  RAW_GOLD: GOLD_INGOT
+  RAW_COPPER: COPPER_INGOT
+  IRON_ORE: IRON_INGOT
+  DEEPSLATE_IRON_ORE: IRON_INGOT
+  GOLD_ORE: GOLD_INGOT
+  DEEPSLATE_GOLD_ORE: GOLD_INGOT
+  NETHER_GOLD_ORE: GOLD_INGOT
+  COPPER_ORE: COPPER_INGOT
+  DEEPSLATE_COPPER_ORE: COPPER_INGOT
+  ANCIENT_DEBRIS: NETHERITE_SCRAP
+  COBBLESTONE: STONE
+  SAND: GLASS
+  RED_SAND: GLASS

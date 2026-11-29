@@ -11,6 +11,7 @@ on:
       - 'PNX-port/VoidCombat/**'
       - 'PNX-port/VoidTab/**'
       - 'PNX-port/VoidEnchants/**'
+      - 'PNX-port/VoidPvP/**'
       - 'powernukkitx.part*.rar'
       - '.github/workflows/pnx-provided-jar.yml'
       - 'PowerNukkitX-beta.zip'
@@ -55,7 +56,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pnx-bedrock-build"
           pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
-          for name in VoidNV VoidMusic VoidRtpZone VoidGifts VoidCombat VoidTab VoidEnchants; do
+          for name in VoidNV VoidMusic VoidRtpZone VoidGifts VoidCombat VoidTab VoidEnchants VoidPvP; do
             src="PNX-port/$name"; out="$RUNNER_TEMP/pnx-bedrock-build/$name"
             mkdir -p "$out"
             javac --release 25 -encoding UTF-8 -cp "$pnx" -d "$out" $(find "$src/src/main/java" -name '*.java' -print)
@@ -72,6 +73,12 @@ jobs:
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.ItemCooldownsTest
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.WorldRulesTest
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.CombatStateStoreTest
+      - name: Test PvP calculation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/pvp-tests"
+          javac --release 25 -encoding UTF-8 -cp "$RUNNER_TEMP/pnx-bedrock-build/VoidPvP" -d "$RUNNER_TEMP/pnx-bedrock-build/pvp-tests" PNX-port/VoidPvP/src/test/java/ru/voidpe/pnx/pvp/PvpMathTest.java
+          java -cp "$RUNNER_TEMP/pnx-bedrock-build/VoidPvP:$RUNNER_TEMP/pnx-bedrock-build/pvp-tests" ru.voidpe.pnx.pvp.PvpMathTest
       - name: Test persistent sidebar settings
         run: |
           set -euo pipefail
@@ -108,3 +115,7 @@ jobs:
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/feature_run.py
       - name: Test combat state persistence with two bots
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/state_run.py
+      - name: Test PNX melee with two protocol bots
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/pvp_run.py
+      - name: Test autosmelt map validation
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/smelt_config_run.py
