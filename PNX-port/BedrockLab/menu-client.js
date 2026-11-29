@@ -102,7 +102,9 @@ client.once('spawn', async () => {
     const sendRequest=async actions=>{
       const id=req--; const n=received.length
       client.queue('item_stack_request',{requests:[{request_id:id,actions,custom_names:[],cause:'chat_public'}]})
-      await waitUntil(()=>received.slice(n).some(x=>x.name==='item_stack_response' && x.packet.responses.some(r=>r.request_id===id && r.status==='error')),'request rejected '+id)
+      await waitUntil(()=>received.slice(n).some(x=>x.name==='item_stack_response' && x.packet.responses.some(r=>r.request_id===id)),'request response '+id)
+      const matches=received.slice(n).filter(x=>x.name==='item_stack_response').flatMap(x=>x.packet.responses).filter(r=>r.request_id===id)
+      assert.deepEqual(matches.map(r=>r.status),['error'],'expected exactly one error for menu request')
     }
     const getContent=(start,window,predicate)=>received.slice(start).filter(x=>x.name==='inventory_content' && x.packet.window_id===window && x.packet.input.length===54 && predicate(x.packet.input)).at(-1)?.packet
     const waitContent=async (start,window,predicate)=>{
@@ -117,6 +119,14 @@ client.once('spawn', async () => {
     sendCommand('/labattack ready'); await waitMessage('LAB_COMBAT_BOTH_READY',0,45000)
     let n=received.length; sendCommand('/labfeatures tool'); await waitMessage('LAB_TOOL_true',n)
     let hand=received.slice(n).filter(x=>x.name==='inventory_slot' && x.packet.window_id==='inventory' && x.packet.item?.count).at(-1).packet
+    // A genuine inventory transfer outside these menus must still succeed.
+    const normalId=req--; n=received.length
+    client.queue('item_stack_request',{requests:[{request_id:normalId,actions:[take('hotbar_and_inventory',hand.slot,hand.item.stack_id)],custom_names:[],cause:'chat_public'}]})
+    await waitUntil(()=>received.slice(n).some(x=>x.name==='item_stack_response' && x.packet.responses.some(r=>r.request_id===normalId && r.status==='ok')),'normal inventory transfer')
+    n=received.length; sendCommand('/labattack menustatus'); await waitMessage('LAB_MENU_STATUS_minecraft:air_0_minecraft:diamond_pickaxe_1',n)
+    n=received.length; sendCommand('/labattack menucursor clear'); await waitMessage('LAB_MENU_CURSOR_empty',n)
+    n=received.length; sendCommand('/labfeatures tool'); await waitMessage('LAB_TOOL_true',n)
+    hand=received.slice(n).filter(x=>x.name==='inventory_slot' && x.packet.window_id==='inventory' && x.packet.item?.count).at(-1).packet
     n=received.length; sendCommand('/top')
     await waitUntil(()=>received.slice(n).some(x=>x.name==='container_open'),'top container open')
     let win=received.slice(n).find(x=>x.name==='container_open').packet.window_id
@@ -127,8 +137,20 @@ client.once('spawn', async () => {
     assert.ok(!getContent(n,win,a=>!!a[49]?.count),'forged click navigated')
     n=received.length; await sendRequest([take('container',12,original),take('container',12,original)]); await pause(300)
     assert.ok(!getContent(n,win,a=>!!a[49]?.count),'multi-action navigated')
+    // Multiple requests in one packet must each receive one error.
+    n=received.length; const ids=[req--,req--]
+    client.queue('item_stack_request',{requests:ids.map(id=>({request_id:id,actions:[take('container',12,original+1234)],custom_names:[],cause:'chat_public'}))})
+    await waitUntil(()=>received.slice(n).some(x=>x.name==='item_stack_response' && ids.every(id=>x.packet.responses.some(r=>r.request_id===id))),'batch responses')
+    const batch=received.slice(n).filter(x=>x.name==='item_stack_response').flatMap(x=>x.packet.responses)
+    for(const id of ids) assert.deepEqual(batch.filter(r=>r.request_id===id).map(r=>r.status),['error'])
+    await pause(300); assert.ok(!getContent(n,win,a=>!!a[49]?.count),'invalid batch navigated')
     n=received.length; await sendRequest([{type_id:'swap',legacy_type_id:0,source:source('container',12,original),destination:source('cursor',0,0)}]); await pause(300)
     assert.ok(!getContent(n,win,a=>!!a[49]?.count),'swap navigated')
+    // An earlier plugin cancels the event and even supplies a success response.
+    n=received.length; sendCommand('/labattack menublock on'); await waitMessage('LAB_MENU_BLOCK_true',n)
+    n=received.length; await sendRequest([take('container',12,original)]); await pause(300)
+    assert.ok(!getContent(n,win,a=>!!a[49]?.count),'pre-cancelled event navigated')
+    n=received.length; sendCommand('/labattack menublock off'); await waitMessage('LAB_MENU_BLOCK_false',n)
     n=received.length; sendCommand('/labattack menucursor fill'); await waitMessage('LAB_MENU_CURSOR_full',n)
     n=received.length; await sendRequest([take('container',12,original)]); await pause(300)
     assert.ok(!getContent(n,win,a=>!!a[49]?.count),'nonempty cursor navigated')
@@ -162,9 +184,15 @@ client.once('spawn', async () => {
       n=received.length; await sendRequest([take('hotbar_and_inventory',hand.slot,hand.item.stack_id+1234)])
       await pause(500); assert.equal(storeBytes(),before,'invalid stack ID changed reward store')
       // The editor copies a player item only after a validated request; it must remain in the inventory.
-      n=received.length; await sendRequest([take('hotbar_and_inventory',hand.slot,hand.item.stack_id)])
+      // Two valid clicks in a single packet race against the deferred render.
+      n=received.length; const addIds=[req--,req--]
+      client.queue('item_stack_request',{requests:addIds.map(id=>({request_id:id,actions:[take('hotbar_and_inventory',hand.slot,hand.item.stack_id)],custom_names:[],cause:'chat_public'}))})
+      await waitUntil(()=>received.slice(n).some(x=>x.name==='item_stack_response' && addIds.every(id=>x.packet.responses.some(r=>r.request_id===id))),'batch add responses')
+      const addBatch=received.slice(n).filter(x=>x.name==='item_stack_response').flatMap(x=>x.packet.responses)
+      for(const id of addIds) assert.deepEqual(addBatch.filter(r=>r.request_id===id).map(r=>r.status),['error'])
       await waitMessage('Предмет скопирован в лут',n)
       menu=await waitContent(n,win,a=>!!a[0]?.count && !!a[45]?.count)
+      assert.equal(JSON.parse(storeBytes()).groups[0].rewards.length,1,'duplicate deferred click wrote twice')
       assert.equal(JSON.parse(storeBytes()).groups[0].rewards[0].chance,100)
       n=received.length; sendCommand('/labattack menustatus'); await waitMessage('LAB_MENU_STATUS_minecraft:diamond_pickaxe_1_minecraft:air_0',n)
       n=received.length; await sendRequest([take('container',0,menu.input[0].stack_id)])

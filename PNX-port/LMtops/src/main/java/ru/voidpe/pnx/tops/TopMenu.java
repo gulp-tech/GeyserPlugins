@@ -16,6 +16,11 @@ final class TopMenu {
     private final Function<String,List<Stats.Entry>> standings;
     private final Map<UUID,Chest> sessions=new HashMap<>();
     TopMenu(LMtops plugin,Function<String,List<Stats.Entry>> standings) { this.plugin=plugin; this.standings=standings; }
+    void filterResponse(org.powernukkitx.event.server.PacketSendEvent event) {
+        if (event.getPacket() instanceof org.cloudburstmc.protocol.bedrock.packet.ItemStackResponsePacket packet
+            && event.getPlayer().getTopWindow().orElse(null) instanceof Chest chest
+            && chest.owner==event.getPlayer()) ChestResponseFilter.filter(packet);
+    }
     void open(Player player) {
         if (player.getTopWindow().isPresent()) { player.sendMessage("§cСначала закройте открытое меню."); return; }
         Chest chest=new Chest(player);

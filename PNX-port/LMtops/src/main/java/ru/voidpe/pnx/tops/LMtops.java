@@ -39,6 +39,7 @@ public final class LMtops extends PluginBase implements Listener {
         catch (IOException e) { getLogger().error("Cannot load PNX stats; experiment disabled, file not overwritten: "+e.getMessage()); return; }
         active=true;
         menu = new TopMenu(this, field -> { flushSessions(); return Stats.top(players,field,Math.min(10,limit)); });
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.server.PacketSendEvent.class,this,EventPriority.HIGHEST,(l,e)->((LMtops)l).menu.filterResponse((org.powernukkitx.event.server.PacketSendEvent)e),this,true);
         getServer().getPluginManager().registerEvent(PlayerJoinEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).join(((PlayerJoinEvent)e).getPlayer()),this);
         getServer().getPluginManager().registerEvent(PlayerQuitEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).quit(((PlayerQuitEvent)e).getPlayer()),this);
         getServer().getPluginManager().registerEvent(BlockBreakEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).block((BlockBreakEvent)e),this,true);

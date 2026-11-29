@@ -50,6 +50,14 @@ jobs:
             cp -r "$src/src/main/resources/." "$out/"
             jar --create --file "$RUNNER_TEMP/pnx-bedrock-build/$name.jar" -C "$out" .
           done
+      - name: Test chest response workaround
+        run: |
+          set -euo pipefail
+          pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
+          base="$RUNNER_TEMP/pnx-bedrock-build"
+          mkdir -p "$base/menu-tests"
+          javac --release 25 -encoding UTF-8 -cp "$pnx:$base/LMtops:$base/VoidGifts" -d "$base/menu-tests" PNX-port/BedrockLab/test/ChestResponseFilterTest.java
+          java -cp "$pnx:$base/LMtops:$base/VoidGifts:$base/menu-tests" ru.voidpe.bedrocklab.ChestResponseFilterTest
       - name: Test experimental combat tracker
         run: |
           set -euo pipefail

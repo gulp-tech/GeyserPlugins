@@ -32,6 +32,7 @@ final class GuardedGiftChest extends FakeInventory {
         this.plugin=Objects.requireNonNull(plugin); this.owner=Objects.requireNonNull(owner); this.clicks=Objects.requireNonNull(clicks);
         setOnCloseHandler(p -> { closed=true; generation++; });
     }
+    boolean isOwner(Player player) { return owner==player; }
     void nextGeneration() { generation++; }
     boolean active() { return !closed && plugin.isEnabled() && owner.isOnline() && owner.hasPermission("voidgifts.admin") && owner.getTopWindow().orElse(null)==this; }
 

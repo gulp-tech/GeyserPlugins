@@ -8,7 +8,7 @@ import java.nio.file.*;
 import java.util.*;
 
 /** EXPERIMENTAL: configuration, loot editor and music-pack lifecycle only. */
-public final class VoidGifts extends PluginBase {
+public final class VoidGifts extends PluginBase implements org.powernukkitx.event.Listener {
     private Map<String,String> types = Map.of();
     private GiftLootStore loot;
     private GiftLootMenu menu;
@@ -24,6 +24,13 @@ public final class VoidGifts extends PluginBase {
             types = GiftTypes.load(data.resolve("gifts.yml"));
             loot = new GiftLootStore(data.resolve("loot-pnx.json"));
             menu = new GiftLootMenu(this, loot, () -> List.copyOf(types.keySet()));
+            getServer().getPluginManager().registerEvent(org.powernukkitx.event.server.PacketSendEvent.class, this, org.powernukkitx.event.EventPriority.HIGHEST,
+                (l,e) -> {
+                    var packetEvent=(org.powernukkitx.event.server.PacketSendEvent)e;
+                    if (packetEvent.getPacket() instanceof org.cloudburstmc.protocol.bedrock.packet.ItemStackResponsePacket packet
+                        && packetEvent.getPlayer().getTopWindow().orElse(null) instanceof GuardedGiftChest chest
+                        && chest.isOwner(packetEvent.getPlayer())) ChestResponseFilter.filter(packet);
+                }, this, true);
             if (getConfig().getBoolean("auto-pack", true)) {
                 var result = GiftMusicPack.prepare(music, active, staging);
                 GiftPackActivation.activateBeforeNetwork(getServer(), result, active);

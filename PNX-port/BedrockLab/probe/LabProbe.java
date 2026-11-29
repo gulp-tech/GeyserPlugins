@@ -18,6 +18,7 @@ public final class LabProbe extends PluginBase implements Listener {
     private boolean cancelBlock;
     private boolean cancelConsume;
     private boolean cancelProjectile;
+    private final java.util.Set<java.util.UUID> blockedMenuActions = new java.util.HashSet<>();
     private final java.util.Set<java.util.UUID> watchInteract = new java.util.HashSet<>();
     private final java.util.Map<java.util.UUID, Long> foreignBars = new java.util.HashMap<>();
     private final java.util.Set<String> ready = new java.util.HashSet<>();
@@ -29,6 +30,13 @@ public final class LabProbe extends PluginBase implements Listener {
                 if (iface.isUp() && !iface.isLoopback()) throw new IllegalStateException("Not an isolated test network");
             }
         } catch (Exception e) { throw new IllegalStateException("Test probe refuses non-isolated server",e); }
+        getServer().getPluginManager().registerEvent(org.powernukkitx.event.inventory.ItemStackRequestActionEvent.class, this, EventPriority.HIGHEST,
+            (listener, event) -> {
+                var ev=(org.powernukkitx.event.inventory.ItemStackRequestActionEvent) event;
+                if (((LabProbe)listener).blockedMenuActions.contains(ev.getPlayer().getUniqueId())) {
+                    ev.setCancelled(); ev.setResponse(ev.getContext().success(java.util.List.of()));
+                }
+            }, this);
         getServer().getPluginManager().registerEvent(PlayerTeleportEvent.class, this, EventPriority.HIGHEST,
             (listener, event) -> { if (((LabProbe) listener).cancelNext) ((PlayerTeleportEvent) event).setCancelled(); }, this);
         getServer().getPluginManager().registerEvent(org.powernukkitx.event.entity.EntityDamageEvent.class, this, EventPriority.LOWEST,
@@ -174,6 +182,11 @@ public final class LabProbe extends PluginBase implements Listener {
             if (args[0].equals("giftadmin")) {
                 attacker.addAttachment(this, "voidgifts.admin", true);
                 attacker.sendMessage("LAB_GIFT_ADMIN_GRANTED"); return true;
+            }
+            if (args[0].equals("menublock")) {
+                boolean enabled=args.length>1 && args[1].equals("on");
+                if (enabled) blockedMenuActions.add(attacker.getUniqueId()); else blockedMenuActions.remove(attacker.getUniqueId());
+                attacker.sendMessage("LAB_MENU_BLOCK_" + enabled); return true;
             }
             if (args[0].equals("menucursor")) {
                 var cursorItem = args.length > 1 && args[1].equals("fill") ? org.powernukkitx.item.Item.get("minecraft:stone") : org.powernukkitx.item.Item.AIR;
