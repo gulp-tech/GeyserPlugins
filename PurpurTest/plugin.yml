@@ -1,0 +1,5 @@
+name: IsolatedProbe
+version: 1.0
+main: isolatedprobe.Probe
+api-version: '26.2'
+depend: [VoidItems, VoidWardenCity]
