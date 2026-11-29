@@ -12,6 +12,7 @@ import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
 import org.powernukkitx.event.player.PlayerCommandPreprocessEvent;
 import org.powernukkitx.event.player.PlayerDeathEvent;
 import org.powernukkitx.event.player.PlayerQuitEvent;
+import org.powernukkitx.event.player.PlayerToggleFlightEvent;
 import org.powernukkitx.plugin.PluginBase;
 import java.util.*;
 
@@ -20,7 +21,10 @@ public final class VoidCombat extends PluginBase implements Listener {
     private CombatTracker tracker;
     private boolean testEnabled;
     private Set<String> allowed;
+    private final Set<String> blockedFlightCommands = new HashSet<>();
     private final Set<String> safeWorlds = new HashSet<>();
+    private boolean disableFly;
+    private boolean blockAll;
     @Override public void onEnable() {
         saveDefaultConfig();
         testEnabled = getConfig().getBoolean("experimental-enable", false);
@@ -39,12 +43,20 @@ public final class VoidCombat extends PluginBase implements Listener {
             String label = commandLabel(entry);
             if (!label.isEmpty()) allowed.add(label);
         }
+        disableFly = getConfig().getBoolean("combat.disable-fly", true);
+        blockAll = getConfig().getBoolean("combat.block-all-commands", true);
+        for (String entry : getConfig().getStringList("combat.block-fly-commands")) {
+            String label = commandLabel(entry);
+            if (!label.isEmpty()) blockedFlightCommands.add(label);
+        }
         var pm = getServer().getPluginManager();
         // PNX subclasses share the parent HandlerList: check the event type before casting.
         pm.registerEvent(EntityDamageEvent.class, this, EventPriority.MONITOR,
             (l, e) -> ((VoidCombat) l).onDamage((EntityDamageEvent) e), this, true);
         pm.registerEvent(PlayerCommandPreprocessEvent.class, this, EventPriority.HIGH,
             (l, e) -> ((VoidCombat) l).onPlayerCommand((PlayerCommandPreprocessEvent) e), this, true);
+        pm.registerEvent(PlayerToggleFlightEvent.class, this, EventPriority.HIGH,
+            (l, e) -> ((VoidCombat) l).onFlight((PlayerToggleFlightEvent) e), this, true);
         pm.registerEvent(PlayerDeathEvent.class, this, EventPriority.MONITOR,
             (l, e) -> ((VoidCombat) l).tracker.clear(((PlayerDeathEvent) e).getEntity().getUniqueId()), this, true);
         pm.registerEvent(PlayerQuitEvent.class, this, EventPriority.NORMAL,
@@ -53,9 +65,10 @@ public final class VoidCombat extends PluginBase implements Listener {
             if (!testEnabled) return;
             for (Player player : getServer().getOnlinePlayers().values()) {
                 if (safe(player)) tracker.clear(player.getUniqueId());
+                else if (disableFly && fighting(player)) stopFlight(player);
             }
         }, 1);
-        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones, cooldowns, flight and fireworks are NOT implemented. Do not use on a live server.");
+        getLogger().warning("EXPERIMENTAL ONLY: combat=" + testEnabled + "; WorldGuard safe zones, cooldowns and fireworks are NOT implemented. Do not use on a live server.");
     }
     private void onDamage(EntityDamageEvent source) {
         if (!testEnabled || !(source instanceof EntityDamageByEntityEvent hit) || !(hit.getEntity() instanceof Player victim)
@@ -71,6 +84,7 @@ public final class VoidCombat extends PluginBase implements Listener {
             return;
         }
         tracker.tag(attacker.getUniqueId()); tracker.tag(victim.getUniqueId());
+        if (disableFly) { stopFlight(attacker); stopFlight(victim); }
         attacker.sendMessage("§cЭкспериментальная метка боя активна.");
         victim.sendMessage("§cЭкспериментальная метка боя активна.");
     }
@@ -84,9 +98,23 @@ public final class VoidCombat extends PluginBase implements Listener {
         if (safe(player)) { tracker.clear(player.getUniqueId()); return false; }
         return tracker.active(player.getUniqueId());
     }
+    private void stopFlight(Player player) {
+        if (player.isCreative() || player.isSpectator()) return;
+        if (player.isFlying()) player.setFlying(false);
+        if (player.getAllowFlight()) player.setAllowFlight(false);
+    }
+    private void onFlight(PlayerToggleFlightEvent event) {
+        Player p = event.getPlayer();
+        if (testEnabled && disableFly && event.isFlying() && !p.isCreative() && !p.isSpectator() && fighting(p)) {
+            event.setCancelled();
+            p.sendMessage("§cВ режиме боя летать нельзя.");
+        }
+    }
     private void onPlayerCommand(PlayerCommandPreprocessEvent event) {
         if (!testEnabled || !fighting(event.getPlayer())) return;
-        if (allowed.contains(commandLabel(event.getMessage()))) return;
+        String label = commandLabel(event.getMessage());
+        if (blockAll && allowed.contains(label)) return;
+        if (!blockAll && (!disableFly || !blockedFlightCommands.contains(label))) return;
         event.setCancelled(); event.getPlayer().sendMessage("§cКоманды недоступны во время боя.");
     }
     static String commandLabel(String input) {

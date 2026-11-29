@@ -2,6 +2,9 @@
 experimental-enable: false
 combat:
   duration-seconds: 30
+  disable-fly: true
+  block-all-commands: true
+  block-fly-commands: [fly, efly, flight, eflight]
   allowed-commands: []
   safe:
     # world = overworld only; world@1 = Nether, world@2 = End.

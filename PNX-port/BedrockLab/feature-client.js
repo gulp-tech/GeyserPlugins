@@ -89,6 +89,15 @@ client.once('spawn', async () => {
   try {
     const waitMessage = (text, start = 0, timeout = 15000) => waitUntil(() => received.slice(start).some(x => x.name === 'text' && (x.packet.message || '').includes(text)), text, timeout)
     const waitPacket = (name, predicate, start = 0) => waitUntil(() => received.slice(start).some(x => x.name === name && predicate(x.packet)), name)
+    if (process.env.BEDROCK_LAB_RESUME === '1') {
+      await waitPacket('set_title', p => (p.text || '').includes('VoidPE'))
+      await new Promise(resolve => setTimeout(resolve, 3500))
+      assert.ok(!received.some(x => x.name === 'set_display_objective' && x.packet.objective_name?.startsWith('vt')), 'hidden sidebar reappeared after restart')
+      const n = received.length; sendCommand('/voidtab toggle')
+      await waitMessage('Скорборд включён', n)
+      await waitPacket('set_score', p => p.entries?.some(e => (e.custom_name || '').includes(username)), n)
+      finished = true; console.log('FEATURE_RESTART_PASS', username); client.close(); setTimeout(() => process.exit(0), 250); return
+    }
     sendCommand('/labattack ready'); await waitMessage('LAB_COMBAT_BOTH_READY', 0, 45000)
     await waitPacket('set_display_objective', p => p.display_slot === 'sidebar' || p.display_slot_name === 'sidebar')
     await waitPacket('set_score', p => JSON.stringify(p, (_, v) => typeof v === 'bigint' ? v.toString() : v).includes(username))
@@ -125,9 +134,11 @@ client.once('spawn', async () => {
       n = received.length; sendCommand('/labfeatures done')
       await waitPacket('set_score', p => p.entries?.some(e => (e.custom_name || '').includes('Онлайн: 1')), n)
       assert.ok(!received.slice(n).some(x => x.name === 'set_display_objective'), 'online update replaced sidebar objective')
+      n = received.length; sendCommand('/voidtab toggle'); await waitMessage('Скорборд выключен', n)
     } else {
       n = received.length; sendCommand('/vench enchant autosmelt')
       await waitUntil(() => received.slice(n).some(x => x.name === 'text' && (x.packet.message || '').includes('commands.generic.unknown')), 'unprivileged enchant command unavailable')
+      n = received.length; sendCommand('/voidtab toggle'); await waitMessage('Скорборд выключен', n)
       await waitMessage('LAB_FEATURE_DONE')
     }
     finished = true

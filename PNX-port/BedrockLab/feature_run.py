@@ -40,7 +40,32 @@ with log.open('wb') as stream:
             if proc.returncode or 'FEATURE_BOT_PASS' not in result: raise RuntimeError('feature bot failed: '+result[-5000:])
         p.stdin.write(b'stop\n'); p.stdin.flush(); p.wait(timeout=45)
         if p.returncode: raise RuntimeError('server exit '+str(p.returncode))
-        print('FEATURE_LAB_PASS: sidebar, title, toggles and synthetic block-break autosmelt')
+        for _,out,_ in bots: out.close()
+        bots=[]
+        hidden = (work/'plugins'/'VoidTab'/'hidden.yml').read_text(encoding='utf8')
+        if hidden.count('- ') != 2: raise RuntimeError('expected two persisted hidden UUIDs: '+hidden)
+        stream.seek(0); stream.truncate()
+        p=subprocess.Popen(['java','-Xmx2g','-DdisableSentry=true','-javaagent:'+str(runner/'pnx-bedrock-build/offline-discovery-agent.jar'),'-jar',str(jar),'--disable-ansi','--skip-setup','--accept-license','--language=eng','--port=19198'], cwd=work, stdin=subprocess.PIPE, stdout=stream, stderr=subprocess.STDOUT)
+        deadline=time.monotonic()+180
+        while time.monotonic()<deadline:
+            text=log.read_text(encoding='utf8',errors='replace')
+            if p.poll() is not None: raise RuntimeError('server exited during restart')
+            if 'For help, type' in text: break
+            time.sleep(1)
+        else: raise RuntimeError('restart timed out')
+        for number in (1,2):
+            path=work/f'restart-bot-{number}.log'; out=path.open('w',encoding='utf8')
+            env=dict(os.environ,BEDROCK_LAB_USERNAME=f'ArenaTestBot{number}',BEDROCK_LAB_RESUME='1')
+            proc=subprocess.Popen(['node',str(root/'PNX-port/BedrockLab/feature-client.js')],cwd=root/'PNX-port/BedrockLab',stdout=out,stderr=subprocess.STDOUT,env=env)
+            bots.append((proc,out,path))
+        deadline=time.monotonic()+110
+        for proc,out,path in bots:
+            proc.wait(timeout=max(1,deadline-time.monotonic())); out.flush()
+            result=path.read_text(encoding='utf8',errors='replace'); print('--- '+path.name+' ---\n'+result)
+            if proc.returncode or 'FEATURE_RESTART_PASS' not in result: raise RuntimeError('restart bot failed: '+result[-5000:])
+        p.stdin.write(b'stop\n'); p.stdin.flush(); p.wait(timeout=45)
+        if p.returncode: raise RuntimeError('server exit '+str(p.returncode))
+        print('FEATURE_LAB_PASS: sidebar, title, persistent toggles after restart and synthetic block-break autosmelt')
     except BaseException as e:
         print('--- PNX log ---\n'+log.read_text(encoding='utf8',errors='replace')[-16000:],file=sys.stderr)
         # Keep failure details available as annotations even when CI log archives

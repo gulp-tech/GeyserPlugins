@@ -20,10 +20,22 @@ public final class VoidTab extends PluginBase implements Listener {
     private final Map<UUID, List<String>> rendered = new HashMap<>();
     private final Set<UUID> hidden = new HashSet<>();
     private boolean enabled;
+    private boolean persistent;
+    private boolean storageHealthy = true;
+    private HiddenStore hiddenStore;
     @Override public void onEnable() {
         saveDefaultConfig();
         enabled = getConfig().getBoolean("experimental-enable", false);
         if (!enabled) { getLogger().warning("VoidTab experimental implementation disabled by default."); return; }
+        persistent = getConfig().getBoolean("scoreboard.remember-hidden", true);
+        hiddenStore = new HiddenStore(getDataFolder().toPath().resolve("hidden.yml"));
+        if (persistent) {
+            try { hidden.addAll(hiddenStore.load()); }
+            catch (java.io.IOException e) {
+                storageHealthy = false;
+                getLogger().error("VoidTab hidden.yml не загружен; сохранение toggle заблокировано: " + e.getMessage());
+            }
+        }
         var pm = getServer().getPluginManager();
         pm.registerEvent(PlayerJoinEvent.class, this, EventPriority.MONITOR, (l,e) -> ((VoidTab)l).join((PlayerJoinEvent)e), this);
         pm.registerEvent(PlayerQuitEvent.class, this, EventPriority.NORMAL, (l,e) -> ((VoidTab)l).quit((PlayerQuitEvent)e), this);
@@ -32,7 +44,7 @@ public final class VoidTab extends PluginBase implements Listener {
             for (Player p : getServer().getOnlinePlayers().values()) refresh(p);
         }, ticks);
         for (Player p : getServer().getOnlinePlayers().values()) refresh(p);
-        getLogger().warning("EXPERIMENTAL VoidTab: sidebar/title only. No LuckPerms, economy, placeholders, nametags or persistent toggle; not for live servers.");
+        getLogger().warning("EXPERIMENTAL VoidTab: sidebar/title only. No LuckPerms, economy, placeholders, nametags; not for live servers.");
     }
     private void join(PlayerJoinEvent event) {
         Player p = event.getPlayer();
@@ -47,7 +59,7 @@ public final class VoidTab extends PluginBase implements Listener {
         }, delay);
     }
     private void quit(PlayerQuitEvent event) {
-        Player p = event.getPlayer(); remove(p); hidden.remove(p.getUniqueId());
+        Player p = event.getPlayer(); remove(p); if (!persistent) hidden.remove(p.getUniqueId());
     }
     private String format(String text, Player p) {
         return text.replace("{player}", p.getName()).replace("{world}", p.getLevel().getFolderName())
@@ -105,8 +117,17 @@ public final class VoidTab extends PluginBase implements Listener {
         if (!(sender instanceof Player p)) { sender.sendMessage("VoidTab: /voidtab toggle доступен игрокам."); return true; }
         if (args.length != 1 || !args[0].equalsIgnoreCase("toggle")) { p.sendMessage("§7Использование: /voidtab toggle"); return true; }
         if (!p.hasPermission("voidtab.toggle")) { p.sendMessage("§cНет прав."); return true; }
-        if (hidden.remove(p.getUniqueId())) { refresh(p); p.sendMessage("§aСкорборд включён."); }
-        else { hidden.add(p.getUniqueId()); remove(p); p.sendMessage("§eСкорборд выключен."); }
+        boolean makeVisible = hidden.contains(p.getUniqueId());
+        Set<UUID> next = new HashSet<>(hidden);
+        if (makeVisible) next.remove(p.getUniqueId()); else next.add(p.getUniqueId());
+        if (persistent) {
+            if (!storageHealthy) { p.sendMessage("§cНе удалось сохранить настройку скорборда. Сообщите администратору."); return true; }
+            try { hiddenStore.save(next); }
+            catch (java.io.IOException e) { getLogger().error("VoidTab: " + e.getMessage()); p.sendMessage("§cНе удалось сохранить настройку скорборда."); return true; }
+        }
+        hidden.clear(); hidden.addAll(next);
+        if (makeVisible) { refresh(p); p.sendMessage("§aСкорборд включён."); }
+        else { remove(p); p.sendMessage("§eСкорборд выключен."); }
         return true;
     }
     @Override public void onDisable() {

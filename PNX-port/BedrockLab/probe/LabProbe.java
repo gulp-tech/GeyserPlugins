@@ -83,6 +83,15 @@ public final class LabProbe extends PluginBase implements Listener {
                 if (ready.contains("ArenaTestBot1") && ready.contains("ArenaTestBot2")) getServer().broadcastMessage("LAB_COMBAT_BOTH_READY");
                 return true;
             }
+            if (args[0].equals("flyon")) {
+                attacker.setAllowFlight(true); attacker.setFlying(true);
+                attacker.sendMessage("LAB_FLY_PREP_" + attacker.isFlying() + "_" + attacker.getAllowFlight()); return true;
+            }
+            if (args[0].equals("flytest")) {
+                var ev = new org.powernukkitx.event.player.PlayerToggleFlightEvent(attacker, true);
+                getServer().getPluginManager().callEvent(ev);
+                attacker.sendMessage("LAB_FLY_TEST_" + ev.isCancelled() + "_" + attacker.isFlying() + "_" + attacker.getAllowFlight()); return true;
+            }
             if (args[0].equals("safe")) {
                 var world = attacker.getLevel().getDimensionDestinationLevel(1);
                 boolean ok = false;

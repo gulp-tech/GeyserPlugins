@@ -94,6 +94,7 @@ client.once('spawn', async () => {
     await waitMessage('LAB_COMBAT_BOTH_READY', 0, 45000)
     if (username === 'ArenaTestBot1') {
       await pause(5000) // PNX grants 60 ticks of spawn invulnerability
+      sendCommand('/labattack flyon'); await waitMessage('LAB_FLY_PREP_true_true')
       sendCommand('/labattack cancel ArenaTestBot2')
       await waitMessage('LAB_HIT_cancel_REJECTED_EVENT_CANCELLED')
       const n = received.length
@@ -102,6 +103,7 @@ client.once('spawn', async () => {
       assert.ok(!received.some(x => x.name === 'text' && (x.packet.message || '').includes('метка боя активна')), 'cancelled damage tagged a player')
       sendCommand('/labattack hit ArenaTestBot2')
       await waitMessage('LAB_HIT_hit_OK')
+      sendCommand('/labattack flytest'); await waitMessage('LAB_FLY_TEST_true_false_false')
     }
     await waitMessage('метка боя активна', 0, 30000)
     let n = received.length
@@ -116,6 +118,8 @@ client.once('spawn', async () => {
       await waitMessage('LAB_SAFE_OK', n)
       n = received.length; sendCommand('/combat')
       await waitMessage('Вы не в режиме боя', n)
+      n = received.length; sendCommand('/labattack flytest')
+      await waitMessage('LAB_FLY_TEST_false_false_false', n)
     } else {
       // Victim stays in the unsafe world until the tag expires.
       await pause(9500)

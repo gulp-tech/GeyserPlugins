@@ -7,6 +7,7 @@ join-title:
   title: '&b&lVoidPE'
   subtitle: '&fДобро пожаловать, {player}!'
 scoreboard:
+  remember-hidden: true
   title: '&b&lVoidPE'
   lines:
     - '&fИмя: &e{player}'

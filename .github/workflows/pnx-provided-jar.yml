@@ -69,6 +69,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/combat-tests"
           javac --release 25 -encoding UTF-8 -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat" -d "$RUNNER_TEMP/pnx-bedrock-build/combat-tests" PNX-port/VoidCombat/src/test/java/ru/voidpe/pnx/combat/CombatTrackerTest.java
           java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidCombat:$RUNNER_TEMP/pnx-bedrock-build/combat-tests" ru.voidpe.pnx.combat.CombatTrackerTest
+      - name: Test persistent sidebar settings
+        run: |
+          set -euo pipefail
+          pnx="$RUNNER_TEMP/pnx/PowerNukkitX-beta/build/powernukkitx.jar"
+          mkdir -p "$RUNNER_TEMP/pnx-bedrock-build/tab-tests"
+          javac --release 25 -encoding UTF-8 -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidTab" -d "$RUNNER_TEMP/pnx-bedrock-build/tab-tests" PNX-port/VoidTab/src/test/java/ru/voidpe/pnx/tab/HiddenStoreTest.java
+          java -cp "$pnx:$RUNNER_TEMP/pnx-bedrock-build/VoidTab:$RUNNER_TEMP/pnx-bedrock-build/tab-tests" ru.voidpe.pnx.tab.HiddenStoreTest
       - name: Build test-only teleport fixture
         run: |
           set -euo pipefail
