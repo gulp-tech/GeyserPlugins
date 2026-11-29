@@ -1,0 +1,8 @@
+{
+  "name": "purpur-isolated-bots",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "minecraft-protocol": "1.68.0"
+  }
+}

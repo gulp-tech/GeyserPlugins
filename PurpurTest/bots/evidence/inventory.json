@@ -1,0 +1,1975 @@
+[
+  {
+    "who": "ArenaTestTwo",
+    "event": "login",
+    "data": {
+      "entityId": 593
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 1,
+      "items": [
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 64,
+          "itemId": 1150,
+          "addedComponentCount": 7,
+          "removedComponentCount": 0,
+          "components": [
+            {
+              "type": "custom_data",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "PublicBukkitValues": {
+                    "type": "compound",
+                    "value": {
+                      "voiditems:item_id": {
+                        "type": "string",
+                        "value": "pot_berserk"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "tooltip_display",
+              "data": {
+                "hideTooltip": false,
+                "hiddenComponents": [
+                  13
+                ]
+              }
+            },
+            {
+              "type": "enchantments",
+              "data": {
+                "enchantments": [
+                  {
+                    "id": 40,
+                    "level": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "custom_name",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Зелье ярости"
+                  }
+                }
+              }
+            },
+            {
+              "type": "max_stack_size",
+              "data": 64
+            },
+            {
+              "type": "lore",
+              "data": [
+                {
+                  "type": "compound",
+                  "value": {
+                    "color": {
+                      "type": "string",
+                      "value": "gray"
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": "Сила III + Скорость III"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "item_model",
+              "data": "voiditems:pot_berserk"
+            }
+          ],
+          "removeComponents": []
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        }
+      ],
+      "carriedItem": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 2,
+      "slot": 45,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestTwo "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestTwo"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1419130362,
+                          777072978,
+                          -1739986677,
+                          996874787
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 3,
+      "items": [
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 64,
+          "itemId": 1150,
+          "addedComponentCount": 7,
+          "removedComponentCount": 0,
+          "components": [
+            {
+              "type": "custom_data",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "PublicBukkitValues": {
+                    "type": "compound",
+                    "value": {
+                      "voiditems:item_id": {
+                        "type": "string",
+                        "value": "pot_berserk"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "tooltip_display",
+              "data": {
+                "hideTooltip": false,
+                "hiddenComponents": [
+                  13
+                ]
+              }
+            },
+            {
+              "type": "enchantments",
+              "data": {
+                "enchantments": [
+                  {
+                    "id": 40,
+                    "level": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "custom_name",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Зелье ярости"
+                  }
+                }
+              }
+            },
+            {
+              "type": "max_stack_size",
+              "data": 64
+            },
+            {
+              "type": "lore",
+              "data": [
+                {
+                  "type": "compound",
+                  "value": {
+                    "color": {
+                      "type": "string",
+                      "value": "gray"
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": "Сила III + Скорость III"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "item_model",
+              "data": "voiditems:pot_berserk"
+            }
+          ],
+          "removeComponents": []
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        }
+      ],
+      "carriedItem": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 4,
+      "slot": 45,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestOne "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestOne"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1772168013,
+                          1943550511,
+                          -1378425368,
+                          133243693
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "login",
+    "data": {
+      "entityId": 594
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 1,
+      "items": [
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        }
+      ],
+      "carriedItem": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 2,
+      "slot": 45,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestOne "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestOne"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1772168013,
+                          1943550511,
+                          -1378425368,
+                          133243693
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 3,
+      "items": [
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        }
+      ],
+      "carriedItem": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 4,
+      "slot": 45,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 5,
+      "slot": 36,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 6,
+      "slot": 0,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "": {
+                    "type": "int",
+                    "value": 64
+                  }
+                },
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestTwo "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestTwo"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1419130362,
+                          777072978,
+                          -1739986677,
+                          996874787
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "commands.clear.success.single"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 7,
+      "slot": 36,
+      "item": {
+        "itemCount": 64,
+        "itemId": 1150,
+        "addedComponentCount": 7,
+        "removedComponentCount": 0,
+        "components": [
+          {
+            "type": "custom_name",
+            "data": {
+              "type": "compound",
+              "value": {
+                "color": {
+                  "type": "string",
+                  "value": "red"
+                },
+                "text": {
+                  "type": "string",
+                  "value": "Зелье ярости"
+                }
+              }
+            }
+          },
+          {
+            "type": "lore",
+            "data": [
+              {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Сила III + Скорость III"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "enchantments",
+            "data": {
+              "enchantments": [
+                {
+                  "id": 40,
+                  "level": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "tooltip_display",
+            "data": {
+              "hideTooltip": false,
+              "hiddenComponents": [
+                13
+              ]
+            }
+          },
+          {
+            "type": "item_model",
+            "data": "voiditems:pot_berserk"
+          },
+          {
+            "type": "max_stack_size",
+            "data": 64
+          },
+          {
+            "type": "custom_data",
+            "data": {
+              "type": "compound",
+              "value": {
+                "PublicBukkitValues": {
+                  "type": "compound",
+                  "value": {
+                    "voiditems:item_id": {
+                      "type": "string",
+                      "value": "pot_berserk"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "removeComponents": []
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Выдан предмет: "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Зелье ярости"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Игроку "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "white"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestTwo "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "выдано: "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Зелье ярости "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "x64"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 8,
+      "slot": 36,
+      "item": {
+        "itemCount": 64,
+        "itemId": 1150,
+        "addedComponentCount": 7,
+        "removedComponentCount": 0,
+        "components": [
+          {
+            "type": "custom_name",
+            "data": {
+              "type": "compound",
+              "value": {
+                "color": {
+                  "type": "string",
+                  "value": "red"
+                },
+                "text": {
+                  "type": "string",
+                  "value": "Зелье ярости"
+                }
+              }
+            }
+          },
+          {
+            "type": "lore",
+            "data": [
+              {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Сила III + Скорость III"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "enchantments",
+            "data": {
+              "enchantments": [
+                {
+                  "id": 40,
+                  "level": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "tooltip_display",
+            "data": {
+              "hideTooltip": false,
+              "hiddenComponents": [
+                13
+              ]
+            }
+          },
+          {
+            "type": "item_model",
+            "data": "voiditems:pot_berserk"
+          },
+          {
+            "type": "max_stack_size",
+            "data": 64
+          },
+          {
+            "type": "custom_data",
+            "data": {
+              "type": "compound",
+              "value": {
+                "PublicBukkitValues": {
+                  "type": "compound",
+                  "value": {
+                    "voiditems:item_id": {
+                      "type": "string",
+                      "value": "pot_berserk"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "removeComponents": []
+      }
+    }
+  },
+  {
+    "who": "runner",
+    "event": "selected",
+    "data": {
+      "windowId": 0,
+      "stateId": 8,
+      "slot": 36,
+      "item": {
+        "itemCount": 64,
+        "itemId": 1150,
+        "addedComponentCount": 7,
+        "removedComponentCount": 0,
+        "components": [
+          {
+            "type": "custom_name",
+            "data": {
+              "type": "compound",
+              "value": {
+                "color": {
+                  "type": "string",
+                  "value": "red"
+                },
+                "text": {
+                  "type": "string",
+                  "value": "Зелье ярости"
+                }
+              }
+            }
+          },
+          {
+            "type": "lore",
+            "data": [
+              {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Сила III + Скорость III"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "enchantments",
+            "data": {
+              "enchantments": [
+                {
+                  "id": 40,
+                  "level": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "tooltip_display",
+            "data": {
+              "hideTooltip": false,
+              "hiddenComponents": [
+                13
+              ]
+            }
+          },
+          {
+            "type": "item_model",
+            "data": "voiditems:pot_berserk"
+          },
+          {
+            "type": "max_stack_size",
+            "data": 64
+          },
+          {
+            "type": "custom_data",
+            "data": {
+              "type": "compound",
+              "value": {
+                "PublicBukkitValues": {
+                  "type": "compound",
+                  "value": {
+                    "voiditems:item_id": {
+                      "type": "string",
+                      "value": "pot_berserk"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "removeComponents": []
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 9,
+      "slot": 36,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_cursor_item",
+    "data": {
+      "contents": {
+        "itemCount": 64,
+        "itemId": 1150,
+        "addedComponentCount": 7,
+        "removedComponentCount": 0,
+        "components": [
+          {
+            "type": "custom_name",
+            "data": {
+              "type": "compound",
+              "value": {
+                "color": {
+                  "type": "string",
+                  "value": "red"
+                },
+                "text": {
+                  "type": "string",
+                  "value": "Зелье ярости"
+                }
+              }
+            }
+          },
+          {
+            "type": "lore",
+            "data": [
+              {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Сила III + Скорость III"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "enchantments",
+            "data": {
+              "enchantments": [
+                {
+                  "id": 40,
+                  "level": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "tooltip_display",
+            "data": {
+              "hideTooltip": false,
+              "hiddenComponents": [
+                13
+              ]
+            }
+          },
+          {
+            "type": "item_model",
+            "data": "voiditems:pot_berserk"
+          },
+          {
+            "type": "max_stack_size",
+            "data": 64
+          },
+          {
+            "type": "custom_data",
+            "data": {
+              "type": "compound",
+              "value": {
+                "PublicBukkitValues": {
+                  "type": "compound",
+                  "value": {
+                    "voiditems:item_id": {
+                      "type": "string",
+                      "value": "pot_berserk"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "removeComponents": []
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 10,
+      "items": [
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 64,
+          "itemId": 1150,
+          "addedComponentCount": 7,
+          "removedComponentCount": 0,
+          "components": [
+            {
+              "type": "custom_name",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Зелье ярости"
+                  }
+                }
+              }
+            },
+            {
+              "type": "lore",
+              "data": [
+                {
+                  "type": "compound",
+                  "value": {
+                    "color": {
+                      "type": "string",
+                      "value": "gray"
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": "Сила III + Скорость III"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "enchantments",
+              "data": {
+                "enchantments": [
+                  {
+                    "id": 40,
+                    "level": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "tooltip_display",
+              "data": {
+                "hideTooltip": false,
+                "hiddenComponents": [
+                  13
+                ]
+              }
+            },
+            {
+              "type": "item_model",
+              "data": "voiditems:pot_berserk"
+            },
+            {
+              "type": "max_stack_size",
+              "data": 64
+            },
+            {
+              "type": "custom_data",
+              "data": {
+                "type": "compound",
+                "value": {
+                  "PublicBukkitValues": {
+                    "type": "compound",
+                    "value": {
+                      "voiditems:item_id": {
+                        "type": "string",
+                        "value": "pot_berserk"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "removeComponents": []
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        },
+        {
+          "itemCount": 0
+        }
+      ],
+      "carriedItem": {
+        "itemCount": 0
+      }
+    }
+  },
+  {
+    "who": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "stateId": 11,
+      "slot": 45,
+      "item": {
+        "itemCount": 0
+      }
+    }
+  }
+]

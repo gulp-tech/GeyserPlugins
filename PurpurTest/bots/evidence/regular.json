@@ -1,0 +1,1680 @@
+[
+  {
+    "at": "2026-11-29T22:32:50.785Z",
+    "name": "ArenaTestTwo",
+    "event": "login",
+    "data": {}
+  },
+  {
+    "at": "2026-11-29T22:32:50.810Z",
+    "name": "ArenaTestTwo",
+    "event": "position",
+    "data": {
+      "x": 90.5,
+      "y": 78,
+      "z": -120.5
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.811Z",
+    "name": "ArenaTestTwo",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 1,
+      "slots": 46
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.812Z",
+    "name": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.812Z",
+    "name": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestTwo "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestTwo"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1419130362,
+                          777072978,
+                          -1739986677,
+                          996874787
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestTwo"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.813Z",
+    "name": "ArenaTestTwo",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 3,
+      "slots": 46
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.814Z",
+    "name": "ArenaTestTwo",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.838Z",
+    "name": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestOne "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestOne"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1772168013,
+                          1943550511,
+                          -1378425368,
+                          133243693
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.841Z",
+    "name": "ArenaTestOne",
+    "event": "login",
+    "data": {}
+  },
+  {
+    "at": "2026-11-29T22:32:50.842Z",
+    "name": "ArenaTestOne",
+    "event": "position",
+    "data": {
+      "x": 73.5,
+      "y": 77,
+      "z": -119.5
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.843Z",
+    "name": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 1,
+      "slots": 46
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.843Z",
+    "name": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.843Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "yellow"
+          },
+          "with": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/tell ArenaTestOne "
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "insertion": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  },
+                  "hover_event": {
+                    "type": "compound",
+                    "value": {
+                      "name": {
+                        "type": "string",
+                        "value": "ArenaTestOne"
+                      },
+                      "id": {
+                        "type": "string",
+                        "value": "minecraft:player"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "show_entity"
+                      },
+                      "uuid": {
+                        "type": "intArray",
+                        "value": [
+                          1772168013,
+                          1943550511,
+                          -1378425368,
+                          133243693
+                        ]
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "ArenaTestOne"
+                  }
+                }
+              ]
+            }
+          },
+          "translate": {
+            "type": "string",
+            "value": "multiplayer.player.joined"
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.843Z",
+    "name": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 0,
+      "stateId": 3,
+      "slots": 46
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:50.843Z",
+    "name": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:52.845Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "cases"
+  },
+  {
+    "at": "2026-11-29T22:32:52.880Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "white"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Кейсы VoidPE:"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:52.881Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "/cases open <кейс> "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "— открыть кейс ключом из любого места"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:52.881Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "/cases list "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "— список кейсов"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:52.881Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Открытие: клик по поставленному кейсу или "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "white"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "/cases open <кейс>"
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": ". Ключи виртуальные!"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:53.846Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "titles"
+  },
+  {
+    "at": "2026-11-29T22:32:53.909Z",
+    "name": "ArenaTestOne",
+    "event": "open_window",
+    "data": {
+      "windowId": 1,
+      "inventoryType": 2,
+      "windowTitle": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#FFD93D"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Титулы "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "• "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "white"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "твоя коллекция"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      }
+    },
+    "closed": true
+  },
+  {
+    "at": "2026-11-29T22:32:53.922Z",
+    "name": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 1,
+      "stateId": 1,
+      "slots": 63
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:53.923Z",
+    "name": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:54.847Z",
+    "name": "ArenaTestOne",
+    "event": "close_window",
+    "data": 1
+  },
+  {
+    "at": "2026-11-29T22:32:55.103Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "clan"
+  },
+  {
+    "at": "2026-11-29T22:32:55.118Z",
+    "name": "ArenaTestOne",
+    "event": "open_window",
+    "data": {
+      "windowId": 2,
+      "inventoryType": 2,
+      "windowTitle": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "#C86BFF"
+          },
+          "text": {
+            "type": "string",
+            "value": "Кланы"
+          }
+        }
+      }
+    },
+    "closed": true
+  },
+  {
+    "at": "2026-11-29T22:32:55.118Z",
+    "name": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 2,
+      "stateId": 1,
+      "slots": 63
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:55.118Z",
+    "name": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:56.103Z",
+    "name": "ArenaTestOne",
+    "event": "close_window",
+    "data": 2
+  },
+  {
+    "at": "2026-11-29T22:32:56.353Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "combat"
+  },
+  {
+    "at": "2026-11-29T22:32:56.365Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Вы не в режиме боя."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:57.352Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "vench anvil"
+  },
+  {
+    "at": "2026-11-29T22:32:57.362Z",
+    "name": "ArenaTestOne",
+    "event": "open_window",
+    "data": {
+      "windowId": 3,
+      "inventoryType": 2,
+      "windowTitle": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "#C86BFF"
+          },
+          "text": {
+            "type": "string",
+            "value": "Кастомная наковальня"
+          }
+        }
+      }
+    },
+    "closed": true
+  },
+  {
+    "at": "2026-11-29T22:32:57.362Z",
+    "name": "ArenaTestOne",
+    "event": "window_items",
+    "data": {
+      "windowId": 3,
+      "stateId": 1,
+      "slots": 63
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:57.362Z",
+    "name": "ArenaTestOne",
+    "event": "set_slot",
+    "data": {
+      "windowId": 0,
+      "slot": 45
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:58.352Z",
+    "name": "ArenaTestOne",
+    "event": "close_window",
+    "data": 3
+  },
+  {
+    "at": "2026-11-29T22:32:58.603Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "nv"
+  },
+  {
+    "at": "2026-11-29T22:32:58.608Z",
+    "name": "ArenaTestOne",
+    "event": "entity_effect",
+    "data": {
+      "entityId": 128,
+      "effectId": 15,
+      "amplifier": 0,
+      "duration": 2147483647,
+      "flags": 8
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:58.610Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#7CFC00"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Ночное зрение включено. "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Действует до смерти."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:32:59.603Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "vmusic stop"
+  },
+  {
+    "at": "2026-11-29T22:32:59.606Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "italic": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "underlined": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "bold": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "color": {
+                    "type": "string",
+                    "value": "yellow"
+                  },
+                  "obfuscated": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "strikethrough": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Музыка выключена. "
+                  }
+                },
+                {
+                  "italic": {
+                    "type": "byte",
+                    "value": 0
+                  },
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Вернётся при перезаходе (или /vmusic start)."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:00.603Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "wcity"
+  },
+  {
+    "at": "2026-11-29T22:33:00.610Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#8E6BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Варден "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "yellow"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Телепортация в Город Вардена через "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "white"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "3 сек. "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Не двигайся!"
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:01.603Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "talisman"
+  },
+  {
+    "at": "2026-11-29T22:33:01.606Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Только для админов."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:02.604Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "items"
+  },
+  {
+    "at": "2026-11-29T22:33:02.607Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#C86BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Только для админов."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:03.603Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "vdrops"
+  },
+  {
+    "at": "2026-11-29T22:33:03.612Z",
+    "name": "ArenaTestOne",
+    "event": "position",
+    "data": {
+      "x": 0.5,
+      "y": 72,
+      "z": 0.5
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:03.613Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "#8E6BFF"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Варден "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Ты в Городе Вардена. "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Удачи с лутом... и с варденами."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:03.615Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "color": {
+            "type": "string",
+            "value": "red"
+          },
+          "text": {
+            "type": "string",
+            "value": "Только для админов."
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:04.604Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "vac"
+  },
+  {
+    "at": "2026-11-29T22:33:04.608Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidAC "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Только для администрации."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:05.605Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "voidshulker reload"
+  },
+  {
+    "at": "2026-11-29T22:33:05.622Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "red"
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "translate": {
+                    "type": "string",
+                    "value": "command.unknown.command"
+                  }
+                },
+                {
+                  "": {
+                    "type": "string",
+                    "value": "\n"
+                  }
+                },
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/voidshulker reload"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "extra": {
+                    "type": "list",
+                    "value": {
+                      "type": "compound",
+                      "value": [
+                        {
+                          "underlined": {
+                            "type": "byte",
+                            "value": 1
+                          },
+                          "color": {
+                            "type": "string",
+                            "value": "red"
+                          },
+                          "text": {
+                            "type": "string",
+                            "value": "voidshulker reload"
+                          }
+                        },
+                        {
+                          "italic": {
+                            "type": "byte",
+                            "value": 1
+                          },
+                          "color": {
+                            "type": "string",
+                            "value": "red"
+                          },
+                          "translate": {
+                            "type": "string",
+                            "value": "command.context.here"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:06.604Z",
+    "name": "ArenaTestOne",
+    "event": "command",
+    "data": "skvoidcommand reload"
+  },
+  {
+    "at": "2026-11-29T22:33:06.609Z",
+    "name": "ArenaTestOne",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "color": {
+            "type": "string",
+            "value": "red"
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "translate": {
+                    "type": "string",
+                    "value": "command.unknown.command"
+                  }
+                },
+                {
+                  "": {
+                    "type": "string",
+                    "value": "\n"
+                  }
+                },
+                {
+                  "click_event": {
+                    "type": "compound",
+                    "value": {
+                      "command": {
+                        "type": "string",
+                        "value": "/skvoidcommand reload"
+                      },
+                      "action": {
+                        "type": "string",
+                        "value": "suggest_command"
+                      }
+                    }
+                  },
+                  "color": {
+                    "type": "string",
+                    "value": "gray"
+                  },
+                  "extra": {
+                    "type": "list",
+                    "value": {
+                      "type": "compound",
+                      "value": [
+                        {
+                          "underlined": {
+                            "type": "byte",
+                            "value": 1
+                          },
+                          "color": {
+                            "type": "string",
+                            "value": "red"
+                          },
+                          "text": {
+                            "type": "string",
+                            "value": "skvoidcommand reload"
+                          }
+                        },
+                        {
+                          "italic": {
+                            "type": "byte",
+                            "value": 1
+                          },
+                          "color": {
+                            "type": "string",
+                            "value": "red"
+                          },
+                          "translate": {
+                            "type": "string",
+                            "value": "command.context.here"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:07.604Z",
+    "name": "ArenaTestTwo",
+    "event": "command",
+    "data": "combat"
+  },
+  {
+    "at": "2026-11-29T22:33:07.612Z",
+    "name": "ArenaTestTwo",
+    "event": "system_chat",
+    "data": {
+      "content": {
+        "type": "compound",
+        "value": {
+          "italic": {
+            "type": "byte",
+            "value": 0
+          },
+          "extra": {
+            "type": "list",
+            "value": {
+              "type": "compound",
+              "value": [
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "red"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "VoidPE "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "dark_gray"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "» "
+                  }
+                },
+                {
+                  "color": {
+                    "type": "string",
+                    "value": "green"
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": "Вы не в режиме боя."
+                  }
+                }
+              ]
+            }
+          },
+          "text": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      },
+      "isActionBar": false
+    }
+  },
+  {
+    "at": "2026-11-29T22:33:08.808Z",
+    "name": "ArenaTestOne",
+    "event": "end",
+    "data": "socketClosed"
+  },
+  {
+    "at": "2026-11-29T22:33:08.809Z",
+    "name": "ArenaTestTwo",
+    "event": "end",
+    "data": "socketClosed"
+  }
+]
