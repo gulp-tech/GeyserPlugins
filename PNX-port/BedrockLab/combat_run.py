@@ -40,6 +40,13 @@ with log.open('wb') as stream:
         print('COMBAT_LAB_PASS: synthetic cancelled and accepted damage; two players, blocked commands and expiry')
     except BaseException as e:
         print('--- PNX log ---\n'+log.read_text(encoding='utf8',errors='replace')[-16000:],file=sys.stderr)
+        # Keep failure details available as annotations even when CI log archives
+        # cannot be downloaded. These are disposable offline test identities.
+        for proc,out,path in bots:
+            out.flush()
+            detail = path.read_text(encoding='utf8', errors='replace')[-3500:]
+            escaped = detail.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+            print('::error title=' + path.name + '::' + escaped, flush=True)
         raise
     finally:
         for proc,out,path in bots:
