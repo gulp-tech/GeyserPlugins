@@ -1,5 +1,7 @@
 # Partial port; not for a live server.
 experimental-enable: false
+# Chest menu is separately gated until real-client and anti-dupe tests.
+experimental-enable-menu: false
 top-limit: 10
 kill-farm-interval-seconds: 60
 auto-save-seconds: 60

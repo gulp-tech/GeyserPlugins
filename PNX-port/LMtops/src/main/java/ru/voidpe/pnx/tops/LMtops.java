@@ -22,6 +22,7 @@ public final class LMtops extends PluginBase implements Listener {
     private final Map<UUID,Map<UUID,Long>> kills = new HashMap<>();
     private long killCooldownNanos;
     private int limit;
+    private TopMenu menu;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -37,6 +38,7 @@ public final class LMtops extends PluginBase implements Listener {
         try { players=store.load(); }
         catch (IOException e) { getLogger().error("Cannot load PNX stats; experiment disabled, file not overwritten: "+e.getMessage()); return; }
         active=true;
+        menu = new TopMenu(this, field -> { flushSessions(); return Stats.top(players,field,Math.min(10,limit)); });
         getServer().getPluginManager().registerEvent(PlayerJoinEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).join(((PlayerJoinEvent)e).getPlayer()),this);
         getServer().getPluginManager().registerEvent(PlayerQuitEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).quit(((PlayerQuitEvent)e).getPlayer()),this);
         getServer().getPluginManager().registerEvent(BlockBreakEvent.class,this,EventPriority.MONITOR,(l,e)->((LMtops)l).block((BlockBreakEvent)e),this,true);
@@ -93,6 +95,9 @@ public final class LMtops extends PluginBase implements Listener {
     @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args) {
         if (!active) { sender.sendMessage("§eLMtops: эксперимент выключен или данные недоступны."); return true; }
         if (!sender.hasPermission("lmtops.use")) { sender.sendMessage("§cНет прав."); return true; }
+        if (args.length==0 && sender instanceof Player p && getConfig().getBoolean("experimental-enable-menu",false)) {
+            menu.open(p); return true;
+        }
         if (args.length!=1 || !Set.of("kills","deaths","blocks","playtime").contains(args[0].toLowerCase(Locale.ROOT))) {
             sender.sendMessage("§e/top kills|deaths|blocks|playtime (эксперимент)"); return true;
         }
@@ -102,5 +107,5 @@ public final class LMtops extends PluginBase implements Listener {
         for (var entry:top) sender.sendMessage("§7"+(++pos)+". §f"+(entry.stats().name().isBlank()?entry.id():entry.stats().name())+" §7— §f"+entry.stats().value(field));
         return true;
     }
-    @Override public void onDisable() { if(active) { flushSessions(); save(); } sessions.clear(); kills.clear(); }
+    @Override public void onDisable() { if(active) { if (menu!=null) menu.closeAll(); flushSessions(); save(); } sessions.clear(); kills.clear(); }
 }

@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.function.Supplier;
 
-/** Experimental inventory menu for editing the PNX loot store; not yet hooked to /gift. */
+/** Experimental opt-in inventory menu for editing the PNX loot store; not for production. */
 public final class GiftLootMenu {
     private static final int PAGE_SIZE=45;
     private final Plugin plugin;

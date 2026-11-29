@@ -171,6 +171,20 @@ public final class LabProbe extends PluginBase implements Listener {
                 Player victim = getServer().getPlayerExact("ArenaTestBot2");
                 attacker.sendMessage("LAB_PVP_HEALTH_" + (victim == null ? "missing" : victim.getHealthCurrent())); return true;
             }
+            if (args[0].equals("giftadmin")) {
+                attacker.addAttachment(this, "voidgifts.admin", true);
+                attacker.sendMessage("LAB_GIFT_ADMIN_GRANTED"); return true;
+            }
+            if (args[0].equals("menucursor")) {
+                var cursorItem = args.length > 1 && args[1].equals("fill") ? org.powernukkitx.item.Item.get("minecraft:stone") : org.powernukkitx.item.Item.AIR;
+                attacker.getCursorInventory().setItem(0, cursorItem);
+                attacker.sendMessage("LAB_MENU_CURSOR_" + (cursorItem.isNull() ? "empty" : "full")); return true;
+            }
+            if (args[0].equals("menustatus")) {
+                var item = attacker.getInventory().getItemInMainHand();
+                var cursor = attacker.getCursorInventory().getItem(0);
+                attacker.sendMessage("LAB_MENU_STATUS_" + item.getId() + "_" + item.getCount() + "_" + cursor.getId() + "_" + cursor.getCount()); return true;
+            }
             if (args[0].equals("admin")) {
                 attacker.addAttachment(this, "voidcombat.admin", true);
                 attacker.sendMessage("LAB_ADMIN_GRANTED"); return true;

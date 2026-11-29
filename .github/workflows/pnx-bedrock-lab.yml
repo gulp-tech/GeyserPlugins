@@ -115,3 +115,5 @@ jobs:
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/smelt_config_run.py
       - name: Test LMtops and VoidNV with two protocol bots
         run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/lmt_run.py
+      - name: Test experimental chest menus with protocol bots
+        run: bash PNX-port/BedrockLab/isolate.sh python3 PNX-port/BedrockLab/menu_run.py

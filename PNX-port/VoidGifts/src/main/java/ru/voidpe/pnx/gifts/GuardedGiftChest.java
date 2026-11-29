@@ -44,10 +44,10 @@ final class GuardedGiftChest extends FakeInventory {
     }
     @Override public void handle(ItemStackRequestActionEvent event) {
         boolean canClick=rejectRequest(event);
-        if (!canClick || event.getPlayer()!=owner || !active() || event.getContext().getCurrentActionIndex()!=0 || !(event.getAction() instanceof TakeAction action)) return;
+        if (!canClick || event.getPlayer()!=owner || !active() || event.getContext().getCurrentActionIndex()!=0 || event.getContext().getItemStackRequest().getActions().length!=1 || !owner.getCursorInventory().getItem(0).isNull() || !(event.getAction() instanceof TakeAction action)) return;
         ItemStackRequestSlotInfo from=action.getSource(), to=action.getDestination();
         if (from==null || to==null || from.getFullContainerName()==null || to.getFullContainerName()==null) return;
-        if (from.getFullContainerName().getDynamicID()!=null || to.getFullContainerName().getDynamicID()!=null || to.getFullContainerName().getContainerName()!=ContainerEnumName.CURSOR_CONTAINER) return;
+        if (from.getFullContainerName().getDynamicID()!=null || to.getFullContainerName().getDynamicID()!=null || to.getFullContainerName().getContainerName()!=ContainerEnumName.CURSOR_CONTAINER || to.getSlot()!=0) return;
         ContainerEnumName sourceType=from.getFullContainerName().getContainerName();
         Source source;
         Inventory inv;
@@ -60,7 +60,7 @@ final class GuardedGiftChest extends FakeInventory {
         if (item==null || item.isNull() || item.getNetId()==null || item.getNetId()<=0 || from.getStackNetworkId()!=item.getNetId() || action.getAmount()<1 || action.getAmount()>item.getCount()) return;
         Item snapshot=item.clone(); int expectedId=item.getNetId(), expectedGeneration=generation;
         plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
-            if (!active() || expectedGeneration!=generation) return;
+            if (!active() || expectedGeneration!=generation || !owner.getCursorInventory().getItem(0).isNull()) return;
             Item current=inv.getItem(slot);
             if (current==null || current.getNetId()==null || current.getNetId()!=expectedId || !current.equalsExact(snapshot)) return;
             clicks.click(this,source,slot,snapshot.clone());
