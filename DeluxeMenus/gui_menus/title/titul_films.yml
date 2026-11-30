@@ -1,0 +1,352 @@
+menu_title: • Титулы "Герои фильмов"
+open_command:
+  - geroifilmov
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Губка Боб:
+    slots:
+    - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.губка'
+    display_name: '&x&1&C&A&7&6&9Титул: &#FFD600Г&#FFCF00у&#FFC900б&#FFC200к&#FFBC00а &#FFB500Б&#FFAF00о&#FFA800б'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ffd600г&#ffcf00у&#ffc900б&#ffc200ᴋ&#ffbc00ᴀ &#ffb500б&#ffaf00ᴏ&#ffa800б"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Кот в сапогах:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.кот'
+    display_name: '&x&1&F&A&8&6&8Титул: &#EB00FFК&#ED00F5о&#EF00EBт &#F100E0в &#F300D6с&#F500CCа&#F700C2п&#F900B8о&#FB00ADг&#FD00A3а&#FF0099х'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#eb00ffᴋ&#ed00f5ᴏ&#ef00ebт &#f100e0ʙ &#f300d6ᴄ&#f500ccᴀ&#f700c2п&#f900b8ᴏ&#fb00adг&#fd00a3ᴀ&#ff0099x"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Беззубик:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.беззубик'
+    display_name: '&x&2&2&A&A&6&7Титул: &#FF003DБ&#F30059е&#E80074з&#DC0090з&#D000ACу&#C400C8б&#B900E3и&#AD00FFк'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff003dб&#f30059ᴇ&#e80074з&#dc0090з&#d000acу&#c400c8б&#b900e3и&#ad00ffᴋ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Микки Маус:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.маус'
+    display_name: '&x&2&5&A&B&6&6Титул: &#FF3D00М&#FF4900и&#FF5400к&#FF6000к&#FF6B00и &#FF7700М&#FF8200а&#FF8E00у&#FF9900с'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff3d00м&#ff4900и&#ff5400ᴋ&#ff6000ᴋ&#ff6b00и &#ff7700м&#ff8200ᴀ&#ff8e00у&#ff9900ᴄ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Шрек:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.шрек'
+    display_name: '&x&2&8&A&D&6&4Титул: &#00FF0AШ&#18D410р&#2FA817е&#477D1Dк'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#00ff0aш&#18d410ᴘ&#2fa817ᴇ&#477d1dᴋ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Симба:
+    slots:
+    - 28
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.симба'
+    display_name: '&x&2&B&A&E&6&3Титул: &#FFE600С&#FFD700и&#FFC700м&#FFB800б&#FFA800а'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ffe600ᴄ&#ffd700и&#ffc700м&#ffb800б&#ffa800ᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Суперпёс:
+    slots:
+    - 29
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.суперпёс'
+    display_name: '&x&2&E&B&0&6&2Титул: &#377D00С&#2F870Fу&#27911Dп&#1F9B2Cе&#18A63Aр&#10B049п&#08BA57ё&#00C466с'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#377d00ᴄ&#2f870fу&#27911dп&#1f9b2cᴇ&#18a63aᴘ&#10b049п&#08ba57ё&#00c466ᴄ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Стич:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.стич'
+    display_name: '&x&3&1&B&1&6&1Титул: &#983AB0С&#9650A9т&#9565A2и&#937B9Bч'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#983ab0ᴄ&#9650a9т&#9565a2и&#937b9bч"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Пикачу:
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.пикачу'
+    display_name: '&x&3&5&B&3&5&FТитул: &#0026EFП&#003EF0и&#0056F1к&#006DF3а&#0085F4ч&#009DF5у'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#0026efп&#003ef0и&#0056f1ᴋ&#006df3ᴀ&#0085f4ч&#009df5у"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Молния Маккуин:
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.молния'
+    display_name: '&x&3&8&B&5&5&EТитул: &#FF0000М&#FE1414о&#FD2929л&#FD3D3Dн&#FC5252и&#FB6666я &#FA7B7BМ&#F98F8Fа&#F8A3A3к&#F8B8B8к&#F7CCCCу&#F6E1E1и&#F5F5F5н'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff0000м&#fe1414ᴏ&#fd2929л&#fd3d3dʜ&#fc5252и&#fb6666я &#fa7b7bм&#f98f8fᴀ&#f8a3a3ᴋ&#f8b8b8ᴋ&#f7ccccу&#f6e1e1и&#f5f5f5ʜ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Малефисента:
+    slots:
+    - 38
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.малефисента'
+    display_name: '&x&3&B&B&6&5&DТитул: &#FF00F5М&#F900F5а&#F300F5л&#ED00F5е&#E700F5ф&#E200F5и&#DC00F5с&#D600F5е&#D000F5н&#CA00F5т&#C400F5а'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff00f5м&#f900f5ᴇ&#f300f5л&#ed00f5ᴇ&#e700f5ф&#e200f5и&#dc00f5ᴄ&#d600f5ᴇ&#d000f5ʜ&#ca00f5т&#c400f5ᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Малыш Йода:
+    slots:
+    - 39
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.йода'
+    display_name: '&x&3&F&B&8&5&BТитул: &#C700A7М&#CD00A1а&#D3009Bл&#D80094ы&#DE008Eш &#E40088Й&#EA0082о&#EF007Bд&#F50075а'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#c700a7м&#cd00a1ᴀ&#d3009bл&#d80094ы&#de008eш &#e40088й&#ea0082ᴏ&#ef007bд&#f50075ᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Астерикс:
+    slots:
+    - 40
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'flim.titles.астерикс'
+    display_name: '&x&4&3&B&A&5&AТитул: &#00C797А&#00CA86с&#00CD76т&#00D065е&#00D255р&#00D544и&#00D834к&#00DB23с'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#00c797ᴀ&#00ca86ᴄ&#00cd76т&#00d065ᴇ&#00d255ᴘ&#00d544и&#00d834ᴋ&#00db23ᴄ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Недоступен:
+    material: INK_SAC
+    priority: 2
+    display_name: '&#FF4B4BВам недоступен данный титул'
+    lore:
+      - ''
+      - '&f Этот титул можно получить'
+      - '&f только за донат.'
+      - ''
+      - '&#1CA769➥ &fПокупать: &#FBE800lavamineanarchy.easydonate.ru'
+    slots: [19, 20, 21, 22, 23, 28, 29, 30, 31, 32, 38, 39, 40]
+
+  Очистить титул:
+    slots:
+    - 13
+    material: BARRIER
+    priority: 1
+    display_name: '&#FF4B4BОчистить титул'
+    lore:
+      - ''
+      - '&f Убрать активный титул'
+      - '&f с вашего никнейма.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы очистить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta clear suffix'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы очистили себе титул'
+      - '[close]'
+
+  Назад /titul_menu:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/titul_menu'
+    lore:
+      - ''
+      - '&f Вернуться в меню титулов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'

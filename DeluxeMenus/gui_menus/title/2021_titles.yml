@@ -1,0 +1,351 @@
+menu_title: • Титулы "Мемы 2021 года"
+open_command: titles
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Стопапупа:
+    slots:
+    - 19
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.стопапупа'
+    display_name: '&x&1&C&A&7&6&9Титул: &#FB7979Стопапупа'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#fb7979ᴄтᴏпᴀпупᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Пабло:
+    slots:
+    - 20
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.pablo'
+    display_name: '&x&1&F&A&8&6&8Титул: &#13FB15Пабло'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#13fb15пᴀблᴏ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Мегахорош:
+    slots:
+    - 21
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.мегахорош'
+    display_name: '&x&2&2&A&A&6&7Титул: &#E40F0FМегахорош'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#e40f0fмᴇгᴀxᴏᴘᴏш"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Дядя не надо:
+    slots:
+    - 22
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.дядя'
+    display_name: '&x&2&5&A&B&6&6Титул: &#FF1DD4Дядя &#FF1583не &#FF115Aнадо!'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#ff1dd4дядя &#ff1583ʜᴇ &#ff115aʜᴀдᴏ!"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Я развиваюсь?:
+    slots:
+    - 23
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.развиваюсь'
+    display_name: '&x&2&8&A&D&6&4Титул: &#1BFF46Я развиваюсь?'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#1bff46я ᴘᴀзʙиʙᴀюᴄь?"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Не обязан:
+    slots:
+    - 28
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.необязан'
+    display_name: '&x&2&B&A&E&6&3Титул: &#FF0000Не &#FFC010обязан'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#ff0000ʜᴇ &#ffc010ᴏбязᴀʜ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Беброчка:
+    slots:
+    - 29
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.беброчка'
+    display_name: '&x&2&E&B&0&6&2Титул: &#FF39F1Беброчка'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#ff39f1бᴇбᴘᴏчᴋᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Капитан залу:
+    slots:
+    - 30
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.капитан'
+    display_name: '&x&3&1&B&1&6&1Титул: &#69FF00Капитан залу..'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#69ff00ᴋᴀпитᴀʜ зᴀлу.."'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Мавроди:
+    slots:
+    - 31
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.мавроди'
+    display_name: '&x&3&5&B&3&5&FТитул: &#FFA710Мавроди'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#ffa710мᴀʙᴘᴏди"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Кринжанул:
+    slots:
+    - 32
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.кринжанул'
+    display_name: '&x&3&8&B&5&5&EТитул: &#2590FFКринжанул'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#2590ffᴋᴘиʜжᴀʜул"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Окей летс гоу:
+    slots:
+    - 38
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.окей'
+    display_name: '&x&3&B&B&6&5&DТитул: &#3CFF55Окей летс гоу'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#3cff55ᴏᴋᴇй лᴇтᴄ гᴏу"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  НГ будет:
+    slots:
+    - 39
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.будет'
+    display_name: '&x&3&F&B&8&5&BТитул: &#1077FFНГ будет'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#1077ffʜг будᴇт"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  НГ не будет:
+    slots:
+    - 40
+    material: PAPER
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2021.title.небудет'
+    display_name: '&x&4&3&B&A&5&AТитул: &#09BCFFНГ не будет'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2021 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#09bcffʜг ʜᴇ будᴇт"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Недоступен:
+    material: INK_SAC
+    priority: 2
+    display_name: '&#FF4B4BВам недоступен данный титул'
+    lore:
+      - ''
+      - '&f Этот титул можно получить'
+      - '&f только за донат.'
+      - ''
+      - '&#1CA769➥ &fПокупать: &#FBE800lavamineanarchy.easydonate.ru'
+    slots: [19, 20, 21, 22, 23, 28, 29, 30, 31, 32, 38, 39, 40]
+
+  Очистить титул:
+    slots:
+    - 13
+    material: BARRIER
+    priority: 1
+    display_name: '&#FF4B4BОчистить титул'
+    lore:
+      - ''
+      - '&f Убрать активный титул'
+      - '&f с вашего никнейма.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы очистить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta clear suffix'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы очистили себе титул'
+      - '[close]'
+
+  Назад /titul_menu:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/titul_menu'
+    lore:
+      - ''
+      - '&f Вернуться в меню титулов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'

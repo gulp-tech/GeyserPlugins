@@ -1,0 +1,286 @@
+menu_title: '• Киты'
+
+open_command:
+  - kits
+  - ekit
+  - ekits
+  - kitlistmenu
+
+size: 54
+update_interval: 1
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+items:
+  Информация:
+    slots:
+    - 4
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Выберите набор из списка'
+      - '&f и получите свои предметы.'
+      - ''
+      - '&fИнструкция:'
+      - '&7• &fЛКМ &8- &fполучить набор'
+      - '&7• &fПКМ &8- &fпросмотр содержимого'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  YouTube:
+    slots:
+    - 10
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRjNjQ1NDg2MGM1Y2I0ZjY1NmVhMDA4Mjk3ZGUyOGMyNzg0MzllZTY3NTNmYjAyNThlYzY4ODdhOWNlM2M2NCJ9fX0=
+    display_name: '&x&1&C&A&7&6&9YouTube &7/kit yt'
+    lore:
+      - ''
+      - '&f Специальный набор для'
+      - '&f контент-мейкеров сервера.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EМедиа'
+      - '&7• &fПерезарядка: &#00F15E3 дня'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit yt'
+      - '[close]'
+
+  Игрок:
+    slots:
+    - 13
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWRhYWFiMTNjZmM1MzIxNTAwZTRhNjcyNjgzMTdmNjllZDIyNTFlMTc0ZmFlZWZkYTQ2MjhmNWExYjk1ZjYzNiJ9fX0=
+    display_name: '&x&2&0&A&9&6&7Игрок &7/kit start'
+    lore:
+      - ''
+      - '&f Базовый бесплатный набор'
+      - '&f для всех игроков сервера.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EБесплатный'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit start'
+      - '[close]'
+
+  TikTok:
+    slots:
+    - 16
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmNmMjEwNWJiNzM3NjM4ODMzMDMzZGQ4MjQ0MDcxZTc1ODcwZTJlMTFjMjYxN2U1NDJlODkyNGZiMmI5MDE4MCJ9fX0=
+    display_name: '&x&2&5&A&B&6&5TikTok &7/kit tt'
+    lore:
+      - ''
+      - '&f Специальный набор для'
+      - '&f блогеров и стримеров.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EМедиа'
+      - '&7• &fПерезарядка: &#00F15E3 дня'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit tt'
+      - '[close]'
+
+  Star:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGUyNzM4Y2FmNDZjNWEyMDMyOWM0Y2Y4ODBiZGMwY2U1ZjkwOWY3YTgxMmRmOWM1OTFkYmJjNTJjZGM0ODkxNCJ9fX0=
+    display_name: '&x&2&9&A&D&6&3Star &7/kit star'
+    lore:
+      - ''
+      - '&f Донат-набор Star для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit star'
+      - '[close]'
+
+  Meteor:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTc0OTQ1YzMwYjViNjgzYTZmNTgxNzVjNmU0NzQwMjVkYzVkOTVmN2U0N2RlOTg5M2M1MzUzODg5NTE2NGVjMCJ9fX0=
+    display_name: '&x&2&E&B&0&6&2Meteor &7/kit meteor'
+    lore:
+      - ''
+      - '&f Донат-набор Meteor для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit meteor'
+      - '[close]'
+
+  Guardian:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThlYjYxZjgzNDAzNzYyM2UzMmZjYTJkMzJjZWU1MjMyOWFjNDk4YjY1ODU1N2IwMTAyY2FmOTE1NTgzOGQ0MiJ9fX0=
+    display_name: '&x&3&2&B&2&6&0Guardian &7/kit guardian'
+    lore:
+      - ''
+      - '&f Донат-набор Guardian для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit guardian'
+      - '[close]'
+
+  Paladin:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzEyZDJmOTMxMDQ0NDFjYTU2NmY3YjcxOGMzZGQwMzgyY2IzOGY5Njc4YjVjYjE4MWVhMjQ4N2EyZjdmODI2YiJ9fX0=
+    display_name: '&x&3&6&B&4&5&EPaladin &7/kit paladin'
+    lore:
+      - ''
+      - '&f Донат-набор Paladin для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit paladin'
+      - '[close]'
+
+  Neo:
+    slots:
+    - 24
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGNiM2FjZGMxMWNhNzQ3YmY3MTBlNTlmNGM4ZTliM2Q5NDlmZGQzNjRjNjg2OTgzMWNhODc4ZjA3NjNkMTc4NyJ9fX0=
+    display_name: '&x&3&B&B&6&5&CNeo &7/kit neo'
+    lore:
+      - ''
+      - '&f Донат-набор Neo для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E24 часа'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit neo'
+      - '[close]'
+
+  Moon:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNmN2FlNGRmZmU5YjUwYjgwYjZjZDk4YzZlODQ3NWNlNTBhYTYyYWVkMGRhYzViZTc1ODI1MDEzNDA0ZjE5NCJ9fX0=
+    display_name: '&x&3&F&B&8&5&BMoon &7/kit moon'
+    lore:
+      - ''
+      - '&f Донат-набор Moon для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E2 дня'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit moon'
+      - '[close]'
+
+  Magister:
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjc1ZDk5ZDEyODM1NDlmNTYyMGMyOWQwNDk0ODlhMTA5NDY3ODc1YTFhNGEyOTQ2OTUyZTRhNTk0ZDQ3NzNjMSJ9fX0=
+    display_name: '&x&4&3&B&A&5&AMagister &7/kit magister'
+    lore:
+      - ''
+      - '&f Донат-набор Magister для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E3 дня'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit magister'
+      - '[close]'
+
+  host:
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1MTg0NTk0M2ZkMGMwN2Y2Mjk3MTFlMzQwMWE3MWEzMWNkMzcxY2MzY2IzNmYzZjk2MzdiMGU3NTljYzQ4YSJ9fX0=
+    display_name: '&x&4&3&B&A&5&ARocket &7/kit rocket'
+    lore:
+      - ''
+      - '&f Донат-набор Rocket для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E3 дня'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit rocket'
+      - '[close]'
+
+  Ghost:
+    slots:
+    - 40
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI2YTcyMTM4ZDY5ZmJiZDJmZWEzZmEyNTFjYWJkODcxNTJlNGYxYzk3ZTVmOTg2YmY2ODU1NzFkYjNjYzAifX19
+    display_name: '&x&4&3&B&A&5&AGhost &7/kit ghost'
+    lore:
+      - ''
+      - '&f Донат-набор Ghost для'
+      - '&f обладателей привилегии.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fСтатус: &#00F15EДонат'
+      - '&7• &fПерезарядка: &#00F15E7 дней'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit ghost'
+      - '[close]'
+
+
+  Назад /menu:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

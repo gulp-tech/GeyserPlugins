@@ -1,0 +1,52 @@
+menu_title: '• Еженедельная награда'
+
+open_command:
+  - free
+  - reward
+  - weekly
+
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+
+  weekly_reward:
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRhYmU4MWU2ZjQ5NjFlMGY2YmQ4MmYyZDQxMzViNmI1ZmM4NDU3MzllNzFjZmUzYjg5NDM1MzFkOTIxZSJ9fX0=
+    slot: 22
+    glow: true
+    hide_enchantments: true
+
+    display_name: '&#00F15EЕженедельная награда'
+
+    lore:
+      - ''
+      - '&f Еженедельный подарок'
+      - '&f за игру на сервере.'
+      - ''
+      - '&fНаграда:'
+      - '&7• &#00F15E1x Ключ с ресурсами'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы забрать.'
+
+    click_commands:
+      - '[player] weeklyreward'
+
+
+  back:
+    material: ARROW
+    slot: 49
+
+    display_name: '&#1CA769Назад &7/menu'
+
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

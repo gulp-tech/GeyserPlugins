@@ -1,0 +1,395 @@
+menu_title: • Донат-вещи
+open_command: uitems
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: NETHERITE_SCRAP
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Эксклюзивный раздел с самыми'
+      - '&f мощными и ценными предметами.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&7• &fВыберите нужный предмет'
+      - '&7• &fи нажмите для покупки'
+
+  Ловушка:
+    slots:
+    - 19
+    material: NETHERITE_SCRAP
+    display_name: '&x&1&C&A&7&6&9Ловушка 5x5x5 &7- &#00F15E35 осколков'
+    lore:
+      - ''
+      - '&f Особый предмет, создающий'
+      - '&f коробку 5x5x5 в месте использования.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРазмер: &#00F15E5x5x5 блоков'
+      - '&7• &fЦена: &#00F15E35 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 35'
+      - '[console] lmpgive %player_name% trap-cube'
+      - '[message] &fВы купили &#00F15EЛовушку&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '35'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Взрывной динамит:
+    slots:
+    - 20
+    material: TNT
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&F&A&8&6&8Взрывной динамит &7- &#00F15E600 осколков &c&l(Данный предмет находится на тех. работах)'
+    lore:
+      - ''
+      - '&f Супер мощная взрывчатка'
+      - '&f для настоящих подрывников.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E15 блоков'
+      - '&7• &fМощность: &#00F15E20'
+      - '&7• &fПерезарядка: &#00F15E30 сек'
+      - '&7• &fВзрыв через: &#00F15E3 сек'
+      - '&7• &fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fУправление:'
+      - '&7• &fПКМ &f- бросить динамит'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p1 take %player_name% 600'
+      - '[console] lmpgive1 %player_name% explosive_dynamite'
+      - '[message] &fВы купили &#00F15EВзрывной динамит&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Бронированная элитра:
+    slots:
+    - 21
+    material: ELYTRA
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&2&A&A&6&7Бронированная элитра &7- &#00F15E650 осколков'
+    lore:
+      - ''
+      - '&f Элитры Защитника с'
+      - '&f повышенной прочностью.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fПрочность: &#00F15EПовышенная'
+      - '&7• &fЦена: &#00F15E650 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 650'
+      - '[console] si give 1 1 %player_name%'
+      - '[message] &fВы купили &#00F15EБронированную элитру&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '650'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Большой приват:
+    slots:
+    - 22
+    material: EMERALD_ORE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Большой приват &7- &#00F15E150 осколков'
+    lore:
+      - ''
+      - '&f Защита территории для'
+      - '&f вашей базы или дома.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРазмер: &#00F15E20x20 блоков'
+      - '&7• &fЦена: &#00F15E150 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 150'
+      - '[console] give %player_name% emerald_ore 1'
+      - '[message] &fВы купили &#00F15EБольшой приват&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '150'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Посейдон:
+    slots:
+    - 23
+    material: TNT
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&8&A&D&6&4Посейдон &7- &#00F15E1000 осколков'
+    lore:
+      - ''
+      - '&f Разрушитель баз, способный'
+      - '&f взрывать даже Обсидиан.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРазрушает: &#00F15EОбсидиан'
+      - '&7• &fЦена: &#00F15E1000 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 1000'
+      - '[console] hypertnt give %player_name% tnt_poseidon 1'
+      - '[message] &fВы купили &#00F15EПосейдон&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1000'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Бронированный щит:
+    slots:
+    - 24
+    material: SHIELD
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Бронированный щит &7- &#00F15E190 осколков'
+    lore:
+      - ''
+      - '&f Мощный щит с бонусом'
+      - '&f к броне.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fДобавляет: &#00F15E+4 брони'
+      - '&7• &fЦена: &#00F15E190 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 190'
+      - '[console] si give shit 1 %player_name%'
+      - '[message] &fВы купили &#00F15EБронированный щит&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '190'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Щит бессмертного:
+    slots:
+    - 25
+    material: SHIELD
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Щит бессмертного &7- &#00F15E200 осколков'
+    lore:
+      - ''
+      - '&f Уникальный щит с бонусом'
+      - '&f к максимальному здоровью.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fДобавляет: &#00F15E+4 макс. здоровья'
+      - '&7• &fЦена: &#00F15E200 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 200'
+      - '[console] si give shit1 1 %player_name%'
+      - '[message] &fВы купили &#00F15EЩит бессмертного&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '200'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Щит величия:
+    slots:
+    - 30
+    material: SHIELD
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Щит величия &7- &#00F15E250 осколков'
+    lore:
+      - ''
+      - '&f Легендарный щит с бонусом'
+      - '&f к урону при атаке.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fДобавляет: &#00F15E+3 урона'
+      - '&7• &fЦена: &#00F15E250 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 250'
+      - '[console] si give shit2 1 %player_name%'
+      - '[message] &fВы купили &#00F15EЩит величия&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '250'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Забытый Тором:
+    slots:
+    - 31
+    material: TRIDENT
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FЗабытый Тором &7- &#00F15E250 осколков'
+    lore:
+      - ''
+      - '&f Оружие Богов с уникальными'
+      - '&f зачарованиями.'
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fГромовержец &#00F15EI'
+      - '&7• &fТягун &#00F15EV'
+      - ''
+      - '&fЦена: &#00F15E250 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 250'
+      - '[console] si give 2 1 %player_name%'
+      - '[message] &fВы купили &#00F15EЗабытый Тором&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '250'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Зачарованное яблоко:
+    slots:
+    - 32
+    material: ENCHANTED_GOLDEN_APPLE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CЗачарованное яблоко &7- &#00F15E350 осколков'
+    lore:
+      - ''
+      - '&f Редкий расходник, дающий'
+      - '&f мощные баффы в критический'
+      - '&f момент боя.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fТип: &#00F15EРедкий расходник'
+      - '&7• &fЦена: &#00F15E350 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 350'
+      - '[console] si give super_gepl 1 %player_name%'
+      - '[message] &fВы купили &#00F15EЗачарованное яблоко&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '350'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

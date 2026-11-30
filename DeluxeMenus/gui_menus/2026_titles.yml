@@ -1,0 +1,308 @@
+menu_title: '• Титулы "Мемы 2026"'
+
+open_command:
+  - titul_2026
+
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+
+  cheremsha:
+    slots:
+      - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.cheremsha'
+    display_name: '&x&1&C&A&7&6&9Титул: &#55FF55Черемша'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#55FF55чᴇᴘᴇмшᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  pantera:
+    slots:
+      - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.pantera'
+    display_name: '&x&1&F&A&8&6&8Титул: &#146ACAП&#156AC5а&#1669BFн&#1769BAт&#1868B5е&#1968B0р&#1A67AAа'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#146ACAп&#156AC5ᴀ&#1669BFʜ&#1769BAт&#1868B5ᴇ&#1968B0ᴘ&#1A67AAᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  fa_vatafa:
+    slots:
+      - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.favatafa'
+    display_name: '&x&2&2&A&A&6&7Титул: &#14CABBФ&#1FC8B8а &#34C3B2в&#3FC1AFа&#4ABFABт&#55BDA8а&#5FBAA5ф&#6AB8A2а'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#14CABBф&#1FC8B8ᴀ &#34C3B2ʙ&#3FC1AFᴀ&#4ABFABт&#55BDA8ᴀ&#5FBAA5ф&#6AB8A2ᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  pepe_shneyne:
+    slots:
+      - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.pepeshneyne'
+    display_name: '&x&2&5&A&B&6&6Титул: &#14CA36П&#1DC83Dе&#25C643п&#2EC54Aе &#3FC158ш&#48BF5Eн&#50BD65е&#59BC6Cй&#61BA72н&#6AB879е'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#14CA36п&#1DC83Dᴇ&#25C643п&#2EC54Aᴇ &#3FC158ш&#48BF5Eʜ&#50BD65ᴇ&#59BC6Cй&#61BA72ʜ&#6AB879ᴇ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  danil_kolbasenko:
+    slots:
+      - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.danilkolbasenko'
+    display_name: '&x&2&8&A&D&6&4Титул: &#FF003EД&#FE0441а&#FD0744н&#FC0B47и&#FB0F4Aл &#F91650К&#F81A53о&#F61E57л&#F5225Aб&#F4255Dа&#F32960с&#F22D63е&#F13166н&#F03469к&#EF386Cо'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#FF003Eд&#FE0441ᴀ&#FD0744ʜ&#FC0B47и&#FB0F4Aл &#F91650ᴋ&#F81A53ᴏ&#F61E57л&#F5225Aб&#F4255Dᴀ&#F32960ᴄ&#F22D63ᴇ&#F13166ʜ&#F03469ᴋ&#EF386Cᴏ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  epstein:
+    slots:
+      - 28
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.epstein'
+    display_name: '&x&2&B&A&E&6&3Титул: &#8A8A8AЭ&#979797п&#A4A4A4ш&#B1B1B1т&#BEBEBEе&#CBCBCBй&#DEDEDEн'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#8A8A8Aэ&#979797п&#A4A4A4ш&#B1B1B1т&#BEBEBEᴇ&#CBCBCBй&#DEDEDEʜ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  year_2026:
+    slots:
+      - 29
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.2026'
+    display_name: '&x&2&E&B&0&6&2Титул: &#00E5FF2&#25CDFF0&#4AB5FF2&#6F9DFF6'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#00E5FF2&#25CDFF0&#4AB5FF2&#6F9DFF6"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  sixty_seven:
+    slots:
+      - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.67'
+    display_name: '&x&3&1&B&1&6&1Титул: &#FF00006&#21FFED7'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#FF00006&#21FFED7"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  kotost:
+    slots:
+      - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.kotost'
+    display_name: '&x&3&5&B&3&5&FТитул: &#FF0067К&#FF056Aо&#FF096Dт&#FF0E70о&#FF1372с&#FF1875т&#FF1C78ь'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#FF0067ᴋ&#FF056Aᴏ&#FF096Dт&#FF0E70ᴏ&#FF1372ᴄ&#FF1875т&#FF1C78ь"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  mellstroy:
+    slots:
+      - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '2026.title.mellstroy'
+    display_name: '&x&3&8&B&5&5&EТитул: &#00FF45М&#04FF47е&#08FF49л&#0CFF4Bс&#11FF4Dт&#15FF4Eр&#19FF50о&#1DFF52й'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2026 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix 10 " &#00FF45м&#04FF47ᴇ&#08FF49л&#0CFF4Bᴄ&#11FF4Dт&#15FF4Eᴘ&#19FF50ᴏ&#1DFF52й"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+
+  unavailable:
+    material: INK_SAC
+    priority: 2
+    slots:
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+    display_name: '&#FF4B4BВам недоступен данный титул'
+    lore:
+      - ''
+      - '&f Этот титул можно получить'
+      - '&f из кейса с титулами.'
+      - ''
+      - '&#1CA769➥ &fПокупать: &#FBE800lavamineanarchy.easydonate.ru'
+
+
+  clear_title:
+    slots:
+      - 13
+    material: BARRIER
+    priority: 1
+    display_name: '&#FF4B4BОчистить титул'
+    lore:
+      - ''
+      - '&f Убрать активный титул'
+      - '&f с вашего никнейма.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы очистить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta clear suffix'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы очистили себе титул'
+      - '[close]'
+
+
+  back:
+    slots:
+      - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/titul'
+    lore:
+      - ''
+      - '&f Вернуться в меню титулов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'

@@ -1,0 +1,212 @@
+menu_title: • Обмен валют
+open_command: exchange
+register_command: true
+size: 27
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: PAPER
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Обменяйте осколки на монеты'
+      - '&f по выгодному курсу.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонеты: &#00F15E%vault_eco_balance_fixed%'
+      - '&7• &fОсколки: &#00F15E%playerpoints_points%'
+      - ''
+      - '&7• &fВыберите нужное количество'
+      - '&7• &fи нажмите для обмена'
+
+  1 осколок:
+    slots:
+    - 10
+    material: AMETHYST_SHARD
+    display_name: '&x&1&C&A&7&6&9x1 Осколок &7➥ &#00F15E100 монет'
+    lore:
+      - ''
+      - '&f Обмен одного осколка'
+      - '&f на игровые монеты.'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fОтдаёте: &#00F15E1 осколок'
+      - '&7• &fПолучаете: &#00F15E100 монет'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы обменять.'
+    left_click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[console] points take %player_name% 1'
+      - '[console] eco give %player_name% 100'
+      - '[message] &fВы обменяли &#00F15E1 осколок &fна &#00F15E100 монет&f!'
+      - '[refresh]'
+    left_click_requirement:
+      requirements:
+        check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Нужно: 1'
+
+  5 осколков:
+    slots:
+    - 11
+    material: AMETHYST_SHARD
+    display_name: '&x&2&0&A&9&6&7x5 Осколков &7➥ &#00F15E500 монет'
+    lore:
+      - ''
+      - '&f Обмен пяти осколков'
+      - '&f на игровые монеты.'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fОтдаёте: &#00F15E5 осколков'
+      - '&7• &fПолучаете: &#00F15E500 монет'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы обменять.'
+    left_click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[console] points take %player_name% 5'
+      - '[console] eco give %player_name% 500'
+      - '[message] &fВы обменяли &#00F15E5 осколков &fна &#00F15E500 монет&f!'
+      - '[refresh]'
+    left_click_requirement:
+      requirements:
+        check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '5'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Нужно: 5'
+
+  10 осколков:
+    slots:
+    - 12
+    material: AMETHYST_SHARD
+    display_name: '&x&2&5&A&B&6&5x10 Осколков &7➥ &#00F15E50 000 монет'
+    lore:
+      - ''
+      - '&f Выгодный обмен десяти'
+      - '&f осколков с бонусом!'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fОтдаёте: &#00F15E10 осколков'
+      - '&7• &fПолучаете: &#00F15E50 000 монет'
+      - '&7• &fВыгода: &#00F15E+49 000 бонус!'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы обменять.'
+    left_click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[console] points take %player_name% 10'
+      - '[console] eco give %player_name% 50000'
+      - '[message] &fВы обменяли &#00F15E10 осколков &fна &#00F15E50 000 монет&f!'
+      - '[refresh]'
+    left_click_requirement:
+      requirements:
+        check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '10'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Нужно: 10'
+
+  100 осколков:
+    slots:
+    - 13
+    material: AMETHYST_SHARD
+    display_name: '&x&2&B&A&E&6&3x100 Осколков &7➥ &#00F15E500 000 монет'
+    lore:
+      - ''
+      - '&f Крупный обмен для'
+      - '&f активных игроков.'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fОтдаёте: &#00F15E100 осколков'
+      - '&7• &fПолучаете: &#00F15E500 000 монет'
+      - '&7• &fКурс: &#00F15E5 000 монет за осколок'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы обменять.'
+    left_click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[console] points take %player_name% 100'
+      - '[console] eco give %player_name% 500000'
+      - '[message] &fВы обменяли &#00F15E100 осколков &fна &#00F15E500 000 монет&f!'
+      - '[refresh]'
+    left_click_requirement:
+      requirements:
+        check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '100'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Нужно: 100'
+
+  1000 осколков:
+    slots:
+    - 14
+    material: AMETHYST_SHARD
+    display_name: '&x&3&3&B&2&6&0x1000 Осколков &7➥ &#00F15E4 000 000 монет'
+    lore:
+      - ''
+      - '&f Максимально выгодный обмен'
+      - '&f для настоящих богачей!'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fОтдаёте: &#00F15E1000 осколков'
+      - '&7• &fПолучаете: &#00F15E4 000 000 монет'
+      - '&7• &fКурс: &#00F15E4 000 монет за осколок'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы обменять.'
+    left_click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[console] points take %player_name% 1000'
+      - '[console] eco give %player_name% 4000000'
+      - '[message] &fВы обменяли &#00F15E1000 осколков &fна &#00F15E4 000 000 монет&f!'
+      - '[refresh]'
+    left_click_requirement:
+      requirements:
+        check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1000'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Нужно: 1000'
+
+  Назад /shop:
+    slots:
+    - 22
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

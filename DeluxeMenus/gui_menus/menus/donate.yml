@@ -1,0 +1,104 @@
+menu_title: • Донат
+open_command: donate
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Варианты оплаты:
+    slots:
+    - 4
+    material: PAPER
+    display_name: '&x&1&C&A&7&6&9В&x&1&F&A&8&6&8а&x&2&2&A&A&6&7р&x&2&5&A&B&6&6и&x&2&8&A&D&6&4а&x&2&B&A&E&6&3н&x&2&E&B&0&6&2т&x&3&1&B&1&6&1ы &x&3&6&B&4&5&Fо&x&3&9&B&5&5&Eп&x&3&C&B&6&5&Dл&x&3&F&B&8&5&Cа&x&4&1&B&9&5&Bт&x&4&3&B&A&5&Aы'
+    lore:
+      - ''
+      - '&f Покупку привилегий можно'
+      - '&f совершить через:'
+      - ''
+      - '&7• &fQIWI, ЮMoney, СБП'
+      - '&7• &fМегафон, Билайн, МТС, Tele2'
+      - '&7• &fVisa / MasterCard, МИР'
+      - '&7• &fКриптовалюта'
+      - ''
+      - '&f Выберите нужную привилегию'
+      - '&f и оплатите удобным способом.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Осколки /osk:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&1&C&A&7&6&9О&x&2&6&A&C&6&5с&x&3&0&B&1&6&2к&x&3&9&B&5&5&Eо&x&4&3&B&A&5&Aл&x&4&3&B&A&5&Aк&x&4&3&B&A&5&Aи &7/osk'
+    lore:
+      - ''
+      - '&f Донат-валюта сервера.'
+      - ''
+      - '&f Только за осколки можно'
+      - '&f купить уникальные предметы'
+      - '&f в премиум-магазине.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] osk'
+
+  Привилегии /group:
+    slots:
+    - 22
+    material: DIAMOND_CHESTPLATE
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9П&x&1&F&A&8&6&8р&x&2&2&A&A&6&7и&x&2&5&A&B&6&6в&x&2&8&A&D&6&4и&x&2&B&A&E&6&3л&x&2&E&B&0&6&2е&x&3&1&B&1&6&1г&x&3&4&B&3&6&0и&x&3&7&B&4&5&Fи &7/group'
+    lore:
+      - ''
+      - '&f Особые игровые статусы'
+      - '&f с уникальными возможностями.'
+      - ''
+      - '&7• &fВсего 8 привилегий на сервере'
+      - '&7• &fЧем выше статус, тем больше возможностей'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] group'
+
+  Кейсы /cases:
+    slots:
+    - 24
+    material: ENDER_CHEST
+    display_name: '&x&1&C&A&7&6&9К&x&2&3&A&A&6&6е&x&2&B&A&E&6&3й&x&3&3&B&2&6&0с&x&3&B&B&6&5&Cы &7/cases'
+    lore:
+      - ''
+      - '&f Испытайте свою удачу'
+      - '&f и получите желаемую услугу'
+      - '&f за небольшие деньги.'
+      - ''
+      - '&7• &fКейсы с привилегиями'
+      - '&7• &fКейсы с монетками'
+      - '&7• &fКейсы с титулами'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] cases'
+
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

@@ -1,0 +1,170 @@
+menu_title: • Крафты (2/2)
+open_command: tntrecipes2
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 26
+    material: NETHER_STAR
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Как создавать взрывчатые'
+      - '&f предметы на сервере.'
+      - ''
+      - '&fИнструкция:'
+      - '&7• &fСлева показана сетка верстака'
+      - '&7• &fСправа — готовый результат'
+      - '&7• &fСоберите ингредиенты по схеме'
+
+  Предыдущая страница:
+    slots:
+    - 45
+    material: LIME_DYE
+    display_name: '&7⬅ &x&1&C&A&7&6&9Предыдущая страница'
+    lore:
+      - ''
+      - '&f Вернуться на первую страницу'
+      - '&f с крафтами взрывчатки.'
+      - ''
+      - '&fНа предыдущей странице:'
+      - '&7• &fДинамитная шашка'
+      - '&7• &fОбсидиановая бомба'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] podryvnik2'
+
+  Порох_1_1:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 1
+  Кристалл Энда_1_2:
+    material: END_CRYSTAL
+    display_name: '&#9B59B6Кристалл Энда'
+    slot: 2
+  Порох_1_3:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 3
+
+  Порох_2_1:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 10
+  ТНТ_2_2:
+    material: TNT
+    display_name: '&#FF4500ТНТ'
+    slot: 11
+  Порох_2_3:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 12
+
+  Порох_3_1:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 19
+  Кристалл Энда_3_2:
+    material: END_CRYSTAL
+    display_name: '&#9B59B6Кристалл Энда'
+    slot: 20
+  Порох_3_3:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 21
+
+  Стрелка 1:
+    slots:
+    - 13
+    material: ARROW
+    display_name: '&#00F15E➜ &fРезультат'
+
+  Тяжёлый фугас:
+    slots:
+    - 15
+    material: TNT
+    display_name: '&x&1&C&A&7&6&9Тяжёлый фугас'
+    lore:
+      - ''
+      - '&f Абсолютное разрушение для'
+      - '&f настоящих подрывников.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус взрыва: &#00F15E10 блоков'
+      - '&7• &fЗадержка: &#00F15E4.0 сек'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fСамый мощный заряд'
+      - '&7• &fРазрушает &#00F15Eобсидиан'
+      - '&7• &fПоджигает территорию'
+
+  Огненный заряд_4_1:
+    material: FIRE_CHARGE
+    display_name: '&#FF4500Огненный заряд'
+    slot: 28
+  Порох_4_2:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 29
+  Огненный заряд_4_3:
+    material: FIRE_CHARGE
+    display_name: '&#FF4500Огненный заряд'
+    slot: 30
+
+  Порох_5_1:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 37
+  ТНТ_5_2:
+    material: TNT
+    display_name: '&#FF4500ТНТ'
+    slot: 38
+  Порох_5_3:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 39
+
+  Огненный заряд_6_1:
+    material: FIRE_CHARGE
+    display_name: '&#FF4500Огненный заряд'
+    slot: 46
+  Порох_6_2:
+    material: GUNPOWDER
+    display_name: '&fПорох'
+    slot: 47
+  Огненный заряд_6_3:
+    material: FIRE_CHARGE
+    display_name: '&#FF4500Огненный заряд'
+    slot: 48
+
+  Стрелка 2:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&#00F15E➜ &fРезультат'
+
+  Зажигательный заряд:
+    slots:
+    - 42
+    material: TNT
+    display_name: '&x&1&F&A&8&6&8Зажигательный заряд'
+    lore:
+      - ''
+      - '&f Огненный хаос для сжигания'
+      - '&f вражеских территорий.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус взрыва: &#00F15E10 блоков'
+      - '&7• &fЗадержка: &#00F15E3.0 сек'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fВыжигает территорию вокруг'
+      - '&7• &fНе разрушает обсидиан'
+      - '&7• &fИдеально для поджогов'

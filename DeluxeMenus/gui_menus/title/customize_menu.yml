@@ -1,0 +1,54 @@
+menu_title: • Кастомизация
+open_command: customize
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Мемы:
+    slots:
+    - 20
+    material: PAPER
+    display_name: '&x&1&C&A&7&6&9М&x&2&3&A&A&6&6е&x&2&B&A&E&6&3м&x&3&3&B&2&6&0ы'
+    lore:
+      - ''
+      - '&f Раздел с мемными титулами'
+      - '&f временно недоступен.'
+      - ''
+      - '&#FF4B4B➥ &fНедоступно.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &#FF4B4BРаздел временно недоступен.'
+
+  Выбор титула:
+    slots:
+    - 24
+    material: RED_BED
+    display_name: '&x&1&C&A&7&6&9В&x&2&0&A&9&6&7ы&x&2&5&A&B&6&5б&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р &x&3&6&B&4&5&Eт&x&3&B&B&6&5&Cи&x&3&F&B&8&5&Bт&x&4&3&B&A&5&Aу&x&4&3&B&A&5&Aл&x&4&3&B&A&5&Aа'
+    lore:
+      - ''
+      - '&f Здесь собраны самые классные'
+      - '&f титулы. Пора преукрасить себя'
+      - '&f и показаться в полной красе!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'
+
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

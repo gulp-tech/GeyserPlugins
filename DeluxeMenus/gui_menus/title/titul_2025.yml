@@ -1,0 +1,283 @@
+menu_title: • Титулы "Мемы 2024"
+open_command:
+  - titul_2024
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Паркур:
+    slots:
+    - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.паркур'
+    display_name: '&x&1&C&A&7&6&9Титул: &#FF5500П&#FF6E00а&#FF8700р&#FF9F00к&#FFB800у&#FFD000р'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff5500п&#ff6e00ᴀ&#ff8700ᴘ&#ff9f00ᴋ&#ffb800у&#ffd000ᴘ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Ждун:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.ждун'
+    display_name: '&x&1&F&A&8&6&8Титул: &#A0A0A0Ж&#C0C0C0д&#D0D0D0у&#F0F0F0н'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#a0a0a0ж&#c0c0c0д&#d0d0d0у&#f0f0f0ʜ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Псина:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.псина'
+    display_name: '&x&2&2&A&A&6&7Титул: &#FFAA00П&#FF9900с&#FF8800и&#FF7700н&#FF6600а'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ffaa00п&#ff9900ᴄ&#ff8800и&#ff7700ʜ&#ff6600ᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Крингель:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.крингель'
+    display_name: '&x&2&5&A&B&6&6Титул: &#FF0055К&#FF2070р&#FF408Cи&#FF60A7н&#FF80C2г&#FFA0DCе&#FFC0F7л&#FFE0FFь'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff0055ᴋ&#ff2070ᴘ&#ff408cи&#ff60a7ʜ&#ff80c2г&#ffa0dcᴇ&#ffc0f7л&#ffe0ffь"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Тот самый:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.тотсамый'
+    display_name: '&x&2&8&A&D&6&4Титул: &#00FF00Т&#00EE00о&#00DD00т &#00CC00с&#00BB00а&#00AA00м&#009900ый'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#00ff00т&#00ee00ᴏ&#00dd00т &#00cc00ᴄ&#00bb00ᴀ&#00aa00м&#009900ый"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Нос:
+    slots:
+    - 28
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.нос'
+    display_name: '&x&2&B&A&E&6&3Титул: &#FF7700Н&#FF8800о&#FF9900с'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff7700ʜ&#ff8800ᴏ&#ff9900ᴄ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  ЧЗХ:
+    slots:
+    - 29
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.чзх'
+    display_name: '&x&2&E&B&0&6&2Титул: &#990099ЧЗХ'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#990099чзx"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Амогус:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.амогус'
+    display_name: '&x&3&1&B&1&6&1Титул: &#FF0000Амогус'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff0000ᴀмᴏгуᴄ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Рыба:
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.рыба'
+    display_name: '&x&3&5&B&3&5&FТитул: &#0080FFРыба'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#0080ffᴘыбᴀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Бро:
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: '1kategoria.titles.мем2024.бро'
+    display_name: '&x&3&8&B&5&5&EТитул: &#FF8800Бро'
+    lore:
+      - ''
+      - '&f Уникальный титул из коллекции'
+      - '&f мемов 2024 года.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff8800бᴘᴏ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Недоступен:
+    material: INK_SAC
+    priority: 2
+    display_name: '&#FF4B4BВам недоступен данный титул'
+    lore:
+      - ''
+      - '&f Этот титул можно получить'
+      - '&f только за донат.'
+      - ''
+      - '&#1CA769➥ &fПокупать: &#FBE800lavamineanarchy.easydonate.ru'
+    slots: [19, 20, 21, 22, 23, 28, 29, 30, 31, 32]
+
+  Очистить титул:
+    slots:
+    - 13
+    material: BARRIER
+    priority: 1
+    display_name: '&#FF4B4BОчистить титул'
+    lore:
+      - ''
+      - '&f Убрать активный титул'
+      - '&f с вашего никнейма.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы очистить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta clear suffix'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы очистили себе титул'
+      - '[close]'
+
+  Назад /titul_menu:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/titul_menu'
+    lore:
+      - ''
+      - '&f Вернуться в меню титулов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'

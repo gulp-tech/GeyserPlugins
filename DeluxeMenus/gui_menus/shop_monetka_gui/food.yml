@@ -1,0 +1,295 @@
+menu_title: • Еда
+open_command:
+  - food
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: GOLDEN_APPLE
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Припасы и лакомства для'
+      - '&f восстановления голода.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+
+  Стейк:
+    slots:
+    - 19
+    material: COOKED_BEEF
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Стейк x16 &7- &#00F15E5 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E5 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 5000'
+      - '[console] minecraft:give %player_name% cooked_beef 16'
+      - '[message] &fВы купили &#00F15EСтейк x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 5000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Жареная курица:
+    slots:
+    - 21
+    material: COOKED_CHICKEN
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&0&A&9&6&7Жареная курица x16 &7- &#00F15E4 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E4 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 4000'
+      - '[console] minecraft:give %player_name% cooked_chicken 16'
+      - '[message] &fВы купили &#00F15EКурицу x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 4000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Хлеб:
+    slots:
+    - 23
+    material: BREAD
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Хлеб x16 &7- &#00F15E3 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E3 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 3000'
+      - '[console] minecraft:give %player_name% bread 16'
+      - '[message] &fВы купили &#00F15EХлеб x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 3000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Печёный картофель:
+    slots:
+    - 25
+    material: BAKED_POTATO
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Печёный картофель x16 &7- &#00F15E3 500$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E3 500$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 3500'
+      - '[console] minecraft:give %player_name% baked_potato 16'
+      - '[message] &fВы купили &#00F15EКартофель x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 3500
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Тыквенный пирог:
+    slots:
+    - 28
+    material: PUMPKIN_PIE
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Тыквенный пирог x16 &7- &#00F15E6 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E6 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 6000'
+      - '[console] minecraft:give %player_name% pumpkin_pie 16'
+      - '[message] &fВы купили &#00F15EТыквенный пирог x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 6000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Золотая морковь:
+    slots:
+    - 30
+    material: GOLDEN_CARROT
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Золотая морковь x16 &7- &#00F15E15 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E15 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 15000'
+      - '[console] minecraft:give %player_name% golden_carrot 16'
+      - '[message] &fВы купили &#00F15EЗолотую морковь x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 15000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Золотое яблоко:
+    slots:
+    - 32
+    material: GOLDEN_APPLE
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FЗолотое яблоко x16 &7- &#00F15E50 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E50 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 50000'
+      - '[console] minecraft:give %player_name% golden_apple 16'
+      - '[message] &fВы купили &#00F15EЗолотое яблоко x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 50000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Зачарованное яблоко:
+    slots:
+    - 34
+    material: ENCHANTED_GOLDEN_APPLE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CЗачарованное яблоко &7- &#00F15E150 000$'
+    lore:
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fПоглощение'
+      - '&7• &fРегенерация'
+      - '&7• &fСопротивление'
+      - '&7• &fОгнестойкость'
+      - '&7• &fЦена: &#00F15E150 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 150000'
+      - '[console] minecraft:give %player_name% enchanted_golden_apple 1'
+      - '[message] &fВы купили &#00F15EЗачарованное яблоко&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 150000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Назад /shop_monetka:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop_monetka'
+    lore:
+      - ''
+      - '&f Вернуться в магазин'
+      - '&f за монетки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop_monetka'

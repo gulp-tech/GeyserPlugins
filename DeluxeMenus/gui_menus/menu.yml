@@ -1,0 +1,146 @@
+menu_title: • Меню сервера
+open_command: menu
+register_command: true
+size: 44
+items:
+  13item:
+    slots:
+    - 13
+    material: head-%player_name%
+    display_name: '&7%player_name%'
+    lore:
+      - ''
+      - '&fСтатистика:'
+      - '&7• &fБаланс: &#00F15E%vault_eco_balance_formatted% &e'
+      - '&7• &fУбийств: &#00F15E%statistic_player_kills% &f'
+      - '&7• &fСмертей: &#00F15E%statistic_deaths% &f'
+      - '&7• &fНаиграно часов: &#00F15E%statistic_hours_played% &f'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points% &b'
+  Донат-магазин /shop:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTdmYjI3YTFhMTFiYTQ1NmMwYTEzZjkwOTAxMzY0Y2VkOWVjYWQ4ZmU5Yzk5YjY4MzhmZjVmNGRhYjFmNjE5MSJ9fX0=
+    display_name: '&x&1&C&A&7&6&9Д&x&1&F&A&9&6&8о&x&2&3&A&A&6&7н&x&2&6&A&C&6&5а&x&2&9&A&D&6&4т&x&2&C&A&F&6&3-&x&3&0&B&1&6&2м&x&3&3&B&2&6&0а&x&3&6&B&4&5&Fг&x&3&9&B&5&5&Eа&x&3&D&B&7&5&Dз&x&4&0&B&8&5&Bи&x&4&3&B&A&5&Aн
+      &7/shop'
+    lore:
+      - ''
+      - '&f Здесь, вы можете приобрести'
+      - '&f различные предметы за осколки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] shop'
+      - '[close]'
+  Торговая площадка /auc:
+    lore:
+      - ''
+      - '&f Торгуйте с другими игроками.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] auc'
+      - '[close]'
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODIyZDhlNzUxYzhmMmZkNGM4OTQyYzQ0YmRiMmY1Y2E0ZDhhZThlNTc1ZWQzZWIzNGMxOGE4NmU5M2IifX19
+    display_name: '&x&1&C&A&7&6&9Т&x&1&E&A&8&6&8о&x&2&1&A&9&6&7р&x&2&3&A&B&6&6г&x&2&6&A&C&6&5о&x&2&8&A&D&6&4в&x&2&B&A&E&6&3а&x&2&D&A&F&6&2я
+      &x&3&2&B&2&6&1п&x&3&4&B&3&6&0л&x&3&7&B&4&5&Fо&x&3&9&B&5&5&Eщ&x&3&C&B&6&5&Dа&x&3&E&B&8&5&Cд&x&4&1&B&9&5&Bк&x&4&3&B&A&5&Aа
+      &7/auc'
+  Телепорты /warps:
+    lore:
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warps'
+      - '[close]'
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmNlMTcwY2RiNzZiOGFkNWQyYTZhN2M0YjcyMmJjY2E5YTVjYTYwZTFjNmE5ZTFlNDk5OWI5MGUwZmUxM2JlYyJ9fX0=
+    display_name: '&x&1&C&A&7&6&9Т&x&2&1&A&9&6&7е&x&2&6&A&C&6&5л&x&2&B&A&E&6&3е&x&3&0&B&1&6&2п&x&3&4&B&3&6&0о&x&3&9&B&5&5&Eр&x&3&E&B&8&5&Cт&x&4&3&B&A&5&Aы
+      &7/warps'
+  Донат /donate:
+    lore:
+      - ''
+      - '&f Покупка привилегии расширяет Ваши игровые возможности.'
+      - '&f Помимо этого, приобретая донат, Вы помогаете серверу'
+      - '&f в оплате оборудования, необходимого для игры без лагов,'
+      - '&f а также в продвижении нашего проекта.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] donate'
+      - '[close]'
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGNjNzk5NTRkMzUwYTk4YzcyMTcyNTY4MzFmNjVjNjJhNDI4MDc0YjZlNGFlOWVlZGU3YTQ0ZjlkZTRhNyJ9fX0=
+    display_name: '&x&1&C&A&7&6&9Д&x&2&6&A&C&6&5о&x&3&0&B&1&6&2н&x&3&9&B&5&5&Eа&x&4&3&B&A&5&Aт
+      &7/donate'
+  Кланы /clan:
+    lore:
+      - ''
+      - '&f Вы можете объединяться с другими игроками.'
+      - '&f Развивайте свой клан, доберитесь до первого'
+      - '&f места в топе всех кланов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] clan'
+      - '[close]'
+    slots:
+    - 24
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWI1YzcxZmQ5ZjYwZTRkZmJlNGRjMzgxYzgyMmU4YjU2MjVhZDc5NmQ3NTlmMmQzMWMyZGY5YmYzZmIzNWYifX19
+    display_name: '&x&1&C&A&7&6&9К&x&2&6&A&C&6&5л&x&3&0&B&1&6&2а&x&3&9&B&5&5&Eн&x&4&3&B&A&5&Aы
+      &7/clan'
+  Кастомизация /customize:
+    lore:
+      - ''
+      - '&f Отличный способ выделиться в чате и в табе.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] customize'
+      - '[close]'
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI5MDMyMTRiN2ZlYjJmOGQxM2I3NDQ5MTczZDQzNzdjMzAzNTg0MmQwMmU0ZjhlYWUzOTljYjVmZjlhYWEifX19
+    display_name: '&x&1&C&A&7&6&9К&x&2&0&A&9&6&8а&x&2&3&A&A&6&6с&x&2&7&A&C&6&5т&x&2&A&A&E&6&4о&x&2&E&B&0&6&2м&x&3&1&B&1&6&1и&x&3&5&B&3&5&Fз&x&3&8&B&5&5&Eа&x&3&C&B&7&5&Dц&x&3&F&B&8&5&Bи&x&4&3&B&A&5&Aя
+      &7/titul'
+  Барыга-скупщик /buyer:
+    lore:
+      - ''
+      - '&f Здесь Вы можете продать свои предметы.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] buyer'
+      - '[close]'
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTMzODI2Mjc1N2Q2M2U0MmQ0NGE2ZjE1OTliMTJkODI3NzQwZDdmM2FiOWEyZTZkZGIxNjFmZGE4YzNlZWYifX19
+    display_name: '&x&1&C&A&7&6&9Б&x&1&F&A&8&6&8а&x&2&2&A&A&6&7р&x&2&5&A&B&6&6ы&x&2&8&A&D&6&4г&x&2&B&A&E&6&3а&x&2&E&B&0&6&2-&x&3&1&B&1&6&1с&x&3&4&B&3&6&0к&x&3&7&B&4&5&Fу&x&3&A&B&6&5&Dп&x&3&D&B&7&5&Cщ&x&4&0&B&9&5&Bи&x&4&3&B&A&5&Aк
+      &7/buyer'
+  Наборы с предметами /kit:
+    lore:
+      - ''
+      - '&f У игроков с привилегиями вместо стандартного'
+      - '&f набора имеется свой набор. Чем выше'
+      - '&fпривилегия, тем лучше набор.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] kit'
+      - '[close]'
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODdkNjZmOTM5MDlhNmQ0NjQxYzY1MzA4MmUwNDc0OTY5MWRlODJjZjc3MjMyYmQyMGFiMzJhZGY0ZiJ9fX0=
+    display_name: '&x&1&C&A&7&6&9Н&x&1&E&A&8&6&8а&x&2&0&A&9&6&7б&x&2&3&A&A&6&7о&x&2&5&A&B&6&6р&x&2&7&A&C&6&5ы
+      &x&2&B&A&E&6&3с &x&3&0&B&1&6&2п&x&3&2&B&2&6&1р&x&3&4&B&3&6&0е&x&3&6&B&4&5&Fд&x&3&8&B&5&5&Eм&x&3&A&B&6&5&Dе&x&3&D&B&7&5&Dт&x&3&F&B&8&5&Cа&x&4&1&B&9&5&Bм&x&4&3&B&A&5&Aи
+      &7/kit'

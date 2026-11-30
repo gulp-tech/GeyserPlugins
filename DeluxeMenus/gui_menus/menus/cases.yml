@@ -1,0 +1,108 @@
+menu_title: • Кейсы
+open_command: cases
+register_command: true
+size: 45
+items:
+  Варианты оплаты:
+    slots:
+    - 8
+    material: PAPER
+    display_name: '&x&1&C&A&7&6&9В&x&2&0&A&9&6&7а&x&2&5&A&B&6&5р&x&2&9&A&D&6&3и&x&2&E&B&0&6&2а&x&3&2&B&2&6&0н&x&3&6&B&4&5&Eт&x&3&B&B&6&5&Cы
+      &x&4&3&B&A&5&Aоплаты'
+    lore:
+      - ''
+      - '&f Покупку привилегий можно произвести через:'
+      - ''
+      - '&7• &fСБП, Мегафон, Билайн'
+      - '&7• &fVisa (РФ/СНГ), MasterCard (РФ/СНГ), МИР'
+      - ''
+      - '&f Выберите интересующую Вас привилегию'
+      - '&f и оплатите её любым удобным способом.'
+      - ''
+      - '&#1CA769➥ &fСайт: &#FBE800https://lavamineanarchy.easydonate.ru/'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+  Кейс с титулами:
+    slots:
+    - 20
+    material: ENDER_CHEST
+    display_name: '&x&1&C&A&7&6&9К&x&2&0&A&9&6&7е&x&2&5&A&B&6&5й&x&2&9&A&D&6&3с
+      &x&3&0&B&1&6&1с &x&3&6&B&4&5&Eт&x&3&8&B&5&5&Eи&x&3&B&B&6&5&Cт&x&3&D&B&7&5&Cу&x&4&0&B&8&5&Bл&x&4&3&B&A&5&Aа&x&4&3&B&A&5&Aм&x&4&3&B&A&5&Aи'
+    lore:
+      - ''
+      - '&f Из данного кейса вы сможете выбить'
+      - '&f уникальные титулы, чтобы выделяться'
+      - '&f среди толпы.'
+      - ''
+      - '&fЦены на кейсы с титулами:'
+      - '&7• &f3 кейса &7- &#00F15E15 рублей'
+      - '&7• &f10 кейсов &7- &#00F15E40 рублей'
+      - '&7• &f25 кейсов &7- &#00F15E60 рублей'
+      - ''
+      - '&#1CA769➥ &fСайт: &#FBE800https://lavamineanarchy.easydonate.ru/'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+  Кейс с донатом:
+    slots:
+    - 22
+    material: ENDER_CHEST
+    display_name: '&x&1&C&A&7&6&9К&x&2&0&A&9&6&7е&x&2&5&A&B&6&5й&x&2&9&A&D&6&3с
+      &x&3&0&B&1&6&1с &x&3&6&B&4&5&Eд&x&3&8&B&5&5&Eо&x&3&B&B&6&5&Cн&x&3&D&B&7&5&Cа&x&4&0&B&8&5&Bт&x&4&3&B&A&5&Aо&x&4&3&B&A&5&Aм'
+    lore:
+      - ''
+      - '&f Отличный вариант, если у вас немного'
+      - '&f денег, но дорогую привилегию всё же'
+      - '&f хочется. Здесь решает только ваша удача!'
+      - ''
+      - '&fЦены на кейсы с донатом:'
+      - '&7• &f1 кейс &7- &#00F15E60 рублей'
+      - '&7• &f3 кейса &7- &#00F15E180 рублей'
+      - '&7• &f5 кейсов &7- &#00F15E300 рублей'
+      - ''
+      - '&#1CA769➥ &fСайт: &#FBE800https://lavamineanarchy.easydonate.ru/'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+  Кейс с монетками:
+    slots:
+    - 24
+    material: ENDER_CHEST
+    display_name: '&x&1&C&A&7&6&9К&x&2&0&A&9&6&7е&x&2&5&A&B&6&5й&x&2&9&A&D&6&3с
+      &x&3&0&B&1&6&1с &x&3&6&B&4&5&Eм&x&3&8&B&5&5&Eо&x&3&B&B&6&5&Cн&x&3&D&B&7&5&Cе&x&4&0&B&8&5&Bт&x&4&3&B&A&5&Aк&x&4&3&B&A&5&Aа&x&4&3&B&A&5&Aм&x&4&3&B&A&5&Aи'
+    lore:
+      - ''
+      - '&f Вам не хватает монеток на приобретение'
+      - '&f чего-либо на Анархии? Не беда! Вы'
+      - '&f можете купить кейсы с валютой на сайте'
+      - '&f и сию-минутно разбогатеть!'
+      - ''
+      - '&fЦены на кейсы с монетками:'
+      - '&7• &f1 кейс &7- &#00F15E15 рублей'
+      - '&7• &f3 кейса &7- &#00F15E45 рублей'
+      - '&7• &f5 кейсов &7- &#00F15E75 рублей'
+      - ''
+      - '&#1CA769➥ &fСайт: &#FBE800https://lavamineanarchy.easydonate.ru/'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд
+      &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

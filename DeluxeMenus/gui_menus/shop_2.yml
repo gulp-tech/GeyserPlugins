@@ -1,0 +1,638 @@
+menu_title: • Ресурсы и предметы
+open_command: shop2
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: BOOK
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Дополнительные предметы и'
+      - '&f ресурсы за осколки.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&7• &fВыберите нужный предмет'
+      - '&7• &fи нажмите для покупки'
+
+  Осколок дезертира:
+    slots:
+    - 10
+    material: ECHO_SHARD
+    hide_enchantments: true
+    hide_effects: true
+    display_name: '&x&1&C&A&7&6&9Осколок дезертира &7- &#00F15E60 осколков'
+    lore:
+      - ''
+      - '&f Накладывает негативные'
+      - '&f эффекты на всех вокруг вас.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E15 блоков'
+      - '&7• &fДлительность: &#00F15E30 сек'
+      - '&7• &fПерезарядка: &#00F15E120 сек'
+      - '&7• &fЦена: &#00F15E60 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 60'
+      - '[console] lmpgive %player_name% deserter-shard'
+      - '[message] &fВы купили &#00F15EОсколок дезертира&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '60'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Золотое яблоко:
+    slots:
+    - 11
+    material: GOLDEN_APPLE
+    amount: 16
+    display_name: '&x&1&F&A&8&6&8Золотое яблоко x16 &7- &#00F15E190 осколков'
+    lore:
+      - ''
+      - '&f Полезная еда для PvP'
+      - '&f и выживания.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E190 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 190'
+      - '[console] give %player_name% golden_apple 16'
+      - '[message] &fВы купили &#00F15EЗолотое яблоко x16&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '190'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Эфирная пыль:
+    slots:
+    - 12
+    material: GLOWSTONE_DUST
+    display_name: '&x&2&2&A&A&6&7Эфирная пыль &7- &#00F15E30 осколков'
+    lore:
+      - ''
+      - '&f Подсвечивает всех игроков'
+      - '&f в радиусе вокруг вас.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E15 блоков'
+      - '&7• &fДлительность: &#00F15E30 сек'
+      - '&7• &fПерезарядка: &#00F15E120 сек'
+      - '&7• &fЦена: &#00F15E30 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 30'
+      - '[console] lmpgive %player_name% ethereal-dust'
+      - '[message] &fВы купили &#00F15EЭфирную пыль&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '30'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Лавоходы:
+    slots:
+    - 13
+    material: NETHERITE_BOOTS
+    hide_attributes: true
+    display_name: '&x&2&5&A&B&6&5Лавоходы &7- &#00F15E280 осколков'
+    lore:
+      - ''
+      - '&f Ходя по лаве вы превращаете'
+      - '&f её в обсидиан 3x3.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fПрочность: &#00F15EВысокая'
+      - '&7• &fДлительность пола: &#00F15E5 сек'
+      - '&7• &fЦена: &#00F15E280 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 280'
+      - '[console] lmpgive %player_name% lava-walker'
+      - '[message] &fВы купили &#00F15EЛавоходы&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '280'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Скорострел:
+    slots:
+    - 14
+    material: CROSSBOW
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&8&A&D&6&4Скорострел &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Мгновенно проводит серию'
+      - '&f смертельных выстрелов.'
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fТройной выстрел'
+      - '&7• &fБыстрая перезарядка IV'
+      - '&7• &fПрочность IV'
+      - '&7• &fПочинка'
+      - ''
+      - '&fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 600'
+      - '[console] si give crossbow 1 %player_name%'
+      - '[message] &fВы купили &#00F15EСкорострел&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Огненный стержень:
+    slots:
+    - 15
+    material: BLAZE_ROD
+    amount: 16
+    display_name: '&x&2&B&A&E&6&3Огненный стержень x16 &7- &#00F15E35 осколков'
+    lore:
+      - ''
+      - '&f Необходим для зельеварения'
+      - '&f и различных крафтов.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E35 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 35'
+      - '[console] give %player_name% blaze_rod 16'
+      - '[message] &fВы купили &#00F15EОгненный стержень x16&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '35'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Пузырёк опыта:
+    slots:
+    - 16
+    material: EXPERIENCE_BOTTLE
+    amount: 64
+    display_name: '&x&2&E&B&0&6&2Пузырёк опыта x64 &7- &#00F15E50 осколков'
+    lore:
+      - ''
+      - '&f Быстрый способ получить'
+      - '&f опыт для чар и починки.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E64 шт'
+      - '&7• &fЦена: &#00F15E50 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 50'
+      - '[console] give %player_name% experience_bottle 64'
+      - '[message] &fВы купили &#00F15EПузырёк опыта x64&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '50'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера очищения:
+    slots:
+    - 19
+    material: GHAST_TEAR
+    display_name: '&x&3&1&B&1&6&1Сфера очищения &7- &#00F15E15 осколков'
+    lore:
+      - ''
+      - '&f Мгновенно снимает все'
+      - '&f негативные эффекты.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСнимает: &#00F15EЯд, Иссушение, Замедление'
+      - '&7• &fКулдаун: &#00F15E45 сек'
+      - '&7• &fЦена: &#00F15E15 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 15'
+      - '[console] lmpgive %player_name% cleansing-tear'
+      - '[message] &fВы купили &#00F15EСферу очищения&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Огненный смерч:
+    slots:
+    - 20
+    material: BLAZE_POWDER
+    display_name: '&x&3&5&B&3&5&FОгненный смерч &7- &#00F15E45 осколков'
+    lore:
+      - ''
+      - '&f Поджигает всех врагов'
+      - '&f в радиусе вокруг вас.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E15 блоков'
+      - '&7• &fДлительность: &#00F15E10 сек'
+      - '&7• &fПерезарядка: &#00F15E45 сек'
+      - '&7• &fЦена: &#00F15E45 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 45'
+      - '[console] lmpgive %player_name% fire-tornado'
+      - '[message] &fВы купили &#00F15EОгненный смерч&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '45'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Кислотный пузырь:
+    slots:
+    - 21
+    material: SLIME_BALL
+    display_name: '&x&3&8&B&5&5&EКислотный пузырь &7- &#00F15E25 осколков'
+    lore:
+      - ''
+      - '&f Создаёт зону кислоты вокруг'
+      - '&f вас. Враги получают: Яд,'
+      - '&f Слабость, Слепоту.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E4 блока'
+      - '&7• &fДлительность: &#00F15E7 сек'
+      - '&7• &fКулдаун: &#00F15E45 сек'
+      - '&7• &fЦена: &#00F15E25 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 25'
+      - '[console] lmpgive %player_name% acid-bubble'
+      - '[message] &fВы купили &#00F15EКислотный пузырь&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '25'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Загадочное яйцо:
+    slots:
+    - 22
+    material: PHANTOM_SPAWN_EGG
+    display_name: '&x&3&B&B&6&5&CЗагадочное яйцо &7- &#00F15E5000 осколков'
+    lore:
+      - ''
+      - '&f Случайный моб при использовании.'
+      - ''
+      - '&fВозможные мобы:'
+      - '&7• &fЗомби &8(20%)'
+      - '&7• &fЭндермен &8(15%)'
+      - '&7• &fВедьма &8(10%)'
+      - '&7• &fПиглин-брут &8(5%)'
+      - ''
+      - '&fЦена: &#00F15E5000 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 5000'
+      - '[console] lmpgive %player_name% mystery-egg'
+      - '[message] &fВы купили &#00F15EЗагадочное яйцо&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '5000'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Зачарованная компостница:
+    slots:
+    - 23
+    material: COMPOSTER
+    display_name: '&x&3&F&B&8&5&BЗачарованная компостница &7- &#00F15E450 осколков'
+    lore:
+      - ''
+      - '&f Ускоряет рост урожая'
+      - '&f в большом радиусе.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E30 блоков'
+      - '&7• &fУскорение: &#00F15Ex3'
+      - '&7• &fЧастота: &#00F15E5 сек'
+      - '&7• &fЦена: &#00F15E450 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 450'
+      - '[console] lmpgive %player_name% enchanted-composter'
+      - '[message] &fВы купили &#00F15EЗачарованную компостницу&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '450'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Счастливый подрыв:
+    slots:
+    - 24
+    material: TNT
+    display_name: '&x&4&3&B&A&5&AСчастливый подрыв &7- &#00F15E250 осколков'
+    lore:
+      - ''
+      - '&f Особый динамит. После взрыва'
+      - '&f спавнера выпадает моб с шансом 50%.'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fШанс выпадения моба: &#00F15E50%'
+      - '&7• &fЦена: &#00F15E250 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 250'
+      - '[console] inferncustomtnt give %player_name% 1'
+      - '[message] &fВы купили &#00F15EСчастливый подрыв&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '250'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Спавнеролом:
+    slots:
+    - 25
+    material: GOLDEN_PICKAXE
+    display_name: '&x&4&3&B&A&5&AСпавнеролом &7- &#00F15E400 осколков'
+    lore:
+      - ''
+      - '&f Ломает любой спавнер'
+      - '&f с одного клика.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fШанс выпадения: &#00F15E100%'
+      - '&7• &fИспользование: &#FF4B4BОдноразовый'
+      - '&7• &fЦена: &#00F15E400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 400'
+      - '[console] lmpgive %player_name% spawner-breaker'
+      - '[message] &fВы купили &#00F15EСпавнеролом&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Случайный спавнер:
+    slots:
+    - 29
+    material: SPAWNER
+    display_name: '&x&4&3&B&A&5&AСлучайный спавнер &7- &#00F15E900 осколков'
+    lore:
+      - ''
+      - '&f Случайный тип моба'
+      - '&f при установке.'
+      - ''
+      - '&fВозможные мобы:'
+      - '&7• &fЗомби &8(15%)'
+      - '&7• &fКрипер &8(10%)'
+      - '&7• &fВизер-скелет &8(5%)'
+      - ''
+      - '&fЦена: &#00F15E900 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 900'
+      - '[console] lmpgive %player_name% random-spawner'
+      - '[message] &fВы купили &#00F15EСлучайный спавнер&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '900'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Цветок жизни:
+    slots:
+    - 31
+    material: POPPY
+    display_name: '&x&4&3&B&A&5&AЦветок жизни &7- &#00F15E120 осколков'
+    lore:
+      - ''
+      - '&f Создаёт зону исцеления вокруг'
+      - '&f вас. Все игроки внутри получают'
+      - '&f постоянное восстановление здоровья.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E10 блоков'
+      - '&7• &fИсцеление: &#00F15E2 HP/сек'
+      - '&7• &fДлительность: &#00F15E30 сек'
+      - '&7• &fПерезарядка: &#00F15E60 сек'
+      - '&7• &fЦена: &#00F15E120 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 120'
+      - '[console] lmpgive %player_name% life-blossom'
+      - '[message] &fВы купили &#00F15EЦветок жизни&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '120'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Авто-меч:
+    slots:
+    - 33
+    material: LODESTONE
+    display_name: '&x&4&3&B&A&5&AАвто-меч &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Автоматически атакует'
+      - '&f мобов вокруг себя.'
+      - ''
+      - '&f Внутрь можно положить меч.'
+      - '&f Удары как обычный меч.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fРадиус: &#00F15E15 блоков'
+      - '&7• &fПрочность: &#00F15Eкак обычно'
+      - '&7• &fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 600'
+      - '[console] lmpgive %player_name% auto-sword-block'
+      - '[message] &fВы купили &#00F15EАвто-меч&f!'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

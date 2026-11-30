@@ -1,0 +1,416 @@
+menu_title: • Уникальное снаряжение
+open_command:
+  - armores
+  - armor
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: NETHERITE_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Мощные комплекты уникальной'
+      - '&f брони для выживания и PvP.'
+      - ''
+      - '&fДоступно:'
+      - '&7• &fНезеритовый сет'
+      - '&7• &fАлмазный сет'
+      - '&7• &fЧерепашья мощь'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  # =================================
+  #       НЕЗЕРИТОВЫЙ СЕТ (левая колонка: 19, 28, 37, 46)
+  # =================================
+  Незеритовый шлем:
+    slots:
+    - 19
+    material: NETHERITE_HELMET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Незеритовый шлем &7- &#00F15E2500 осколков'
+    lore:
+      - ''
+      - '&f Уникальный шлем из части'
+      - '&f незеритового сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПодводное дыхание: &#00F15EIII'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2500 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2500'
+      - '[console] si give top_armore1 1 %player_name%'
+      - '[message] &fВы купили &#00F15EНезеритовый шлем&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2500'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Незеритовый нагрудник:
+    slots:
+    - 28
+    material: NETHERITE_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&F&A&8&6&8Незеритовый нагрудник &7- &#00F15E2700 осколков'
+    lore:
+      - ''
+      - '&f Уникальный нагрудник из части'
+      - '&f незеритового сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2700 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2700'
+      - '[console] si give top_armore2 1 %player_name%'
+      - '[message] &fВы купили &#00F15EНезеритовый нагрудник&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2700'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Незеритовые поножи:
+    slots:
+    - 37
+    material: NETHERITE_LEGGINGS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&2&A&A&6&7Незеритовые поножи &7- &#00F15E2600 осколков'
+    lore:
+      - ''
+      - '&f Уникальные поножи из части'
+      - '&f незеритового сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2600'
+      - '[console] si give top_armore3 1 %player_name%'
+      - '[message] &fВы купили &#00F15EНезеритовые поножи&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Незеритовые ботинки:
+    slots:
+    - 46
+    material: NETHERITE_BOOTS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Незеритовые ботинки &7- &#00F15E2500 осколков'
+    lore:
+      - ''
+      - '&f Уникальные ботинки из части'
+      - '&f незеритового сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПодводная ходьба: &#00F15EIII'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2500 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2500'
+      - '[console] si give top_armore4 1 %player_name%'
+      - '[message] &fВы купили &#00F15EНезеритовые ботинки&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2500'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  # =================================
+  #       ЧЕРЕПАШЬЯ МОЩЬ (центр: 22)
+  # =================================
+  Черепашья мощь:
+    slots:
+    - 22
+    material: TURTLE_HELMET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&8&A&D&6&4Черепашья мощь &7- &#00F15E3000 осколков'
+    lore:
+      - ''
+      - '&f Уникальный шлем с особыми'
+      - '&f свойствами защиты.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fИмеет свойства незеритового шлема'
+      - '&7• &fЦена: &#00F15E3000 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 3000'
+      - '[console] ei give %player_name% piglin_head 1'
+      - '[message] &fВы купили &#00F15EЧерепашью мощь&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '3000'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  # =================================
+  #       АЛМАЗНЫЙ СЕТ (правая колонка: 25, 34, 43, 52)
+  # =================================
+  Алмазный шлем:
+    slots:
+    - 25
+    material: DIAMOND_HELMET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Алмазный шлем &7- &#00F15E2300 осколков'
+    lore:
+      - ''
+      - '&f Уникальный шлем из части'
+      - '&f алмазного сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПодводное дыхание: &#00F15EIV'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2300 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2300'
+      - '[console] si give top_armore_alma1 1 %player_name%'
+      - '[message] &fВы купили &#00F15EАлмазный шлем&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2300'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Алмазный нагрудник:
+    slots:
+    - 34
+    material: DIAMOND_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Алмазный нагрудник &7- &#00F15E2400 осколков'
+    lore:
+      - ''
+      - '&f Уникальный нагрудник из части'
+      - '&f алмазного сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2400'
+      - '[console] si give top_armore_alma2 1 %player_name%'
+      - '[message] &fВы купили &#00F15EАлмазный нагрудник&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Алмазные поножи:
+    slots:
+    - 43
+    material: DIAMOND_LEGGINGS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FАлмазные поножи &7- &#00F15E2400 осколков'
+    lore:
+      - ''
+      - '&f Уникальные поножи из части'
+      - '&f алмазного сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2400'
+      - '[console] si give top_armore_alma3 1 %player_name%'
+      - '[message] &fВы купили &#00F15EАлмазные поножи&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Алмазные ботинки:
+    slots:
+    - 52
+    material: DIAMOND_BOOTS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CАлмазные ботинки &7- &#00F15E2300 осколков'
+    lore:
+      - ''
+      - '&f Уникальные ботинки из части'
+      - '&f алмазного сета.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fЗащита: &#00F15EV'
+      - '&7• &fВзрывоустойчивость: &#00F15EIV'
+      - '&7• &fОгнеупорность: &#00F15EIV'
+      - '&7• &fЗащита от снарядов: &#00F15EIV'
+      - '&7• &fПодводная ходьба: &#00F15EIII'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15E∞'
+      - '&7• &fЦена: &#00F15E2300 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] p take %player_name% 2300'
+      - '[console] si give top_armore_alma4 1 %player_name%'
+      - '[message] &fВы купили &#00F15EАлмазные ботинки&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '2300'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

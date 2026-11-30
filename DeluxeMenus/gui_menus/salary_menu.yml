@@ -1,0 +1,263 @@
+menu_title: • Зарплаты сервера
+open_command:
+  - salary
+  - zarplata
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: BOOK
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Зарплаты доступны один раз'
+      - '&f в час для каждого игрока.'
+      - ''
+      - '&fИнструкция:'
+      - '&7• &fВыберите свой ранг ниже'
+      - '&7• &fНажмите для получения'
+
+  Игрок:
+    slots:
+    - 10
+    material: LEATHER_CHESTPLATE
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9Игрок &7- &#00F15E3000$'
+    lore:
+      - ''
+      - '&f Зарплата для обычных'
+      - '&f игроков сервера.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E3000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] playersalary'
+      - '[close]'
+
+  Star:
+    slots:
+    - 11
+    material: GOLD_INGOT
+    display_name: '&x&1&F&A&8&6&8Star &7- &#00F15E5000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Star.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E5000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] starsalary'
+      - '[close]'
+
+  Meteor:
+    slots:
+    - 12
+    material: BLAZE_POWDER
+    display_name: '&x&2&2&A&A&6&7Meteor &7- &#00F15E8000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Meteor.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E8000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] meteorsalary'
+      - '[close]'
+
+  Guardian:
+    slots:
+    - 13
+    material: IRON_CHESTPLATE
+    hide_attributes: true
+    display_name: '&x&2&5&A&B&6&5Guardian &7- &#00F15E12000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Guardian.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E12 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] guardiansalary'
+      - '[close]'
+
+  Paladin:
+    slots:
+    - 14
+    material: DIAMOND_SWORD
+    hide_attributes: true
+    display_name: '&x&2&9&A&D&6&3Paladin &7- &#00F15E18 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Paladin.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E18 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] paladinsalary'
+      - '[close]'
+
+  Neo:
+    slots:
+    - 15
+    material: ENDER_EYE
+    display_name: '&x&2&E&B&0&6&2Neo &7- &#00F15E25 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Neo.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E25 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] neosalary'
+      - '[close]'
+
+  Moon:
+    slots:
+    - 16
+    material: NETHER_STAR
+    display_name: '&x&3&2&B&2&6&0Moon &7- &#00F15E35 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Moon.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E35 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] moonsalary'
+      - '[close]'
+
+  Magister:
+    slots:
+    - 21
+    material: ENCHANTED_BOOK
+    hide_enchantments: true
+    display_name: '&x&3&6&B&4&5&EMagister &7- &#00F15E50 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Magister.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E50 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] magistersalary'
+      - '[close]'
+
+  Rocket:
+    slots:
+    - 22
+    material: FIREWORK_ROCKET
+    display_name: '&x&3&B&B&6&5&CRocket &7- &#00F15E75 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Rocket.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E75 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] rocketsalary'
+      - '[close]'
+
+  YouTube:
+    slots:
+    - 23
+    material: REDSTONE
+    display_name: '&x&4&3&B&A&5&AYouTube &7- &#00F15E45 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f медиа-статуса YouTube.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E45 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] ytsalary'
+      - '[close]'
+
+  ghost:
+    slots:
+    - 23
+    material: recovery_compass
+    display_name: '&x&4&3&B&A&5&AGhost &7- &#00F15E125 000$'
+    lore:
+      - ''
+      - '&f Зарплата для обладателей'
+      - '&f привилегии Ghost.'
+      - ''
+      - '&fИнформация:'
+      - '&7• &fЗарплата: &#00F15E125 000$'
+      - '&7• &fКулдаун: &#00F15E1 час'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[player] ghostsalary'
+      - '[close]'
+
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

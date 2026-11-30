@@ -1,0 +1,143 @@
+menu_title: • Осколки
+open_command: osk
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Варианты оплаты:
+    slots:
+    - 4
+    material: PAPER
+    display_name: '&x&1&C&A&7&6&9В&x&1&F&A&8&6&8а&x&2&2&A&A&6&7р&x&2&5&A&B&6&6и&x&2&8&A&D&6&4а&x&2&B&A&E&6&3н&x&2&E&B&0&6&2т&x&3&1&B&1&6&1ы
+      &x&3&6&B&4&5&Fо&x&3&9&B&5&5&Eп&x&3&C&B&6&5&Dл&x&3&F&B&8&5&Cа&x&4&1&B&9&5&Bт&x&4&3&B&A&5&Aы'
+    lore:
+      - ''
+      - '&f Покупку осколков можно'
+      - '&f совершить через:'
+      - ''
+      - '&7• &fQIWI, ЮMoney, СБП'
+      - '&7• &fМегафон, Билайн'
+      - '&7• &fVisa / MasterCard, МИР'
+      - ''
+      - '&f Выберите нужное количество'
+      - '&f и оплатите удобным способом.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  250 осколков:
+    slots:
+    - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&1&C&A&7&6&9250 осколков &7- &#00F15E30₽'
+    lore:
+      - ''
+      - '&f Небольшой набор осколков'
+      - '&f для начинающих игроков.'
+      - ''
+      - '&7• &fКоличество: &#00F15E250 осколков'
+      - '&7• &fЦена: &#00F15E30 рублей'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  500 осколков:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&2&0&A&9&6&7500 осколков &7- &#00F15E50₽'
+    lore:
+      - ''
+      - '&f Средний набор осколков'
+      - '&f для активных игроков.'
+      - ''
+      - '&7• &fКоличество: &#00F15E500 осколков'
+      - '&7• &fЦена: &#00F15E50 рублей'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  750 осколков:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&2&8&A&D&6&4750 осколков &7- &#00F15E70₽'
+    lore:
+      - ''
+      - '&f Большой набор осколков'
+      - '&f для опытных игроков.'
+      - ''
+      - '&7• &fКоличество: &#00F15E750 осколков'
+      - '&7• &fЦена: &#00F15E70 рублей'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  1000 осколков:
+    slots:
+    - 24
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&3&2&B&2&6&01000 осколков &7- &#00F15E100₽'
+    lore:
+      - ''
+      - '&f Огромный набор осколков'
+      - '&f для настоящих ценителей.'
+      - ''
+      - '&7• &fКоличество: &#00F15E1000 осколков'
+      - '&7• &fЦена: &#00F15E100 рублей'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  2500 осколков:
+    slots:
+    - 25
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAwYTFhN2JiMDdmZGI0ZTZhODZlMzQxODE2ZTg4NDNkZGFmN2NmMzcxM2EzNjY2ZDc0YjcyZjk4NjE5ZjA2MyJ9fX0=
+    display_name: '&x&3&B&B&6&5&C2500 осколков &7- &#00F15E220₽'
+    lore:
+      - ''
+      - '&f Максимальный набор осколков'
+      - '&f для истинных богачей сервера.'
+      - ''
+      - '&7• &fКоличество: &#00F15E2500 осколков'
+      - '&7• &fЦена: &#00F15E220 рублей'
+      - '&7• &fВыгода: &#00F15E~20% скидка'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Назад /donate:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд
+      &7/donate'
+    lore:
+      - ''
+      - '&f Вернуться в меню доната.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] donate'

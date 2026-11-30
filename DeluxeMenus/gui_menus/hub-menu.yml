@@ -1,0 +1,25 @@
+menu_title: • Возврат в HUB
+open_command:
+  - hub
+  - lobby
+register_command: true
+size: 27
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Вернуться в HUB:
+    slots:
+    - 13
+    material: COMPASS
+    display_name: '&x&1&C&A&7&6&9В&x&2&0&A&9&6&7е&x&2&5&A&B&6&5р&x&2&9&A&D&6&3н&x&2&E&B&0&6&2у&x&3&2&B&2&6&0т&x&3&6&B&4&5&Eь&x&3&B&B&6&5&Cс&x&4&3&B&A&5&Aя &x&4&3&B&A&5&Aв HUB'
+    lore:
+      - ''
+      - '&f Нажмите, чтобы перейти'
+      - '&f обратно в лобби сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите для перехода.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[connect] lobby'

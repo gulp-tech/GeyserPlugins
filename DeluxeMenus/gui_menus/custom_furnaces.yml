@@ -1,0 +1,321 @@
+menu_title: • Кастомные печи
+open_command:
+  - custom_furnaces
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: BLAST_FURNACE
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Кастомные печи для ускоренной'
+      - '&f и улучшенной переработки ресурсов.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&7• &fВыберите нужную печь'
+      - '&7• &fи нажмите для покупки'
+
+  Авто-Печь:
+    slots:
+    - 13
+    material: FURNACE
+    display_name: '&x&1&C&A&7&6&9Авто-Печь &7- &#00F15E340 осколков'
+    lore:
+      - ''
+      - '&f Ускоренная рабочая печка'
+      - '&f для быстрой переработки.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Ex4'
+      - '&7• &fРасход топлива: &#FF4B4Bx2'
+      - '&7• &fВыход ресурсов: &#00F15Eобычный'
+      - '&7• &fЦена: &#00F15E340 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 340'
+      - '[console] hsfurnace give auto_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EАвто-Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '340'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Скоростная Печь:
+    slots:
+    - 20
+    material: FURNACE
+    display_name: '&x&1&F&A&8&6&8Скоростная Печь &7- &#00F15E180 осколков'
+    lore:
+      - ''
+      - '&f Классическая ускоренная'
+      - '&f печка для новичков.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Ex2'
+      - '&7• &fРасход топлива: &#00F15Eобычный'
+      - '&7• &fВыход ресурсов: &#00F15Eобычный'
+      - '&7• &fЦена: &#00F15E180 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 180'
+      - '[console] hsfurnace give speed_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EСкоростную Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '180'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Удвоитель:
+    slots:
+    - 22
+    material: FURNACE
+    display_name: '&x&2&5&A&B&6&5Удвоитель &7- &#00F15E260 осколков'
+    lore:
+      - ''
+      - '&f Печка на удвоение ресурсов'
+      - '&f при обычной обработке.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Eобычная'
+      - '&7• &fРасход топлива: &#00F15Eобычный'
+      - '&7• &fВыход ресурсов: &#00F15Ex2'
+      - '&7• &fЦена: &#00F15E260 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 260'
+      - '[console] hsfurnace give double_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EУдвоитель'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '260'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Экономная Печь:
+    slots:
+    - 24
+    material: FURNACE
+    display_name: '&x&2&B&A&E&6&3Экономная Печь &7- &#00F15E140 осколков'
+    lore:
+      - ''
+      - '&f Экономит топливо при'
+      - '&f обычной работе.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Eобычная'
+      - '&7• &fРасход топлива: &#00F15E-50%'
+      - '&7• &fВыход ресурсов: &#00F15Eобычный'
+      - '&7• &fЦена: &#00F15E140 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 140'
+      - '[console] hsfurnace give efficient_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EЭкономную Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '140'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Адская Печь:
+    slots:
+    - 29
+    material: FURNACE
+    display_name: '&x&3&0&B&1&6&2Адская Печь &7- &#00F15E220 осколков'
+    lore:
+      - ''
+      - '&f Печка, усиливающаяся'
+      - '&f в измерении Нижнего Мира.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Ex2.0 &7(в аду)'
+      - '&7• &fРасход топлива: &#00F15Eобычный'
+      - '&7• &fВыход ресурсов: &#00F15Eобычный'
+      - '&7• &fЦена: &#00F15E220 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 220'
+      - '[console] hsfurnace give nether_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EАдскую Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '220'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Удачливая Печь:
+    slots:
+    - 31
+    material: FURNACE
+    display_name: '&x&3&5&B&3&5&FУдачливая Печь &7- &#00F15E240 осколков'
+    lore:
+      - ''
+      - '&f Печка с шансом на бонус'
+      - '&f при переработке ресурсов.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Eобычная'
+      - '&7• &fРасход топлива: &#00F15Eобычный'
+      - '&7• &fВыход ресурсов: &#00F15Ex1.5'
+      - '&7• &f25% шанс на &#00F15Eутроение'
+      - '&7• &fЦена: &#00F15E240 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 240'
+      - '[console] hsfurnace give lucky_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EУдачливую Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '240'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Печь Края:
+    slots:
+    - 33
+    material: FURNACE
+    display_name: '&x&3&B&B&6&5&CПечь Края &7- &#00F15E220 осколков'
+    lore:
+      - ''
+      - '&f Печка, усиливающаяся'
+      - '&f в измерении Края.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Ex2.0 &7(в Энде)'
+      - '&7• &fРасход топлива: &#00F15Eобычный'
+      - '&7• &fВыход ресурсов: &#00F15Eобычный'
+      - '&7• &fЦена: &#00F15E220 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 220'
+      - '[console] hsfurnace give end_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EПечь Края'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '220'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Ультимативная Печь:
+    slots:
+    - 40
+    material: BLAST_FURNACE
+    display_name: '&x&4&3&B&A&5&AУльтимативная Печь &7- &#00F15E320 осколков'
+    lore:
+      - ''
+      - '&f Лучшая печка из всех'
+      - '&f доступных на сервере.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15Ex3'
+      - '&7• &fРасход топлива: &#00F15E-75%'
+      - '&7• &fВыход ресурсов: &#00F15Ex2'
+      - '&7• &fЦена: &#00F15E320 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 320'
+      - '[console] hsfurnace give ultimate_furnace %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EУльтимативную Печь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '320'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /custom_blocks:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/custom_blocks'
+    lore:
+      - ''
+      - '&f Вернуться в меню'
+      - '&f кастомных блоков.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] custom_blocks'

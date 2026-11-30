@@ -1,0 +1,86 @@
+menu_title: • Варпы
+open_command: warps
+register_command: true
+size: 35
+items:
+  PvP арена (pvp):
+    slots:
+    - 11
+    material: NETHERITE_SWORD
+    display_name: '&x&2&D&B&1&6&1P&x&2&C&A&D&5&Cv&x&2&B&A&A&5&7P &x&2&9&A&3&4&Eа&x&2&8&9&F&4&9р&x&2&7&9&B&4&4е&x&2&6&9&8&3&Fн&x&2&5&9&4&3&Aа
+      &7(pvp)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp pvp'
+      - '[close]'
+
+  Чаровальня (enchant):
+    slots:
+    - 13
+    material: ENCHANTING_TABLE
+    display_name: '&x&2&D&B&1&6&1Ч&x&2&C&A&E&5&Dа&x&2&B&A&B&5&9р&x&2&B&A&8&5&5о&x&2&A&A&5&5&1в&x&2&9&A&3&4&Eа&x&2&8&A&0&4&Aл&x&2&7&9&D&4&6ь&x&2&7&9&A&4&2н&x&2&6&9&7&3&Eя
+      &7(enchant)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp enchant'
+      - '[close]'
+  Блоки привата (region):
+    slots:
+    - 15
+    material: EMERALD_ORE
+    display_name: '&x&2&D&B&1&6&1Б&x&2&C&A&F&5&Eл&x&2&C&A&C&5&Bо&x&2&B&A&A&5&7к&x&2&A&A&7&5&4и
+      &x&2&9&A&3&4&Eп&x&2&8&A&0&4&Aр&x&2&8&9&E&4&7и&x&2&7&9&B&4&4в&x&2&6&9&9&4&1а&x&2&6&9&6&3&Dт&x&2&5&9&4&3&Aа
+      &7(region)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp region'
+      - '[close]'
+  Донат-Кейс (case):
+    slots:
+    - 20
+    material: RESPAWN_ANCHOR
+    display_name: '&x&2&D&B&1&6&1Д&x&2&C&A&E&5&Dо&x&2&B&A&B&5&8н&x&2&A&A&7&5&4а&x&2&9&A&4&5&0т&x&2&9&A&1&4&B-&x&2&8&9&E&4&7К&x&2&7&9&A&4&3е&x&2&6&9&7&3&Eй&x&2&5&9&4&3&Aс
+      &7(case)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp case'
+      - '[close]'
+  Маркет (market):
+    slots:
+    - 24
+    material: CRAFTING_TABLE
+    display_name: '&x&2&D&B&1&6&1М&x&2&B&A&B&5&9а&x&2&A&A&5&5&1р&x&2&8&A&0&4&Aк&x&2&7&9&A&4&2е&x&2&5&9&4&3&Aт
+      &7(market)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp market'
+      - '[close]'
+  Топы игроков (tops):
+    slots:
+    - 22
+    material: raw_gold_block
+    display_name: '&#2DB161Т&#2CAE5Dо&#2CAC5Aп&#2BA956ы &#29A44Fи&#29A14Cг&#289F48р&#279C45о&#269941к&#26973Eо&#25943Aв
+      &7(tops)'
+    lore:
+      - ''
+      - '&#1CA769➥ &fЛКМ или ПКМ, чтобы телепортироваться.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] warp tops'
+      - '[close]'
+

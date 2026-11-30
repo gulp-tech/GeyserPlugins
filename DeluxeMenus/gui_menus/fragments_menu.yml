@@ -1,0 +1,110 @@
+menu_title: • Фрагменты
+open_command: fragments_menu
+register_command: true
+size: 27
+update_interval: 20
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Ваши осколки:
+    slots:
+    - 4
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRlMjdkM2EzNTIwNjIzZTA3ODI3MDNhODNiODgxNDA4ZTU2YzVmYTY3ZjFhNzQ2MDVhZTIyYTA0ZmFmNTZmMSJ9fX0=
+    display_name: '&x&1&C&A&7&6&9В&x&2&0&A&9&6&7а&x&2&5&A&B&6&5ш&x&2&9&A&D&6&3и &x&3&2&B&2&6&0о&x&3&6&B&4&5&Eс&x&3&B&B&6&5&Cк&x&4&3&B&A&5&Aолки'
+    lore:
+      - ''
+      - '&f Осколки — это донат-валюта'
+      - '&f сервера. Получайте их,'
+      - '&f обменивая фрагменты!'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  Обменять 1 фрагмент:
+    slots:
+    - 11
+    material: AMETHYST_SHARD
+    amount: 1
+    display_name: '&x&2&5&A&B&6&5Обменять 1 фрагмент'
+    lore:
+      - ''
+      - '&f Обмен одного фрагмента'
+      - '&f на игровые осколки.'
+      - ''
+      - '&fУсловия обмена:'
+      - '&7• &fФрагментов в руке: &#00F15E1'
+      - '&7• &fПолучите: &#00F15Eот 1 до 5 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите для обмена.'
+    click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[close]'
+      - '[console] fragments give %player% 1'
+      - '[delay] 3'
+      - '[player] fragments exchange'
+
+  Обменять все фрагменты:
+    slots:
+    - 13
+    material: AMETHYST_CLUSTER
+    display_name: '&x&2&B&A&E&6&3Обменять фрагменты из руки'
+    lore:
+      - ''
+      - '&f Возьмите фрагменты в руку'
+      - '&f и нажмите чтобы обменять'
+      - '&f все фрагменты разом!'
+      - ''
+      - '&fУсловия обмена:'
+      - '&7• &fКаждый фрагмент даёт: &#00F15Eот 1 до 5 осколков'
+      - '&7• &fМаксимум за раз: &#00F15E200 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите для обмена.'
+    click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[close]'
+      - '[player] fragments exchange'
+
+  Информация:
+    slots:
+    - 15
+    material: BOOK
+    display_name: '&x&3&3&B&2&6&0Что это такое?'
+    lore:
+      - ''
+      - '&f Фрагменты — это особые'
+      - '&f предметы, которые можно'
+      - '&f обменять на осколки.'
+      - ''
+      - '&f Осколки — донат-валюта'
+      - '&f сервера, за которую можно'
+      - '&f покупать товары.'
+      - ''
+      - '&fКурс обмена:'
+      - '&7• &fКаждый фрагмент даёт'
+      - '&7• &fот &#00F15E1 до 5 &fосколков'
+      - ''
+      - '&f Возьмите фрагменты в руку'
+      - '&f и нажмите кнопку обмена!'
+
+  Назад /menu:
+    slots:
+    - 22
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

@@ -1,0 +1,111 @@
+menu_title: • Бесконечное топливо
+open_command:
+  - custom_fuel
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: CAMPFIRE
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Полезные вечные ресурсы,'
+      - '&f которые никогда не заканчиваются.'
+      - ''
+      - '&fДоступно:'
+      - '&7• &fБесконечный уголь'
+      - '&7• &fБесконечный огненный стержень'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  Бесконечный Уголь:
+    slots:
+    - 20
+    material: COAL
+    custom_model_data: 0
+    display_name: '&x&1&F&A&8&6&8Бесконечный Уголь &7- &#00F15E320 осколков'
+    lore:
+      - ''
+      - '&f Вечный источник топлива'
+      - '&f для обычных печей.'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fНикогда не заканчивается'
+      - '&7• &fПодходит для всех печей'
+      - '&7• &fЦена: &#00F15E320 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 320'
+      - '[console] hsf givecoal %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EБесконечный Уголь'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '320'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Бесконечный Огненный Стержень:
+    slots:
+    - 24
+    material: BLAZE_POWDER
+    custom_model_data: 0
+    display_name: '&x&2&B&A&E&6&3Бесконечный Огненный Стержень &7- &#00F15E650 осколков'
+    lore:
+      - ''
+      - '&f Вечный источник топлива'
+      - '&f для зельеварочных стоек.'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fНикогда не заканчивается'
+      - '&7• &fПодходит для зельеварок'
+      - '&7• &fЦена: &#00F15E650 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 650'
+      - '[console] hsf giveblaze %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EБесконечный Огненный Стержень'
+    click_requirement:
+      requirements:
+        money_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '650'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /custom_blocks:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/custom_blocks'
+    lore:
+      - ''
+      - '&f Вернуться в меню'
+      - '&f кастомных блоков.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] custom_blocks'

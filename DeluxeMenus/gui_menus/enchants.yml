@@ -1,0 +1,201 @@
+menu_title: '• Сомнительные чары'
+
+open_command:
+  - enchants
+
+register_command: true
+
+size: 54
+
+items:
+
+  border_blue:
+    slots:
+      - 0
+      - 1
+      - 7
+      - 8
+      - 45
+      - 46
+      - 52
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    display_name: ' '
+    hide_attributes: true
+
+  border_orange:
+    slots:
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+    material: ORANGE_STAINED_GLASS_PANE
+    display_name: ' '
+    hide_attributes: true
+
+  available:
+    slots:
+      - 4
+
+    material: ENCHANTED_BOOK
+
+    display_name: '&#1CA769Доступные чары'
+
+    lore:
+      - ''
+      - '&f Сомнительные зачарования позволяют'
+      - '&f получить усиленные ванильные чары.'
+      - ''
+      - '&#1CA769Доступные чары:'
+      - '&7• &fДобыча — мечи'
+      - '&7• &fОстрота — мечи и топоры'
+      - '&7• &fРазящий клинок — мечи'
+      - '&7• &fУдача — инструменты'
+      - '&7• &fЭффективность — инструменты'
+      - ''
+      - '&7• &fМаксимальный уровень: &#00F15EVII'
+      - ''
+      - '&#DB3F3FВажно:'
+      - '&7• &fРазные чары нельзя соединять;'
+      - '&7• &fОбычные книги не подходят;'
+      - '&7• &fДля ковки нужны две одинаковые'
+      - '&f книги одинакового уровня.'
+
+    hide_attributes: true
+
+  applying:
+    slots:
+      - 20
+
+    material: DIAMOND_SWORD
+
+    display_name: '&#1CA769Применение'
+
+    lore:
+      - ''
+      - '&f Сомнительные чары можно'
+      - '&f наложить на подходящий предмет.'
+      - ''
+      - '&7• &fДобыча — больше дропа с мобов;'
+      - '&7• &fУдача — больше дропа с блоков;'
+      - '&7• &fЭффективность — быстрее добыча;'
+      - '&7• &fРазящий клинок — сильнее размашистая атака;'
+      - '&7• &fОстрота — увеличивает урон.'
+      - ''
+      - '&#DB3F3FВажно:'
+      - '&f Предмет должен быть полностью'
+      - '&f незачарованным.'
+
+    hide_attributes: true
+
+  forge:
+    slots:
+      - 22
+
+    material: ANVIL
+
+    display_name: '&#1CA769Кузница чар'
+
+    lore:
+      - ''
+      - '&f Здесь можно улучшать'
+      - '&f сомнительные зачарования.'
+      - ''
+      - '&7• &fI → II: &#00F15E50%'
+      - '&7• &fII → III: &#00F15E45%'
+      - '&7• &fIII → IV: &#00F15E40%'
+      - '&7• &fIV → V: &#00F15E35%'
+      - '&7• &fV → VI: &#00F15E25%'
+      - '&7• &fVI → VII: &#00F15E10%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] BLOCK_ANVIL_LAND'
+      - '[player] enchantforge'
+      - '[close]'
+
+    hide_attributes: true
+
+  core:
+    slots:
+      - 24
+
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI1NDdiOTJhODI0OTYyZjQ3YzY4NmY4MmU0YzMzMzZjODBmMTMxZmY5NTAyNWExNDM1NmNkYzM3MTE3OTc3NSJ9fX0=
+
+    display_name: '&#DB3F3FЯ&#E5384Cд&#F03158р&#FA2A65о'
+
+    lore:
+      - ''
+      - '&f Используется при ковке'
+      - '&f сомнительных зачарований.'
+      - ''
+      - '&7• &fОдно Ядро: &#00F15E+1%'
+      - ''
+      - '&f Чем больше Ядер используется,'
+      - '&f тем выше шанс удачной ковки.'
+
+  experience:
+    slots:
+      - 30
+
+    material: EXPERIENCE_BOTTLE
+
+    display_name: '&#1CA769Уровни опыта'
+
+    lore:
+      - ''
+      - '&f Для ковки и наложения'
+      - '&f зачарований нужен опыт.'
+      - ''
+      - '&f Чем выше уровень книги,'
+      - '&f тем дороже операция.'
+
+    hide_attributes: true
+
+  information:
+    slots:
+      - 32
+
+    material: BOOK
+
+    display_name: '&#1CA769Как работает ковка?'
+
+    lore:
+      - ''
+      - '&f Положите в Кузницу чар'
+      - '&f две одинаковые книги.'
+      - ''
+      - '&7• &fПервая книга — слот №1'
+      - '&7• &fВторая книга — слот №2'
+      - '&7• &fЯдра — дополнительный шанс'
+      - ''
+      - '&f При успехе вы получите'
+      - '&f следующий уровень.'
+      - ''
+      - '&f При неудаче первая книга останется,'
+      - '&f а вторая книга и Ядра пропадут.'
+
+    hide_attributes: true
+
+  back:
+    slots:
+      - 53
+
+    material: ARROW
+
+    display_name: '&#1CA769← Назад'
+
+    lore:
+      - ''
+      - '&f Вернуться в главное меню.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] menu'
+      - '[close]'

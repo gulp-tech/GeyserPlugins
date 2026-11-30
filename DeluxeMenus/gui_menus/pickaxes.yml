@@ -1,0 +1,159 @@
+menu_title: '• Кастомные кирки'
+
+open_command:
+  - pickaxes
+
+register_command: true
+
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+
+  information:
+
+    slots:
+      - 4
+
+    material: NETHERITE_PICKAXE
+
+    hide_attributes: true
+    hide_enchantments: true
+
+    display_name: '&#1CA769Кастомные кирки'
+
+    lore:
+      - ''
+      - '&f Уникальные инструменты'
+      - '&f для быстрой добычи ресурсов.'
+      - ''
+      - '&f Ваш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points% &b'
+      - ''
+      - '&f Выберите нужную кирку'
+      - '&f и нажмите для покупки.'
+
+
+  rocket:
+
+    slots:
+      - 22
+
+    material: NETHERITE_PICKAXE
+
+    hide_attributes: true
+    hide_enchantments: true
+
+    display_name: '&#1CA769Кирка ROCKET &7• &#00F15E1600 &b'
+
+    lore:
+      - ''
+      - '&f Мощная кирка для быстрой'
+      - '&f добычи ресурсов.'
+      - ''
+      - '&#1CA769Характеристики:'
+      - '&7• &fЭффективность: &#00F15EVII'
+      - '&7• &fПрочность: &#00F15EIV'
+      - '&7• &fПочинка: &#00F15EI'
+      - '&7• &fУдача: &#00F15EV'
+      - ''
+      - '&#1CA769Особые чары:'
+      - '&7• &fБур: &#00F15EII'
+      - '&7• &fАвто-плавка: &#00F15EII'
+      - '&7• &fЖильный майнер: &#00F15EII'
+      - '&7• &fСчастливчик: &#00F15EIII'
+      - '&7• &fМагнит: &#00F15EI'
+      - ''
+      - '&f Цена: &#00F15E1600 &b'
+      - '&f Баланс: &#00F15E%playerpoints_points% &b'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+
+    click_requirement:
+
+      requirements:
+
+        points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1600'
+
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#DB3F3F✖ &fНедостаточно осколков. Нужно: &#00F15E1600 &b'
+
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 1600'
+      - '[console] lmpick %player_name%'
+      - '[message] &#1CA769✔ &fВы приобрели &#1CA769Кирку ROCKET&f.'
+
+
+  forge:
+
+    slots:
+      - 20
+
+    material: ANVIL
+
+    display_name: '&#1CA769Кузница чар'
+
+    lore:
+      - ''
+      - '&f Улучшайте сомнительные'
+      - '&f зачарования до VII уровня.'
+      - ''
+      - '&7• &fИспользуйте Ядра для'
+      - '&f повышения шанса ковки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] BLOCK_ANVIL_LAND'
+      - '[player] enchantforge'
+      - '[close]'
+
+
+  suspicious:
+
+    slots:
+      - 24
+
+    material: ENCHANTED_BOOK
+
+    display_name: '&#1CA769Сомнительные чары'
+
+    lore:
+      - ''
+      - '&f Узнайте о редких чарах,'
+      - '&f шансах ковки и Ядрах.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] enchants'
+      - '[close]'
+
+
+  back:
+
+    slots:
+      - 40
+
+    material: ARROW
+
+    display_name: '&#1CA769← Назад &7/shop'
+
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'
+      - '[close]'

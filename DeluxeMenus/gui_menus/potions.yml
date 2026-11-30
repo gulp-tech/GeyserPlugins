@@ -1,0 +1,717 @@
+menu_title: • Уникальные зелья
+open_command: potions
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIwNjk3ZDZiZTFiNDAyYzJiZWI1YTRmNGQ4ZjM5ZmU2OGZmNWEzYzNhMmZiZjMwODYzMjdmYjg2M2I5ZGJmNiJ9fX0=
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Уникальные зелья с особыми'
+      - '&f эффектами и способностями.'
+      - ''
+      - '&fКатегории:'
+      - '&7• &fБоевые'
+      - '&7• &fЛечебные'
+      - '&7• &fЗащитные'
+      - '&7• &fУтилитарные'
+      - '&7• &fЛегендарные'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  Кровь Берсерка:
+    slots:
+    - 10
+    material: POTION
+    rgb: 139,0,0
+    hide_effects: true
+    display_name: '&x&1&C&A&7&6&9Кровь Берсерка &7- &#00F15E750 осколков'
+    lore:
+      - ''
+      - '&f Мощное боевое зелье для'
+      - '&f настоящих воинов.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСила III &8(0:45) &#FF4B4B[+9 урон]'
+      - '&7• &fСкорость II &8(0:45)'
+      - '&7• &#FF4B4BГолод II &8(0:45)'
+      - ''
+      - '&fЦена: &#00F15E750 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_berserk 1 %player_name% -s'
+      - '[console] p take %player_name% 750'
+      - '[message] &fВы купили зелье: &#00F15EКровь Берсерка'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '750'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 750'
+
+  Ярость Края:
+    slots:
+    - 11
+    material: POTION
+    rgb: 138,43,226
+    hide_effects: true
+    display_name: '&x&1&F&A&8&6&8Ярость Края &7- &#00F15E650 осколков'
+    lore:
+      - ''
+      - '&f Боевое зелье с силой'
+      - '&f измерения Края.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСила II &8(1:30) &#FF4B4B[+6 урон]'
+      - '&7• &fСкорость II &8(1:30)'
+      - ''
+      - '&fЦена: &#00F15E650 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_rage 1 %player_name% -s'
+      - '[console] p take %player_name% 650'
+      - '[message] &fВы купили зелье: &#00F15EЯрость Края'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '650'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 650'
+
+  Дыхание Феникса:
+    slots:
+    - 12
+    material: POTION
+    rgb: 255,165,0
+    hide_effects: true
+    display_name: '&x&2&2&A&A&6&7Дыхание Феникса &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Лечебное зелье с силой'
+      - '&f возрождающегося феникса.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fРегенерация II &8(0:18)'
+      - '&7• &fПоглощение II &8(1:30)'
+      - ''
+      - '&fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_phoenix 1 %player_name% -s'
+      - '[console] p take %player_name% 600'
+      - '[message] &fВы купили зелье: &#00F15EДыхание Феникса'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 600'
+
+  Оковы Арктики:
+    slots:
+    - 13
+    material: SPLASH_POTION
+    rgb: 0,255,255
+    hide_effects: true
+    display_name: '&x&2&5&A&B&6&5Оковы Арктики &7- &#00F15E550 осколков'
+    lore:
+      - ''
+      - '&f Взрывное зелье, замораживающее'
+      - '&f и ослабляющее противников.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fЗамедление II &8(0:08)'
+      - '&7• &fСлабость I &8(0:08)'
+      - '&7• &fТошнота I &8(0:08)'
+      - ''
+      - '&fЦена: &#00F15E550 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_arctic 1 %player_name% -s'
+      - '[console] p take %player_name% 550'
+      - '[message] &fВы купили зелье: &#00F15EОковы Арктики'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '550'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 550'
+
+  Жар Незера:
+    slots:
+    - 14
+    material: POTION
+    rgb: 255,69,0
+    hide_effects: true
+    display_name: '&x&2&8&A&D&6&4Жар Незера &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Боевое зелье с силой'
+      - '&f адского пламени.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fОгнестойкость &8(6:00)'
+      - '&7• &fСила I &8(1:30) &#FF4B4B[+3 урон]'
+      - '&7• &fСкорость I &8(1:30)'
+      - ''
+      - '&fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_nether 1 %player_name% -s'
+      - '[console] p take %player_name% 600'
+      - '[message] &fВы купили зелье: &#00F15EЖар Незера'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 600'
+
+  Спора Гниения:
+    slots:
+    - 15
+    material: SPLASH_POTION
+    rgb: 34,139,34
+    hide_effects: true
+    display_name: '&x&2&B&A&E&6&3Спора Гниения &7- &#00F15E500 осколков'
+    lore:
+      - ''
+      - '&f Взрывное зелье с ядовитыми'
+      - '&f спорами гниения.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fИссушение I &8(0:05)'
+      - '&7• &fТошнота I &8(0:07)'
+      - '&7• &fСлабость I &8(0:07)'
+      - ''
+      - '&fЦена: &#00F15E500 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_spore 1 %player_name% -s'
+      - '[console] p take %player_name% 500'
+      - '[message] &fВы купили зелье: &#00F15EСпора Гниения'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '500'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 500'
+
+  Святая Вода:
+    slots:
+    - 16
+    material: POTION
+    rgb: 255,255,255
+    hide_effects: true
+    display_name: '&x&2&E&B&0&6&2Святая Вода &7- &#00F15E650 осколков'
+    lore:
+      - ''
+      - '&f Лечебное зелье со священной'
+      - '&f силой очищения.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fРегенерация II &8(0:20)'
+      - '&7• &fПоглощение I &8(2:00)'
+      - '&7• &fСопротивление I &8(1:00)'
+      - ''
+      - '&fЦена: &#00F15E650 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_holy 1 %player_name% -s'
+      - '[console] p take %player_name% 650'
+      - '[message] &fВы купили зелье: &#00F15EСвятая Вода'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '650'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 650'
+
+  Тень Ассасина:
+    slots:
+    - 19
+    material: POTION
+    rgb: 47,79,79
+    hide_effects: true
+    display_name: '&x&3&1&B&1&6&1Тень Ассасина &7- &#00F15E750 осколков'
+    lore:
+      - ''
+      - '&f Скрытное зелье для настоящих'
+      - '&f мастеров невидимости.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fНевидимость &8(0:45)'
+      - '&7• &fСкорость II &8(0:45)'
+      - '&7• &fНочное зрение &8(0:45)'
+      - ''
+      - '&fЦена: &#00F15E750 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_shadow 1 %player_name% -s'
+      - '[console] p take %player_name% 750'
+      - '[message] &fВы купили зелье: &#00F15EТень Ассасина'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '750'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 750'
+
+  Кожа Голема:
+    slots:
+    - 20
+    material: POTION
+    rgb: 75,0,130
+    hide_effects: true
+    display_name: '&x&3&5&B&3&5&FКожа Голема &7- &#00F15E750 осколков'
+    lore:
+      - ''
+      - '&f Защитное зелье, дающее'
+      - '&f прочность железного голема.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСопротивление I &8(2:00)'
+      - '&7• &fПоглощение II &8(2:00)'
+      - '&7• &#FF4B4BЗамедление I &8(2:00)'
+      - ''
+      - '&fЦена: &#00F15E750 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_golem 1 %player_name% -s'
+      - '[console] p take %player_name% 750'
+      - '[message] &fВы купили зелье: &#00F15EКожа Голема'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '750'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 750'
+
+  Зелье Алхимика:
+    slots:
+    - 21
+    material: POTION
+    rgb: 255,20,147
+    hide_effects: true
+    display_name: '&x&3&8&B&5&5&EЗелье Алхимика &7- &#00F15E650 осколков'
+    lore:
+      - ''
+      - '&f Универсальное зелье с'
+      - '&f множеством полезных эффектов.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fРегенерация I &8(0:30)'
+      - '&7• &fПоглощение I &8(2:00)'
+      - '&7• &fСкорость I &8(2:00)'
+      - '&7• &fСила I &8(1:00) &#FF4B4B[+3 урон]'
+      - ''
+      - '&fЦена: &#00F15E650 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_alchemy 1 %player_name% -s'
+      - '[console] p take %player_name% 650'
+      - '[message] &fВы купили зелье: &#00F15EЗелье Алхимика'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '650'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 650'
+
+  Зелье Шахтёра:
+    slots:
+    - 22
+    material: POTION
+    rgb: 139,69,19
+    hide_effects: true
+    display_name: '&x&3&B&B&6&5&CЗелье Шахтёра &7- &#00F15E400 осколков'
+    lore:
+      - ''
+      - '&f Утилитарное зелье для'
+      - '&f эффективной добычи ресурсов.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСпешка II &8(5:00)'
+      - '&7• &fНочное зрение &8(5:00)'
+      - '&7• &fОгнестойкость &8(5:00)'
+      - ''
+      - '&fЦена: &#00F15E400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_miner 1 %player_name% -s'
+      - '[console] p take %player_name% 400'
+      - '[message] &fВы купили зелье: &#00F15EЗелье Шахтёра'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 400'
+
+  Прыжок Кролика:
+    slots:
+    - 23
+    material: POTION
+    rgb: 124,252,0
+    hide_effects: true
+    display_name: '&x&3&F&B&8&5&BПрыжок Кролика &7- &#00F15E400 осколков'
+    lore:
+      - ''
+      - '&f Утилитарное зелье, дающее'
+      - '&f прыжки как у кролика.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fПрыгучесть II &8(3:00)'
+      - '&7• &fСкорость II &8(3:00)'
+      - ''
+      - '&fЦена: &#00F15E400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_rabbit 1 %player_name% -s'
+      - '[console] p take %player_name% 400'
+      - '[message] &fВы купили зелье: &#00F15EПрыжок Кролика'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 400'
+
+  Дыхание Глубин:
+    slots:
+    - 24
+    material: POTION
+    rgb: 0,191,255
+    hide_effects: true
+    display_name: '&x&4&3&B&A&5&AДыхание Глубин &7- &#00F15E500 осколков'
+    lore:
+      - ''
+      - '&f Утилитарное зелье для'
+      - '&f подводных исследований.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fВодное дыхание &8(8:00)'
+      - '&7• &fДельфинья грация &8(4:00)'
+      - '&7• &fНочное зрение &8(8:00)'
+      - ''
+      - '&fЦена: &#00F15E500 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_depth 1 %player_name% -s'
+      - '[console] p take %player_name% 500'
+      - '[message] &fВы купили зелье: &#00F15EДыхание Глубин'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '500'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 500'
+
+  Парение Орла:
+    slots:
+    - 25
+    material: POTION
+    rgb: 173,216,230
+    hide_effects: true
+    display_name: '&x&4&3&B&A&5&AПарение Орла &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Утилитарное зелье, дающее'
+      - '&f парение как у орла.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fМедленное падение &8(3:00)'
+      - '&7• &fПрыгучесть II &8(3:00)'
+      - '&7• &fСкорость I &8(3:00)'
+      - ''
+      - '&fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_eagle 1 %player_name% -s'
+      - '[console] p take %player_name% 600'
+      - '[message] &fВы купили зелье: &#00F15EПарение Орла'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 600'
+
+  Благословение Странника:
+    slots:
+    - 29
+    material: POTION
+    rgb: 255,215,0
+    hide_effects: true
+    hide_attributes: true
+    hide_enchantments: true
+    enchantments:
+      - 'knockback;1'
+    display_name: '&x&4&3&B&A&5&A✦ Благословение Странника &7- &#00F15E1200 осколков'
+    lore:
+      - ''
+      - '&f Легендарное зелье для'
+      - '&f опытных путешественников.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСкорость I &8(10:00)'
+      - '&7• &fПрыгучесть I &8(10:00)'
+      - '&7• &fНочное зрение &8(10:00)'
+      - '&7• &fВодное дыхание &8(10:00)'
+      - ''
+      - '&fЦена: &#00F15E1200 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_traveler 1 %player_name% -s'
+      - '[console] p take %player_name% 1200'
+      - '[message] &fВы купили зелье: &#00F15EБлагословение Странника'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1200'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 1200'
+
+  Кровь Дракона:
+    slots:
+    - 31
+    material: POTION
+    rgb: 75,0,130
+    hide_effects: true
+    hide_attributes: true
+    hide_enchantments: true
+    enchantments:
+      - 'knockback;1'
+    display_name: '&x&4&3&B&A&5&A✦ Кровь Дракона &7- &#00F15E1400 осколков'
+    lore:
+      - ''
+      - '&f Легендарное зелье с силой'
+      - '&f древнего дракона Края.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fРегенерация III &8(0:12)'
+      - '&7• &fПоглощение III &8(1:00)'
+      - '&7• &fОгнестойкость &8(1:00)'
+      - ''
+      - '&fЦена: &#00F15E1400 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_dragon 1 %player_name% -s'
+      - '[console] p take %player_name% 1400'
+      - '[message] &fВы купили зелье: &#00F15EКровь Дракона'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1400'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 1400'
+
+  Эликсир Пустоты:
+    slots:
+    - 33
+    material: POTION
+    rgb: 220,20,60
+    hide_effects: true
+    hide_attributes: true
+    hide_enchantments: true
+    enchantments:
+      - 'knockback;1'
+    display_name: '&x&4&3&B&A&5&A✦ Эликсир Пустоты &7- &#00F15E1600 осколков'
+    lore:
+      - ''
+      - '&f Легендарное зелье с силой'
+      - '&f самой бездны Края.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fСила III &8(0:45) &#FF4B4B[+9 урон]'
+      - '&7• &fСопротивление I &8(0:45)'
+      - '&7• &fСкорость II &8(0:45)'
+      - '&7• &#FF4B4BСвечение &8(1:00)'
+      - ''
+      - '&fЦена: &#00F15E1600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] si give pot_void 1 %player_name% -s'
+      - '[console] p take %player_name% 1600'
+      - '[message] &fВы купили зелье: &#00F15EЭликсир Пустоты'
+      - '[refresh]'
+    click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков! Требуется 1600'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

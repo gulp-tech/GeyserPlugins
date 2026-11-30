@@ -1,0 +1,172 @@
+# DeluxeMenus 1.14.1-Release main configuration file
+#
+# A full wiki on how to use this plugin can be found at:
+# https://wiki.helpch.at/helpchat-plugins/deluxemenus
+
+use_admin_commands_in_menus_list: false
+menus_list_page_size: 10
+metas_list_page_size: 15
+debug: HIGHEST
+check_updates: true
+
+gui_menus:
+  
+  donate:
+    file: menus/donate.yml
+  
+  osk:
+    file: menus/osk.yml
+  
+  cases:
+    file: menus/cases.yml
+  
+  warps:
+    file: menus/warps.yml
+  
+  group:
+    file: group.yml
+  
+  titul_menu:
+    file: title/titul_menu.yml
+  
+  titul_films:
+    file: title/titul_films.yml
+  
+  customize_menu:
+    file: title/customize_menu.yml
+  
+  titul_1:
+    file: title/titul_1.yml
+  
+  titul_marvel:
+    file: title/titul_marvel.yml
+  
+  2021_titles:
+    file: title/2021_titles.yml
+  
+  titul_2025:
+    file: title/titul_2025.yml
+  
+  klinok:
+    file: market/klinok.yml
+  
+  armore:
+    file: market/armore.yml
+  
+  talisman:
+    file: market/talisman.yml
+  
+  spawners:
+    file: market/spawners.yml
+  
+  sfr:
+    file: market/sfr.yml
+  
+  shop:
+    file: shop.yml
+  
+  LightLeak:
+    file: LightLeak.xyz.yml
+  
+  unik_items:
+    file: unik_items.yml
+  
+  potions:
+    file: potions.yml
+  
+  rules:
+    file: rules.yml
+  
+  event:
+    file: event.yml
+  
+  shop_blocks:
+    file: shop_2.yml
+  
+  menu:
+    file: menu.yml
+  
+  keyshop:
+    file: keys_shop.yml
+  
+  pickaxes:
+    file: pickaxes.yml
+  
+  salary_menu:
+    file: salary_menu.yml
+  
+  podryvnik:
+    file: hypertnt_recipes.yml
+  
+  podryvnik2:
+    file: hypertnt_recipes.yml
+  
+  podryvnik3:
+    file: hypertnt_recipes2.yml
+  
+  fragments_menu:
+    file: fragments_menu.yml
+  
+  privat_shop:
+    file: privat_shop.yml
+  
+  hub-menu:
+    file: hub-menu.yml
+  
+  custom_furnaces:
+    file: custom_furnaces.yml
+  
+  custom_brewing:
+    file: custom_brewing.yml
+  
+  custom_hoppers:
+    file: custom_hoppers.yml
+  
+  custom_blocks:
+    file: custom_blocks.yml
+  
+  custom_fuel:
+    file: custom_fuel.yml
+  
+  backpack:
+    file: backpack.yml
+  
+  exchange:
+    file: exchange.yml
+  
+  strely:
+    file: strely.yml
+  
+  alcomarket:
+    file: alcomarket.yml
+  
+  shop_monetka:
+    file: shop_monetka_gui/shop_monetka.yml
+  
+  armor:
+    file: shop_monetka_gui/armor.yml
+  
+  weapons:
+    file: shop_monetka_gui/weapons.yml
+  
+  tools:
+    file: shop_monetka_gui/tools.yml
+  
+  food:
+    file: shop_monetka_gui/food.yml
+  
+  consumables:
+    file: shop_monetka_gui/consumables.yml
+  
+  resources:
+    file: shop_monetka_gui/resources.yml
+  
+  customshop:
+    file: customshop.yml
+  
+  free:
+    file: free.yml
+  2026_titles:
+    file: 2026_titles.yml
+  enchants:
+    file: enchants.yml

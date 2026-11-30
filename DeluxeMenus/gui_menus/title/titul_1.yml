@@ -1,0 +1,283 @@
+menu_title: • Титулы "Вайбовые"
+open_command:
+  - seasontitul
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Eclipse:
+    slots:
+    - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.eclipse'
+    display_name: '&x&1&C&A&7&6&9Титул: &#FF00C1E&#F129CBc&#E451D5l&#D67ADFi&#C8A2E9p&#BBCBF3s&#ADF3FDe'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff00c1ᴇ&#f129cbᴄ&#e451d5ʟ&#d67adfɪ&#c8a2e9ᴘ&#bbcbf3ꜱ&#adf3fdᴇ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Cold:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.cold'
+    display_name: '&x&1&F&A&8&6&8Титул: &#00EAFFC&#21D4FEo&#43BDFEl&#64A7FDd'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#00eaffᴄ&#21d4feᴏ&#43bdfeʟ&#64a7fdᴅ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Esskeit:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.esskeit'
+    display_name: '&x&2&2&A&A&6&7Титул: &#FF0028E&#E51C4Cs&#CB386Fs&#B25493k&#986FB6e&#7E8BDAi&#64A7FDt'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff0028ᴇ&#e51c4cꜱ&#cb386fꜱ&#b25493ᴋ&#986fb6ᴇ&#7e8bdaɪ&#64a7fdᴛ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Rich:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.rich'
+    display_name: '&x&2&5&A&B&6&6Титул: &#FFFB00R&#FEFB3Bi&#FEFC75c&#FDFCB0h'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#fffb00ʀ&#fefb3bɪ&#fefc75ᴄ&#fdfcb0ʜ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Rockabye:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.rockabye'
+    display_name: '&x&2&8&A&D&6&4Титул: &#FF18F0R&#EA2DF2o&#D642F4c&#C157F6k&#AC6DF7a&#9782F9b&#8397FBy&#6EACFDe'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#ff18f0ʀ&#ea2df2ᴏ&#d642f4ᴄ&#c157f6ᴋ&#ac6df7ᴀ&#9782f9ʙ&#8397fbʏ&#6eacfdᴇ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Niger:
+    slots:
+    - 28
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.niger'
+    display_name: '&x&2&B&A&E&6&3Титул: &#936D4EN&#866247i&#7A5641g&#6D4B3Ae&#603F33r'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#936d4eɴ&#866247ɪ&#7a5641ɢ&#6d4b3aᴇ&#603f33ʀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Mentos:
+    slots:
+    - 29
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.mentos'
+    display_name: '&x&2&E&B&0&6&2Титул: &#008793M&#0098A9e&#00A8BEn&#00B9D4t&#00C9E9o&#00DAFFs'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#008793ᴍ&#0098a9ᴇ&#00a8beɴ&#00b9d4ᴛ&#00c9e9ᴏ&#00daffꜱ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Winter:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.winter'
+    display_name: '&x&3&1&B&1&6&1Титул: &#006393W&#00829Bi&#00A1A2n&#00C1AAt&#00E0B1e&#00FFB9r'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#006393ᴡ&#00829bɪ&#00a1a2ɴ&#00c1aaᴛ&#00e0b1ᴇ&#00ffb9ʀ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  HQD:
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.hqde'
+    display_name: '&x&3&5&B&3&5&FТитул: &#790093H&#BC0FB4Q&#FF1DD5D'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#790093ʜ&#bc0fb4Q&#ff1dd5ᴅ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Gold Edition:
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    priority: 1
+    view_requirement:
+      requirements:
+        complete:
+          type: has permission
+          permission: 'seasontitle.gold'
+    display_name: '&x&3&8&B&5&5&EТитул: &#B7FF00G&#B1F700o&#ABEF00l&#A6E700d &#A0DF00E&#9AD700d&#94CF00i&#8EC700t&#89BF00i&#83B700o&#7DAF00n'
+    lore:
+      - ''
+      - '&f Уникальный вайбовый титул'
+      - '&f с градиентным оформлением.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы установить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta setsuffix " &#b7ff00ɢ&#b1f700ᴏ&#abef00ʟ&#a6e700ᴅ &#a0df00ᴇ&#9ad700д&#94cf00ɪ&#8ec700ᴛ&#89bf00ɪ&#83b700ᴏ&#7daf00ɴ"'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы установили себе титул'
+      - '[close]'
+
+  Недоступен:
+    material: INK_SAC
+    priority: 2
+    display_name: '&#FF4B4BВам недоступен данный титул'
+    lore:
+      - ''
+      - '&f Этот титул можно получить'
+      - '&f только за донат.'
+      - ''
+      - '&#1CA769➥ &fПокупать: &#FBE800lavamineanarchy.easydonate.ru'
+    slots: [19, 20, 21, 22, 23, 28, 29, 30, 31, 32]
+
+  Очистить титул:
+    slots:
+    - 13
+    material: BARRIER
+    priority: 1
+    display_name: '&#FF4B4BОчистить титул'
+    lore:
+      - ''
+      - '&f Убрать активный титул'
+      - '&f с вашего никнейма.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы очистить.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[console] lp user %player_name% meta clear suffix'
+      - '[console] titlemsg %player_name% &#00F15EУспешно!&f%subtitle%&fВы очистили себе титул'
+      - '[close]'
+
+  Назад /titul_menu:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/titul_menu'
+    lore:
+      - ''
+      - '&f Вернуться в меню титулов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_menu'

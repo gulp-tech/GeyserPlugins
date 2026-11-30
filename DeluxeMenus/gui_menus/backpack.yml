@@ -1,0 +1,172 @@
+menu_title: • Рюкзаки
+open_command: backpacks
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: CHEST
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Полезная информация о'
+      - '&f системе рюкзаков.'
+      - ''
+      - '&fОсобенности:'
+      - '&7• &fХраните предметы внутри'
+      - '&7• &fОткрываются через ПКМ'
+      - '&7• &fНельзя ставить как блок'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  Рюкзак I:
+    slots:
+    - 20
+    material: LIGHT_GRAY_SHULKER_BOX
+    display_name: '&x&1&F&A&8&6&8Рюкзак I &7- &#00F15E250 осколков'
+    lore:
+      - ''
+      - '&f Базовый рюкзак для начинающих'
+      - '&f игроков сервера.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСлотов: &#00F15E9'
+      - '&7• &fЦена: &#00F15E250 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 250'
+      - '[console] backpack give %player_name% 1'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EРюкзак I'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '250'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Рюкзак II:
+    slots:
+    - 22
+    material: LIME_SHULKER_BOX
+    display_name: '&x&2&5&A&B&6&5Рюкзак II &7- &#00F15E350 осколков'
+    lore:
+      - ''
+      - '&f Улучшенный рюкзак с большим'
+      - '&f количеством слотов.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСлотов: &#00F15E15'
+      - '&7• &fЦена: &#00F15E350 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 350'
+      - '[console] backpack give %player_name% 2'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EРюкзак II'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '350'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Рюкзак III:
+    slots:
+    - 24
+    material: PINK_SHULKER_BOX
+    display_name: '&x&2&B&A&E&6&3Рюкзак III &7- &#00F15E450 осколков'
+    lore:
+      - ''
+      - '&f Продвинутый рюкзак для'
+      - '&f активных игроков.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСлотов: &#00F15E21'
+      - '&7• &fЦена: &#00F15E450 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 450'
+      - '[console] backpack give %player_name% 3'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EРюкзак III'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '450'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Рюкзак IV:
+    slots:
+    - 31
+    material: MAGENTA_SHULKER_BOX
+    display_name: '&x&3&3&B&2&6&0Рюкзак IV &7- &#00F15E550 осколков'
+    lore:
+      - ''
+      - '&f Максимальный рюкзак для'
+      - '&f настоящих ценителей.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСлотов: &#00F15E27'
+      - '&7• &fЦена: &#00F15E550 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[console] p take %player_name% 550'
+      - '[console] backpack give %player_name% 4'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[message] &fВы купили &#00F15EРюкзак IV'
+    click_requirement:
+      requirements:
+        money:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '550'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

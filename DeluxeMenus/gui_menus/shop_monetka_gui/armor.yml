@@ -1,0 +1,314 @@
+menu_title: • Броня
+open_command:
+  - armor
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: NETHERITE_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Защитная экипировка для'
+      - '&f выживания и PvP-боёв.'
+      - ''
+      - '&fКатегории:'
+      - '&7• &fАлмазная броня &7(левая колонка)'
+      - '&7• &fНезеритовая броня &7(правая колонка)'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+
+  Алмазный шлем:
+    slots:
+    - 20
+    material: DIAMOND_HELMET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Алмазный шлем &7- &#00F15E700 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E700 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 700000'
+      - '[console] minecraft:give %player_name% diamond_helmet[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазный шлем&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 700000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазный нагрудник:
+    slots:
+    - 29
+    material: DIAMOND_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&F&A&8&6&8Алмазный нагрудник &7- &#00F15E900 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E900 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 900000'
+      - '[console] minecraft:give %player_name% diamond_chestplate[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазный нагрудник&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 900000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазные поножи:
+    slots:
+    - 38
+    material: DIAMOND_LEGGINGS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&2&A&A&6&7Алмазные поножи &7- &#00F15E800 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E800 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 800000'
+      - '[console] minecraft:give %player_name% diamond_leggings[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазные поножи&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 800000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазные ботинки:
+    slots:
+    - 47
+    material: DIAMOND_BOOTS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Алмазные ботинки &7- &#00F15E700 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fМягкое приземление &#00F15EIV'
+      - '&7• &fЦена: &#00F15E700 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 700000'
+      - '[console] minecraft:give %player_name% diamond_boots[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1,"minecraft:feather_falling":4}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазные ботинки&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 700000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовый шлем:
+    slots:
+    - 24
+    material: NETHERITE_HELMET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&8&A&D&6&4Незеритовый шлем &7- &#00F15E1 500 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fШипы &#00F15EIII'
+      - '&7• &fЦена: &#00F15E1 500 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 1500000'
+      - '[console] minecraft:give %player_name% netherite_helmet[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1,"minecraft:thorns":3}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовый шлем&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 1500000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовый нагрудник:
+    slots:
+    - 33
+    material: NETHERITE_CHESTPLATE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Незеритовый нагрудник &7- &#00F15E1 800 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fШипы &#00F15EIII'
+      - '&7• &fЦена: &#00F15E1 800 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 1800000'
+      - '[console] minecraft:give %player_name% netherite_chestplate[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1,"minecraft:thorns":3}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовый нагрудник&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 1800000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовые поножи:
+    slots:
+    - 42
+    material: NETHERITE_LEGGINGS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Незеритовые поножи &7- &#00F15E1 700 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fШипы &#00F15EIII'
+      - '&7• &fЦена: &#00F15E1 700 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 1700000'
+      - '[console] minecraft:give %player_name% netherite_leggings[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1,"minecraft:thorns":3}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовые поножи&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 1700000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовые ботинки:
+    slots:
+    - 51
+    material: NETHERITE_BOOTS
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Незеритовые ботинки &7- &#00F15E1 500 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЗащита &#00F15EIV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fШипы &#00F15EIII'
+      - '&7• &fМягкое приземление &#00F15EIV'
+      - '&7• &fСкорость души &#00F15EIII'
+      - '&7• &fЦена: &#00F15E1 500 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 1500000'
+      - '[console] minecraft:give %player_name% netherite_boots[enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3,"minecraft:mending":1,"minecraft:thorns":3,"minecraft:feather_falling":4,"minecraft:soul_speed":3}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовые ботинки&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 1500000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Назад /shop_monetka:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop_monetka'
+    lore:
+      - ''
+      - '&f Вернуться в магазин'
+      - '&f за монетки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop_monetka'

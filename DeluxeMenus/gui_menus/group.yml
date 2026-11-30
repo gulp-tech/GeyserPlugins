@@ -1,0 +1,292 @@
+menu_title: • Привилегии
+open_command: group
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Star /group:
+    slots:
+    - 10
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjM1ZDg3NzU4ZDgxOWFlNGQwZWE0N2MyODRhOWYxMDI2YWJhYTc0ZjUxZjk1N2E0NTkwMTgyYmE4MDRkZjEyYSJ9fX0=
+    display_name: '&x&1&C&A&7&6&9Star &7- &#00F15E19₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/hat, /ec, /craft'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E5.000$'
+      - '&7• &f+4 привата'
+      - '&7• &f+6 слотов аукциона'
+      - '&7• &f+2 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Meteor /group:
+    slots:
+    - 12
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY2YTVjYTQ0ODA0MmEzZmFlYWE4YmFmYjBmNjg4YzVhZjY4ZmQzZTYyMDE3YzMzODVjMTg3NGEyZWY1YTVlZiJ9fX0=
+    display_name: '&x&2&0&A&9&6&7Meteor &7- &#00F15E29₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/feed, /iteminfo, /loom'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E8.000$'
+      - '&7• &f+5 приватов'
+      - '&7• &f+7 слотов аукциона'
+      - '&7• &f+2 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Guardian /group:
+    slots:
+    - 14
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjViOGFkNjBmMDY4NWUxZTk3MjkxYjVhNTcwY2YyNzFjMjE3MTE2YzkzYTBmZmYxYzI1NjJmOGQ3ZTZmZmIyNSJ9fX0=
+    display_name: '&x&2&5&A&B&6&5Guardian &7- &#00F15E59₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/ext, /ignore, /clear'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E12.000$'
+      - '&7• &f+5 приватов'
+      - '&7• &f+8 слотов аукциона'
+      - '&7• &f+3 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Paladin /group:
+    slots:
+    - 16
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY3NDJmN2IzMTJhNGUyYzExZWI2NmZiOGM1Mzc0YTc4NTNlOTFiNTYyODNiYWY5YzRiZGY0MDU2MWY3MTVhYSJ9fX0=
+    display_name: '&x&2&9&A&D&6&3Paladin &7- &#00F15E89₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/heal, /ptime, /repair'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E18.000$'
+      - '&7• &f+6 приватов'
+      - '&7• &f+10 слотов аукциона'
+      - '&7• &f+3 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Neo /group:
+    slots:
+    - 19
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWVjMGYxMTQ2YmQ3OWQzZjgxYTU2NWE0NjM0NzVlNDY5YmJhMzQ1MTEzZjc0YjI3MmRkYjJlN2IyMDVkNDhjNSJ9fX0=
+    display_name: '&x&2&E&B&0&6&2Neo &7- &#00F15E119₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/repair all, /head, /stonecutter'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E25.000$'
+      - '&7• &f+6 приватов'
+      - '&7• &f+12 слотов аукциона'
+      - '&7• &f+3 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Moon /group:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjllYWM5NDI4Y2Q1N2FiZWZjZDZjNzYwZjU5MDQzMWIwMDk0ZjhhNDUyODI2ZTYyZGNmOWJmZTY2MDRmMGNhNyJ9fX0=
+    display_name: '&x&3&2&B&2&6&0Moon &7- &#00F15E309₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/invsee, /broadcast, /trash, /near'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E35.000$'
+      - '&7• &fБустер: &#00F15E1.5x'
+      - '&7• &f+7 приватов'
+      - '&7• &f+16 слотов аукциона'
+      - '&7• &f+4 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Magister /group:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzg0YTZkMDFhN2M2ZDIzMzdhMGZmMmMxNzM4YmFjMzk1ZDUyM2U2OWQ2ZjE5MTAwZjNmY2VmNzY1ZWE2ZjhkZiJ9fX0=
+    display_name: '&x&3&6&B&4&5&EMagister &7- &#00F15E449₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/ec <ник>, /msgtoggle, /near'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E50.000$'
+      - '&7• &fБустер: &#00F15E2x'
+      - '&7• &fНаборы: &#00F15E/kit plus'
+      - '&7• &f+7 приватов'
+      - '&7• &f+18 слотов аукциона'
+      - '&7• &f+4 дома'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Rocket /group:
+    slots:
+    - 25
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTE4MGNjYWRlNDFmZDk1ZjMwZmNhNjhiNjg0YzgzZjNiNDc1ZjA3ODFiYjM5OGE2NWVkYmFiYjMyYjU4M2IxYyJ9fX0=
+    display_name: '&x&3&B&B&6&5&CRocket &7- &#00F15E789₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/nick, /realname, /near, /fly'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E75.000$'
+      - '&7• &fБустер: &#00F15E3x'
+      - '&7• &f+8 приватов'
+      - '&7• &f+25 слотов аукциона'
+      - '&7• &f+5 домов'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Ghost /group:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI2YTcyMTM4ZDY5ZmJiZDJmZWEzZmEyNTFjYWJkODcxNTJlNGYxYzk3ZTVmOTg2YmY2ODU1NzFkYjNjYzAifX19
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Ghost &7- &#00F15E1 199₽'
+    lore:
+      - ''
+      - '&fКоманды:'
+      - '&7• &f/anvil, /craft'
+      - '&7• &f/heal, /feed'
+      - '&7• &f/fly &7(без элитр)'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E125.000$'
+      - '&7• &fКит: &#00F15E/kits'
+      - ''
+      - '&fБустер 2x на:'
+      - '&7• &fМагазин рыбака &#00F15E(/fisherman)'
+      - '&7• &fКвесты &#00F15E(/quests)'
+      - '&7• &fКонтракты &#00F15E(/contracts)'
+      - ''
+      - '&fБонусы:'
+      - '&7• &f+12 приватов'
+      - '&7• &f+32 слота аукциона'
+      - '&7• &f+16 домов'
+      - ''
+      - '&#1CA769➥ &fНажмите для покупки.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  YouTube /yt:
+    slots:
+    - 32
+    material: hdb-826
+    display_name: '&x&3&F&B&8&5&BYouTube &7- &#00F15EМедиа'
+    lore:
+      - ''
+      - '&fВозможности:'
+      - '&7• &f/rtp, /near, /tpa, /broadcast'
+      - '&7• &f/heal, /feed'
+      - ''
+      - '&fБонусы:'
+      - '&7• &fЗарплата: &#00F15E45.000$'
+      - '&7• &fБустер: &#00F15E3x'
+      - ''
+      - '&fПолучение:'
+      - '&7• &fОт &#00F15E150 подписчиков'
+      - '&7• &fTelegram: &#00F15E@shrek0218'
+      - ''
+      - '&#1CA769➥ &fНажмите для информации.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fДля получения статуса YouTube пишите: &#FBE800@shrek0218'
+      - '[close]'
+
+  Информация:
+    slots:
+    - 48
+    material: BOOK
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Полезная информация о'
+      - '&f привилегиях сервера.'
+      - ''
+      - '&7• &fВсе привилегии выдаются &#00F15Eнавсегда'
+      - '&7• &fОткрытие меню: &#00F15E/group'
+      - '&7• &fОплата удобным способом'
+
+  Купить на сайте:
+    slots:
+    - 50
+    material: EMERALD
+    display_name: '&x&1&C&A&7&6&9К&x&2&3&A&A&6&6у&x&2&B&A&E&6&3п&x&3&3&B&2&6&0и&x&3&B&B&6&5&Cть &x&4&3&B&A&5&Aна сайте'
+    lore:
+      - ''
+      - '&f Официальный магазин сервера.'
+      - ''
+      - '&7• &fАдрес: &#FBE800lavamineanarchy.easydonate.ru'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы получить ссылку.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Назад /donate:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/donate'
+    lore:
+      - ''
+      - '&f Вернуться в меню доната.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] donate'

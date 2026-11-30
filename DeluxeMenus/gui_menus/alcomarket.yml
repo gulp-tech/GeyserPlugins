@@ -1,0 +1,557 @@
+menu_title: '&8Алкомаркет'
+open_command: alcomarket
+size: 54
+
+items:
+  # ===== Декорация =====
+  border:
+    material: BLACK_STAINED_GLASS_PANE
+    slot:
+      - 0-8
+      - 45-53
+      - 9
+      - 18
+      - 27
+      - 36
+      - 17
+      - 26
+      - 35
+      - 44
+    display_name: ' '
+
+  # ===== Информация =====
+  info:
+    material: OAK_SIGN
+    slot: 49
+    display_name: '&fИнформация'
+    lore:
+      - ''
+      - '&7Добро пожаловать в алкомаркет!'
+      - '&7Нажмите на напиток, чтобы купить.'
+      - ''
+      - '&7Ваш баланс: &d%playerpoints_points% осколков'
+      - ''
+
+  # ===== Напитки =====
+
+  # --- Ряд 1 ---
+
+  wheat_beer:
+    material: POTION
+    slot: 10
+    potion_type: WATER
+    display_name: '&fПшеничное пиво'
+    lore:
+      - ''
+      - '&7Лёгкое освежающее пиво'
+      - '&7из отборной пшеницы.'
+      - ''
+      - '&7Крепость: &f5%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d50 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 50'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d50&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 50'
+      - '[console] brew give %player_name% Пшеничное пиво 10'
+      - '[message] &fВы купили &aПшеничное пиво &fза &d50 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 50'
+      - '[console] brew give %player_name% Пшеничное пиво 10'
+      - '[message] &fВы купили &aПшеничное пиво &fза &d50 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  beer:
+    material: POTION
+    slot: 11
+    potion_type: WATER
+    display_name: '&fТёмное пиво'
+    lore:
+      - ''
+      - '&7Насыщенное тёмное пиво'
+      - '&7с жареным вкусом.'
+      - ''
+      - '&7Крепость: &f7%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d70 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 70'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d70&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 70'
+      - '[console] brew give %player_name% Тёмное пиво 10'
+      - '[message] &fВы купили &aТёмное пиво &fза &d70 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 70'
+      - '[console] brew give %player_name% Тёмное пиво 10'
+      - '[message] &fВы купили &aТёмное пиво &fза &d70 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  wine:
+    material: POTION
+    slot: 12
+    potion_type: WATER
+    display_name: '&fКрасное вино'
+    lore:
+      - ''
+      - '&7Изысканное красное вино'
+      - '&7из сладких ягод.'
+      - ''
+      - '&7Крепость: &f8%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d100 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 100'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d100&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 100'
+      - '[console] brew give %player_name% Красное вино 10'
+      - '[message] &fВы купили &aКрасное вино &fза &d100 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 100'
+      - '[console] brew give %player_name% Красное вино 10'
+      - '[message] &fВы купили &aКрасное вино &fза &d100 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  mead:
+    material: POTION
+    slot: 13
+    potion_type: WATER
+    display_name: '&fМедовуха'
+    lore:
+      - ''
+      - '&7Золотистая медовуха'
+      - '&7с мёдом и сахарным тростником.'
+      - ''
+      - '&7Крепость: &f9%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d90 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 90'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d90&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 90'
+      - '[console] brew give %player_name% Медовуха 10'
+      - '[message] &fВы купили &aМедовуху &fза &d90 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 90'
+      - '[console] brew give %player_name% Медовуха 10'
+      - '[message] &fВы купили &aМедовуху &fза &d90 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  coffee:
+    material: POTION
+    slot: 14
+    potion_type: WATER
+    display_name: '&fКофе'
+    lore:
+      - ''
+      - '&7Крепкий бодрящий кофе.'
+      - '&7Снижает опьянение.'
+      - ''
+      - '&7Крепость: &f-6%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d40 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 40'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d40&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 40'
+      - '[console] brew give %player_name% Кофе 10'
+      - '[message] &fВы купили &aКофе &fза &d40 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 40'
+      - '[console] brew give %player_name% Кофе 10'
+      - '[message] &fВы купили &aКофе &fза &d40 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  cidre:
+    material: POTION
+    slot: 15
+    potion_type: WATER
+    display_name: '&fЯблочный сидр'
+    lore:
+      - ''
+      - '&7Лёгкий яблочный сидр'
+      - '&7с фруктовым ароматом.'
+      - ''
+      - '&7Крепость: &f7%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d60 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 60'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d60&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 60'
+      - '[console] brew give %player_name% Яблочный сидр 10'
+      - '[message] &fВы купили &aЯблочный сидр &fза &d60 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 60'
+      - '[console] brew give %player_name% Яблочный сидр 10'
+      - '[message] &fВы купили &aЯблочный сидр &fза &d60 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  # --- Ряд 2 ---
+
+  vodka:
+    material: POTION
+    slot: 19
+    potion_type: WATER
+    display_name: '&fВодка'
+    lore:
+      - ''
+      - '&7Русская водка из картофеля.'
+      - '&7Крепкая и чистая.'
+      - ''
+      - '&7Крепость: &f20%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d150 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 150'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d150&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 150'
+      - '[console] brew give %player_name% Водка 10'
+      - '[message] &fВы купили &aВодку &fза &d150 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 150'
+      - '[console] brew give %player_name% Водка 10'
+      - '[message] &fВы купили &aВодку &fза &d150 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  shroom_vodka:
+    material: POTION
+    slot: 20
+    potion_type: WATER
+    display_name: '&fГрибная водка'
+    lore:
+      - ''
+      - '&7Светящаяся грибная водка.'
+      - '&7Осторожно: галлюцинации!'
+      - ''
+      - '&7Крепость: &f18%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d200 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 200'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d200&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 200'
+      - '[console] brew give %player_name% Грибная водка 10'
+      - '[message] &fВы купили &aГрибную водку &fза &d200 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 200'
+      - '[console] brew give %player_name% Грибная водка 10'
+      - '[message] &fВы купили &aГрибную водку &fза &d200 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  whiskey:
+    material: POTION
+    slot: 21
+    potion_type: WATER
+    display_name: '&fВиски'
+    lore:
+      - ''
+      - '&7Шотландский односолодовый'
+      - '&7виски долгой выдержки.'
+      - ''
+      - '&7Крепость: &f26%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d250 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 250'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d250&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 250'
+      - '[console] brew give %player_name% Виски 10'
+      - '[message] &fВы купили &aВиски &fза &d250 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 250'
+      - '[console] brew give %player_name% Виски 10'
+      - '[message] &fВы купили &aВиски &fза &d250 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  rum:
+    material: POTION
+    slot: 22
+    potion_type: WATER
+    display_name: '&fПряный ром'
+    lore:
+      - ''
+      - '&7Золотой пряный ром'
+      - '&7из сахарного тростника.'
+      - ''
+      - '&7Крепость: &f30%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d280 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 280'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d280&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 280'
+      - '[console] brew give %player_name% Пряный ром 10'
+      - '[message] &fВы купили &aПряный ром &fза &d280 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 280'
+      - '[console] brew give %player_name% Пряный ром 10'
+      - '[message] &fВы купили &aПряный ром &fза &d280 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  tequila:
+    material: POTION
+    slot: 23
+    potion_type: WATER
+    display_name: '&fТекила'
+    lore:
+      - ''
+      - '&7Текила аньехо'
+      - '&7из агавы пустыни.'
+      - ''
+      - '&7Крепость: &f20%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d180 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 180'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d180&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 180'
+      - '[console] brew give %player_name% Текила 10'
+      - '[message] &fВы купили &aТекилу &fза &d180 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 180'
+      - '[console] brew give %player_name% Текила 10'
+      - '[message] &fВы купили &aТекилу &fза &d180 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  gin:
+    material: POTION
+    slot: 24
+    potion_type: WATER
+    display_name: '&fДжин'
+    lore:
+      - ''
+      - '&7Олд Том Джин'
+      - '&7с можжевельником.'
+      - ''
+      - '&7Крепость: &f20%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d170 осколков'
+      - ''
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 170'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d170&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 170'
+      - '[console] brew give %player_name% Джин 10'
+      - '[message] &fВы купили &aДжин &fза &d170 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 170'
+      - '[console] brew give %player_name% Джин 10'
+      - '[message] &fВы купили &aДжин &fза &d170 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  # --- Ряд 3 ---
+
+  absinthe:
+    material: POTION
+    slot: 28
+    potion_type: WATER
+    display_name: '&fАбсент'
+    lore:
+      - ''
+      - '&7Крепчайший абсент'
+      - '&7из горьких трав.'
+      - ''
+      - '&7Крепость: &f42%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d350 осколков'
+      - ''
+      - '&cОсторожно: очень крепкий!'
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 350'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d350&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 350'
+      - '[console] brew give %player_name% Абсент 10'
+      - '[message] &fВы купили &aАбсент &fза &d350 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 350'
+      - '[console] brew give %player_name% Абсент 10'
+      - '[message] &fВы купили &aАбсент &fза &d350 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  gr_absinthe:
+    material: POTION
+    slot: 29
+    potion_type: WATER
+    display_name: '&fЗелёный абсент'
+    lore:
+      - ''
+      - '&7Ярко-зелёный абсент'
+      - '&7с ядовитым привкусом.'
+      - ''
+      - '&7Крепость: &f46%'
+      - '&7Качество: &a10 звёзд'
+      - ''
+      - '&7Цена: &d400 осколков'
+      - ''
+      - '&cОсторожно: ядовит!'
+      - '&aНажмите, чтобы купить'
+    click_requirement:
+      requirements:
+        balance:
+          type: javascript
+          expression: '%playerpoints_points% >= 400'
+          deny_commands:
+            - '[message] &cНедостаточно осколков! Нужно: &d400&c, у вас: &d%playerpoints_points%'
+            - '[sound] ENTITY_VILLAGER_NO'
+    left_click_commands:
+      - '[console] points take %player_name% 400'
+      - '[console] brew give %player_name% Зелёный абсент 10'
+      - '[message] &fВы купили &aЗелёный абсент &fза &d400 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+    right_click_commands:
+      - '[console] points take %player_name% 400'
+      - '[console] brew give %player_name% Зелёный абсент 10'
+      - '[message] &fВы купили &aЗелёный абсент &fза &d400 осколков'
+      - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  # ===== Кнопка закрытия =====
+  close:
+    material: BARRIER
+    slot: 45
+    display_name: '&cЗакрыть'
+    lore:
+      - ''
+      - '&7Нажмите, чтобы закрыть меню'
+      - ''
+    left_click_commands:
+      - '[close]'
+    right_click_commands:
+      - '[close]'
+
+  # ===== Баланс =====
+  balance:
+    material: SUNFLOWER
+    slot: 53
+    display_name: '&fВаш баланс'
+    lore:
+      - ''
+      - '&d%playerpoints_points% осколков'
+      - ''

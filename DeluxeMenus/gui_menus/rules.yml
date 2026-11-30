@@ -1,0 +1,160 @@
+menu_title: • Информация
+open_command:
+  - rules
+  - help
+  - erules
+  - erule
+  - rule
+  - ehelp
+  - helping
+  - osnovnoe
+  - osnova
+  - all
+  - operator
+  - lib
+  - firesworld
+  - fires
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  О проекте LavaMine:
+    slots:
+    - 4
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTA4ODljZTQ3NmQ2YTgxOTRhMjQ3OWM4Yjg1NjY0MzI0NjgxMmRhYTQzZjcwYTBlZTgwZjQ1YTIyNTNkNDQyIn19fQ==
+    display_name: '&x&1&C&A&7&6&9О &x&2&5&A&B&6&5проекте &x&3&5&B&3&5&FLavaMine'
+    lore:
+      - ''
+      - '&f Добро пожаловать на лучший'
+      - '&f сервер по анархии!'
+      - ''
+      - '&f Здесь вы найдёте всю нужную'
+      - '&f информацию для комфортной игры.'
+
+  Честная игра:
+    slots:
+    - 11
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMThjYzU4OTU4ZTViZTI3MzQ2M2FhNzUxZWFhZjA4YzMxYWE2ZDdhNDlmNDNmZDg4YzIzMjRjM2Q4OThlODhmIn19fQ==
+    display_name: '&x&1&F&A&8&6&8Честная игра'
+    lore:
+      - ''
+      - '&f Использование стороннего ПО'
+      - '&f строго наказывается баном.'
+      - ''
+      - '&fКак сообщить о нарушении:'
+      - '&7• &fУ нас отзывчивая администрация'
+      - '&7• &fЕсли заметили читера, пишите:'
+      - '&7• &#00F15E/report <ник> <причина>'
+
+  Быстрый старт:
+    slots:
+    - 13
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWZmYjlmM2FhMWQxYmU5NmNhY2U3OTU3NGU3MmZiMzFiNjQ2Y2I2YTJkMTkxMDFlYTEyN2Y5MjBlZmUwOTkifX19
+    display_name: '&x&2&5&A&B&6&5Быстрый старт'
+    lore:
+      - ''
+      - '&f С чего начать выживание'
+      - '&f на нашем сервере?'
+      - ''
+      - '&fИнструкция для новичков:'
+      - '&7• &fНапишите команду &#00F15E/kit'
+      - '&7  &fи заберите стартовый набор'
+      - ''
+      - '&7• &fНапишите команду &#00F15E/rtp'
+      - '&7  &fи найдите место для базы'
+      - ''
+      - '&fЖелаем приятной игры!'
+
+  Как заприватить базу:
+    slots:
+    - 15
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE2Y2M1NzU1Y2RkMjYwZjdiNGI1YzFhMWYxZjNiZDMxODUxZmMxZDk4Yjc0NDM3YjJmYjRiZDZlYjhkMiJ9fX0=
+    display_name: '&x&2&B&A&E&6&3Как заприватить базу'
+    lore:
+      - ''
+      - '&f Защита вашей территории'
+      - '&f от других игроков.'
+      - ''
+      - '&fИнструкция по приватам:'
+      - '&7• &fУзнайте всё на &#00F15E/warp privat'
+      - '&7• &fКупите или скрафтите блок привата'
+      - '&7• &fПоставьте его на землю — готово!'
+      - ''
+      - '&fДобавить друга в приват:'
+      - '&7• &#00F15E/ps add <ник>'
+
+  Как сохранить дом:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE2Y2M1NzU1Y2RkMjYwZjdiNGI1YzFhMWYxZjNiZDMxODUxZmMxZDk4Yjc0NDM3YjJmYjRiZDZlYjhkMiJ9fX0=
+    display_name: '&x&3&2&B&2&6&0Как сохранить дом'
+    lore:
+      - ''
+      - '&f Телепортация домой в'
+      - '&f любой момент игры.'
+      - ''
+      - '&f Встаньте в безопасное место'
+      - '&f и используйте команды:'
+      - ''
+      - '&fКоманды домов:'
+      - '&7• &#00F15E/sethome <название> &f- создать дом'
+      - '&7• &#00F15E/home <название> &f- телепорт к дому'
+      - '&7• &#00F15E/delhome <название> &f- удалить дом'
+
+  Основные команды:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE2Y2M1NzU1Y2RkMjYwZjdiNGI1YzFhMWYxZjNiZDMxODUxZmMxZDk4Yjc0NDM3YjJmYjRiZDZlYjhkMiJ9fX0=
+    display_name: '&x&3&6&B&4&5&EОсновные команды'
+    lore:
+      - ''
+      - '&f Справочник по основным'
+      - '&f командам сервера.'
+      - ''
+      - '&fКоманды:'
+      - '&7• &#00F15E/pay <ник> <сумма> &f- перевод денег'
+      - '&7• &#00F15E/warp <название> &f- телепортация'
+      - '&7• &#00F15E/code <код> &f- ввести промокод'
+      - '&7• &#00F15E/buyer &f- вызвать скупщика'
+      - '&7• &#00F15E/donate &f- купить привилегию'
+      - '&7• &#00F15E/battlepass &f- боевой пропуск'
+      - '&7• &#00F15E/quests &f- ваши задания'
+      - '&7• &#00F15E/free &f- бесплатные кейсы'
+      - '&7• &#00F15E/kit start &f- набор новичка'
+      - '&7• &#00F15E/msg <ник> <текст> &f- личное сообщение'
+
+  Полезная информация:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE2Y2M1NzU1Y2RkMjYwZjdiNGI1YzFhMWYxZjNiZDMxODUxZmMxZDk4Yjc0NDM3YjJmYjRiZDZlYjhkMiJ9fX0=
+    display_name: '&x&3&B&B&6&5&CПолезная информация'
+    lore:
+      - ''
+      - '&f Дополнительные советы для'
+      - '&f комфортной игры на сервере.'
+      - ''
+      - '&fПолезные ссылки:'
+      - '&7• &fСайт: &#00F15Elavamineanarchy.easydonate.ru'
+      - '&7• &fДискорд: &#00F15E/discord'
+      - ''
+      - '&fСоветы:'
+      - '&7• &fИспользуйте &#00F15E/backpacks &fдля хранения'
+      - '&7• &fОткрывайте &#00F15E/menu &fдля быстрого доступа'
+      - '&7• &fИграйте больше — получайте награды!'
+
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'

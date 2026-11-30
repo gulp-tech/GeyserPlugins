@@ -1,0 +1,128 @@
+menu_title: • Титул-меню
+open_command: titul
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Мемы 2021 года:
+    slots:
+      - 10
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc5YTVjOTVlZTE3YWJmZWY0NWM4ZGMyMjQxODk5NjQ5NDRkNTYwZjE5YTQ0ZjE5ZjhhNDZhZWYzZmVlNDc1NiJ9fX0=
+    display_name: '&x&1&C&A&7&6&9М&x&2&3&A&A&6&6е&x&2&B&A&E&6&3м&x&3&3&B&2&6&0ы &x&3&B&B&6&5&C2021 года'
+    lore:
+      - ''
+      - '&f Классические мемные титулы'
+      - '&f из 2021 года.'
+      - ''
+      - '&7• &fПора преукрасить себя'
+      - '&7• &fи вспомнить старые годы!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] 2021_titles'
+
+  Вайбовые титулы:
+    slots:
+      - 12
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWM3OTBlMzcxMWE4Mjc4MWVmZThlZDU3OGFmYjE3NDM1NGEzMmE0Y2JlYTgzZDBiOWVlMWNlZjFhMTFjNDY3YyJ9fX0=
+    display_name: '&x&2&0&A&9&6&7В&x&2&5&A&B&6&5а&x&2&9&A&D&6&3й&x&2&E&B&0&6&2б&x&3&2&B&2&6&0о&x&3&6&B&4&5&Eв&x&3&B&B&6&5&Cы&x&3&F&B&8&5&Bе &x&4&3&B&A&5&Aтитулы'
+    lore:
+      - ''
+      - '&f Стильные и красивые титулы'
+      - '&f с уникальными градиентами.'
+      - ''
+      - '&7• &fПокажитесь в полной красе!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_1'
+
+  Герои фильмов:
+    slots:
+      - 13
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ==
+    display_name: '&x&2&5&A&B&6&5Г&x&2&B&A&E&6&3е&x&3&0&B&1&6&2р&x&3&6&B&4&5&Eо&x&3&B&B&6&5&Cи &x&4&3&B&A&5&Aфильмов'
+    lore:
+      - ''
+      - '&f Титулы с именами культовых'
+      - '&f героев фильмов и мультфильмов.'
+      - ''
+      - '&7• &fПокажитесь в полной красе!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_films'
+
+  Марвел:
+    slots:
+      - 14
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjUyY2E5NzgzNGUwMTQ1ODY5MWM5MDU0NDU3ODZkMTI2MmQ4NDM2NjNkNjEyOGYzYmMwYzUzMTliOGE2OWU0In19fQ==
+    display_name: '&x&2&9&A&D&6&3М&x&3&0&B&1&6&2а&x&3&6&B&4&5&Eр&x&3&B&B&6&5&Cв&x&4&3&B&A&5&Aел'
+    lore:
+      - ''
+      - '&f Титулы по вселенной Marvel:'
+      - '&f супергерои, злодеи и легенды.'
+      - ''
+      - '&7• &fПокажитесь в полной красе!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_marvel'
+
+  Мемы 2026 года:
+    slots:
+      - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MzIyZjgzMWUzYzE2OGNmYmQzZTI4ZmU5MjUxNDRiMjYxZTc5ZWIzOWM3NzEzNDlmYWM1NWE4MTI2NDczIn19fQ==
+    display_name: '&x&2&E&B&0&6&2М&x&3&5&B&3&5&Fе&x&3&B&B&6&5&Cм&x&4&3&B&A&5&Aы 2026 года'
+    lore:
+      - ''
+      - '&f Новая коллекция мемных'
+      - '&f титулов 2026 года.'
+      - ''
+      - '&7• &fЧеремша, Пантера, 67'
+      - '&7• &fМелстрой и другие!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] 2026_titles'
+
+  Мемы 2024 года:
+    slots:
+      - 16
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU4MzMyYTVhMDI0ZjU4MDM3YTdmMmM4OWZlNmVkMWUzMDhkNWE0NjE0MDIxMzVlYzk4YTQ4MDU0NWUwNzc0In19fQ==
+    display_name: '&x&2&E&B&0&6&2М&x&3&5&B&3&5&Fе&x&3&B&B&6&5&Cм&x&4&3&B&A&5&Aы 2024 года'
+    lore:
+      - ''
+      - '&f Свежие мемные титулы'
+      - '&f из 2024 года.'
+      - ''
+      - '&7• &fАктуальные тренды'
+      - '&7• &fТолько лучшие мемы!'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] titul_2025'
+
+  Назад /customize_menu:
+    slots:
+      - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/customize_menu'
+    lore:
+      - ''
+      - '&f Вернуться в меню'
+      - '&f кастомизации сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] customize_menu'
