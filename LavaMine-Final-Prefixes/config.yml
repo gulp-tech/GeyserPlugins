@@ -1,0 +1,236 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      display-condition: '%world%!=hub'
+      header:
+      - '&#7CFC00━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+      - '&#D97A11&lʟ&#D97D16&lᴀ&#D9811A&lᴠ&#D9841F&lᴀ&#D98723&lᴍ&#D98A28&lɪ&#D98E2C&lɴ&#D99131&lᴇ'
+      - ''
+      - '&fлᴇтʜий &#7CFC00ʙᴀйб &fужᴇ ᴄ ʜᴀᴍи!'
+      - '&f'
+      - 'ᴏʜлᴀйʜ: &#7CFC00%online% &8| &fᴘᴇжиᴍ: &#7CFC00ᴀɴᴀʀʜʏ'
+      - '&f'
+      - '&#7CFC00↙ &fʜᴀши ᴄигᴍы &#7CFC00↘'
+      footer:
+      - ''
+      - '&fʜᴀши ᴄᴏц.ᴄᴇти:'
+      - '&fдиᴄᴋᴏᴘд: &#73E792ᴅɪꜱᴄᴏʀᴅ.ɢɢ/ʟᴀᴠᴀᴍɪɴᴇᴀɴᴀʀʜʏ'
+      - '&fтᴇлᴇгᴘᴀᴍ: &#73E792ᴛ.ᴍᴇ/ʟᴀᴠᴀᴍɪɴᴇanarchy'
+      - '&fʙᴋᴏʜтᴀᴋтᴇ: &#73E792ᴠᴋ.ᴍᴇ/ʟᴀᴠᴀᴍɪɴᴇᴀɴᴀʀʜʏ'
+      - ''
+      - '&#99ff90━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=hub'
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  invisible-nametags: false
+  sorting-types:
+  - PLACEHOLDER_HIGH_TO_LOW:%luckperms_highest_group_weight%
+  - PLACEHOLDER_A_TO_Z:%player%
+  case-sensitive-sorting: false
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=hub'
+playerlist-objective:
+  enabled: true
+  value: '%ping%'
+  fancy-value: ''
+  disable-condition: '%world%=hub'
+  title: TAB
+  render-type: INTEGER
+belowname-objective:
+  enabled: false
+  disable-condition: '%world%=hub'
+  fancy-value-default: NPC
+  fancy-value: '&c%health%'
+  value: '%health%'
+  title: '&cHealth'
+  view-distance: 10
+prevent-spectator-effect:
+  enabled: false
+bossbar:
+  enabled: false
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  disable-condition: '%world%=hub'
+  scoreboards:
+    survival:
+      title: '&#D97A11&lʟ&#D97D16&lᴀ&#D9811A&lᴠ&#D9841F&lᴀ&#D98723&lᴍ&#D98A28&lɪ&#D98E2C&lɴ&#D99131&lᴇ'
+      lines:
+      - ''
+      - '&#6CA796┠ &fʜиᴋ: &#73E792%player_name%'
+      - '&#6CA796┠ &fᴘᴀʜг: %condition:lavamine_prefix%'
+      - ''
+      - '&#6CA796┠ &fубийᴄтʙ: &#73E792%statistic_player_kills% &f'
+      - '&#6CA796┠ &fᴄᴍᴇᴘтᴇй: &#73E792%statistic_deaths% &f'
+      - '&#6CA796┠ &fᴍᴏʜᴇт: &#73E792%vault_eco_balance_fixed% &e'
+      - '&#6CA796┠ &fᴏᴄᴋᴏлᴏʙ: &#73E792%playerpoints_points_formatted%&b'
+      - ''
+      - '&#6CA796&o# &fпиʜг: &#73E792%ping%ms'
+layout:
+  enabled: false
+ping-spoof:
+  enabled: false
+  value: 0
+placeholders:
+  date-format: dd.MM.yyyy
+  time-format: HH:mm:ss
+  time-offset: 0
+  register-tab-expansion: true
+  locale: en-US
+placeholder-output-replacements:
+  # Названия показаны только для первичной группы LuckPerms.
+  # Не меняют настоящие префиксы, права и веса групп.
+  '%luckperms_primary_group_name%':
+    'owner': 'owner'
+    'zam.owner': 'Зам.Овнера'
+    'gl.admin': 'gl.admin'
+    'developer': 'Тех.Администратор'
+    'admin': 'admin'
+    'curator.sostava': 'Куратор Состава'
+    'curator.media': 'Куратор Медиа'
+    'ct.moderator': 'ct.moderator'
+    'media-special': 'media-special'
+    'moderator': 'moderator'
+    'helper': 'helper'
+    'builder': 'builder'
+    'ml.helper': 'ml.helper'
+    'ghost': 'ghost'
+    'tt': 'tt'
+    'yt': 'yt'
+    'rocket': 'rocket'
+    'magister': 'magister'
+    'moon': 'moon'
+    'neo': 'neo'
+    'paladin': 'paladin'
+    'guardian': 'guardian'
+    'meteor': 'meteor'
+    'star': 'star'
+    'default': 'Игрок'
+  '%essentials_vanished%':
+    'yes': '&7| Vanished'
+    'no': ''
+conditions:
+  lavamine_prefix:
+    conditions:
+    - '%vault_prefix%='
+    'true': ''
+    'false': '%vault_prefix%'
+  nick:
+    conditions:
+    - '%player%=%essentials_nickname%'
+    true: '%player%'
+    false: ~%essentials_nickname%
+  check_voice:
+    conditions:
+    - '%voicechat_disabled%=disabled'
+    true: '&e●'
+    false: '%condition:voicechat_installed%'
+  voicechat_installed:
+    conditions:
+    - '%voicechat_installed%=true'
+    true: '&a●'
+    false: '%condition:voicechat_not_installed%'
+  voicechat_not_installed:
+    conditions:
+    - '%voicechat_not_installed%=false'
+    true: '&c●'
+    false: '&c●'
+assign-groups-by-permissions: false
+primary-group-finding-list:
+- owner
+- zam.owner
+- gl.admin
+- developer
+- admin
+- curator.sostava
+- curator.media
+- ct.moderator
+- media-special
+- moderator
+- helper
+- builder
+- ml.helper
+- ghost
+- tt
+- yt
+- rocket
+- magister
+- moon
+- neo
+- paladin
+- guardian
+- meteor
+- star
+- default
+permission-refresh-interval: 1000
+debug: false
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: password
+  useSSL: true
+per-world-playerlist:
+  enabled: false
+  allow-bypass-permission: false
+  ignore-effect-in-worlds:
+  - ignoredworld
+  - build
+  shared-playerlist-world-groups:
+    lobby:
+    - lobby1
+    - lobby2
+    minigames:
+    - paintball
+    - bedwars
+global-playerlist:
+  enabled: false
+  display-others-as-spectators: false
+  display-vanished-players-as-spectators: true
+  isolate-unlisted-servers: false
+  spy-servers:
+  - spyserver1
+  - spyserver2
+  server-groups:
+    lobbies:
+    - lobby1
+    - lobby2
+    group2:
+    - server1
+    - server2
+  update-latency: false
+use-bukkit-permissions-manager: false
+use-online-uuid-in-tablist: true
+compensate-for-packetevents-bug: false
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+  '%server_uptime%': 1000
+  '%server_tps_1_colored%': 1000
+  '%server_unique_joins%': 5000
+  '%player_health%': 200
+  '%player_ping%': 1000
+  '%vault_prefix%': 1000
+  '%luckperms_primary_group_name%': 1000
+  '%rel_factionsuuid_relation_color%': 1000
+  '%voicechat_installed%': 2000
+  '%voicechat_not_installed%': 2000
+  '%voicechat_disabled%': 2000
+config-version: 7
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+proxy-support:
+  channel-name-suffix: custom
+  enabled: true
+  type: PLUGIN
+  plugin:
+    name: RedisBungee
