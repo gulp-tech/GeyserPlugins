@@ -1,0 +1,21 @@
+# Только секция scoreboard; перенесите в свой config.yml, не заменяя весь файл.
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    voidpe:
+      title: "&#00BFFF&lV&#0099FF&lO&#0073FF&lI&#004DFF&lD&#3399FF&lP&#66CCFF&lE"
+      lines:
+        - "||"
+        - "&b┠ &fНИК: &a%player_name%||"
+        - "&b┠ &fРАНГ: &f%luckperms-prefix%||"
+        - "||"
+        - "&b┠ &fУБИЙСТВ: &a%statistic_player_kills%||"
+        - "&b┠ &fСМЕРТЕЙ: &a%statistic_deaths%||"
+        - "&b┠ &fМОНЕТ: &a%vault_eco_balance_fixed%||"
+        - "&b┠ &fОСКОЛКОВ: &a%playerpoints_points_formatted%||"
+        - "||"
+        - "&b# &fПИНГ: &a%ping%ms||"
