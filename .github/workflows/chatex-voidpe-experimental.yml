@@ -1,0 +1,64 @@
+name: ChatEx VoidPE experimental build
+on:
+  push:
+    branches: [arena/41da8305-geyserplugins]
+    paths:
+      - 'ChatEx-VoidPE/src/**'
+      - 'ChatEx-VoidPE/pom.xml'
+      - '.github/workflows/chatex-voidpe-experimental.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: ChatEx-VoidPE/pom.xml
+      - name: Build and run unit tests
+        working-directory: ChatEx-VoidPE
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! mvn -B -ntp -Dcheckstyle.skip package > "$RUNNER_TEMP/chatex-maven.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/chatex-maven.log" | while IFS= read -r line; do printf '::error::%s\n' "$line"; done
+            exit 1
+          fi
+          test -f target/ChatEx.jar
+          unzip -p target/ChatEx.jar plugin.yml > "$RUNNER_TEMP/chatex-plugin.yml"
+          grep -q 'version: 3.3.0-voidpe-experimental1' "$RUNNER_TEMP/chatex-plugin.yml"
+          unzip -Z1 target/ChatEx.jar > "$RUNNER_TEMP/chatex-entries.txt"
+          grep -q '^de/jeter/chatex/utils/VoidPEChatBadges.class$' "$RUNNER_TEMP/chatex-entries.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChatEx-VoidPE-experimental
+          path: ChatEx-VoidPE/target/ChatEx.jar
+          if-no-files-found: error
+      - name: Publish generated JAR to this branch if unchanged
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+          START_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$BRANCH" = 'arena/41da8305-geyserplugins'
+          git fetch origin "$BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$START_SHA" ] || [ "$(git rev-parse HEAD)" != "$START_SHA" ]; then
+            echo 'Branch changed during build; keeping artifact only.'
+            exit 0
+          fi
+          mkdir -p ChatEx-VoidPE/artifacts
+          cp ChatEx-VoidPE/target/ChatEx.jar ChatEx-VoidPE/artifacts/ChatEx-VoidPE-3.3.0-experimental.jar
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f ChatEx-VoidPE/artifacts/ChatEx-VoidPE-3.3.0-experimental.jar
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Add experimental ChatEx VoidPE build'
+          git push origin HEAD:refs/heads/arena/41da8305-geyserplugins
