@@ -1,0 +1,5 @@
+# Rank spacing trial 1.0.57 — NOT client tested
+
+Based on 1.0.56 screenshot: PALADIN looked close; PLAYER had a noticeably larger gap, YT had a gap comparable to its narrower badge. As a hypothesis, reduce PLAYER's near-transparent glyph bounds from 12 to 1 pixels, and shrink TT/YT font tiles horizontally from 48 to 38 while preserving their height. This modifies glyph textures (the low-resolution font glyphs used outside sprite overlays) and may affect TAB, text, glyph advance and visual sharpness. Full-resolution UI sprites, other font glyphs, UI layout and PALADIN are byte-identical. The 1-pixel nearly transparent PLAYER tile may be discarded by Bedrock, change spacing unpredictably, or overlap the name; alpha widths alone do not establish engine glyph metrics. Other groups and dynamic clan-width positioning remain uncorrected. Test all contexts; keep v1.0.56 for rollback and don't stack packs with the same UUID. Config and LP commands unchanged.
+
+Build and test with Pillow: `python3 build.py 1.0.56.mcpack output.mcpack` then `python3 test_pack.py 1.0.56.mcpack output.mcpack`. Tests check files only, not runtime.
