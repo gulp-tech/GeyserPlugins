@@ -1,0 +1,10 @@
+# Inline boundary sprite trial 1.0.48 (UNVERIFIED)
+
+Experimental attempt at the user's precise sprite after the clan. This is **not a confirmed working pack**; previous versions 1.0.41–1.0.46 failed in the real client. Based on 1.0.45, it keeps the original 24 UI image files, scoreboard, fonts and all unrelated resources byte-for-byte; it changes only manifest and the two chat UI files.
+
+The paired full ChatEx config places U+E400 immediately before `%prefix` in both local and global messages. A literal single marker replaces the earlier complicated 24-way dynamic marker construction; the ruler scans the first 96 UTF-8 bytes to infer the marker position. This is only a candidate: the HUD still relies on the collection binding, history on a parent view binding. Rank images still rely on ruler scope and alpha/layout; byte slicing, numeric binding, update order, font metrics, wrapping and screen-specific behavior have NOT been confirmed on Bedrock 26.65. Badge is suppressed when the marker isn't found within the first 96 UTF-8 bytes; multiple private-use glyphs can confuse detection. Ninety-six expressions per message may affect mobile performance. Players without prefixes can have extra spaces. Java and players without the pack can see an unsupported U+E400 glyph plus rank glyph; do not use with Java until an edition-aware strategy is verified.
+
+Only test on a private server with backups of pack and ChatEx config. Replace the previous pack rather than stack identical UUIDs; use the paired config; `voidpe-bedrock-badges` remains false. Restart server/client. Test HUD and open chat, multiple clan widths, local/global, no-prefix players, wrapping and lag. Remove if it breaks; restore both previous pack and config. Third-party byte-position algorithm simulations and archive checks only, not a Minecraft renderer.
+
+Build: `python3 build.py 1.0.45.mcpack out.mcpack old-config.yml out-config.yml`.
+Check: `python3 test_pack.py 1.0.45.mcpack out.mcpack old-config.yml out-config.yml`.
