@@ -1,0 +1,9 @@
+# Inline horizontal-stack position trial 1.0.49 — UNVERIFIED
+
+The user's 1.0.48 screenshot shows the image at the far right in open chat. The root cause is not confirmed. This experiment changes only chat UI and manifest from 1.0.48: the text-measuring ruler and each rank image become siblings in a horizontal stack rather than placing all images inside the label. This aims to keep the rank pictures from affecting the label width. Raw text is bound on the new stack; the ruler reads it from the row and sprite siblings read the ruler. It still depends on the marker and byte-prefix calculation from 1.0.48.
+
+**All textures, font atlases, scoreboard and other assets are byte-for-byte unchanged**, including the original 24 high-resolution PNGs. The corresponding 1.0.48 ChatEx config is unchanged and required. Full YAML: `VoidPE-Chat-Exact-Trial/config.yml`.
+
+Not tested in Minecraft: alpha, natural label sizing, scope resolution, horizontal-stack behavior, animation, wrapping, HUD/open-chat differences and performance remain unverified. It may still place the badge incorrectly, remove it, or overlap text. The screenshot is only evidence of the 1.0.48 open-chat result, not of the HUD. Marker U+E400 in the config can appear as a square on Java or clients without the pack. Prefix boundaries beyond 96 UTF-8 bytes and messages containing rank glyphs remain problematic; no-prefix players may have extra spaces. Test only with backups on a private server; replace pack (do not stack same UUID), keep the 1.0.48 config, restart, and test both HUD and open chat with different clans and default. Restore both prior config and pack if necessary.
+
+Build `python3 build.py 1.0.48.mcpack result.mcpack`, verify `python3 test_pack.py 1.0.48.mcpack result.mcpack`. Structural tests compare all 24 image contents and all unaffected archive entries; they do not render Minecraft UI.
