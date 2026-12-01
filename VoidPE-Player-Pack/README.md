@@ -1,0 +1,9 @@
+# VoidPE Player & Rank Badges — 1.0.54 test
+
+Based on 1.0.53; **not tested in a Bedrock client**. Adds PLAYER for default with U+E319 and replaces PALADIN with the user's selected image; TT/YT image controls are narrowed from 42 to 32 (height unchanged), while source textures are unchanged. The PLAYER/PALADIN images are cropped, transparency processed and resized versions of the selected generation. Other images and unrelated assets are retained. Glyph atlas tiles U+E315 and U+E319 are updated; tiny glyphs may look different from UI sprites.
+
+Install by replacing the old pack (same UUID), restart Geyser/server and reconnect client. Keep ChatEx 1.0.48 config unchanged. `commands-console.txt` sets the default group prefix: back up LuckPerms with `lp export` first, because `setprefix` replaces existing permanent prefixes in the same context. Other groups, weights, temporary/user/context prefixes can override this. Existing rank prefixes should already be installed; if not, see `LavaMine-Final-Prefixes/commands-console.txt` at commit 2645371a5aa587bfa17519feaefa4b3e1b3994ef, with the same backup warning. `parent set` replaces user's groups and their permissions, so restore OWNER after testing.
+
+HUD bindings are inherited unchanged from unverified 1.0.53; a correct OWNER in open chat was observed on 1.0.51, not yet this pack. System messages might still cause incorrect sprites or missing HUD badges. Badges are still at a fixed x offset, not responsive to variable clan lengths; potential overlaps/wrap issues. U+E400 and rank private-use glyphs can appear as boxes on Java/no-pack clients. Keep a backup and test in a private server.
+
+Build with Pillow: `python3 build.py 1.0.53.mcpack out.mcpack`; verify `python3 test_pack.py 1.0.53.mcpack out.mcpack`. Checks are structural and cannot validate client layout or rendering.

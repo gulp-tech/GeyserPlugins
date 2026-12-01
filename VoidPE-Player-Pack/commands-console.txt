@@ -1,0 +1,13 @@
+# LuckPerms console commands. Run backup first, then only the command you need.
+# Set PLAYER prefix on default (overwrites permanent default prefixes in this context):
+lp group default meta setprefix 10 &f&r{SPACE}
+
+# Switch MUSD38 to one group at a time. parent set replaces existing parents!
+lp user MUSD38 parent set default
+lp user MUSD38 parent set paladin
+lp user MUSD38 parent set tt
+lp user MUSD38 parent set yt
+lp user MUSD38 parent set owner
+
+# Debug effective prefix (run in-game with a slash if PlaceholderAPI command is available):
+papi parse MUSD38 %vault_prefix%
