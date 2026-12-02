@@ -1,0 +1,631 @@
+# ========================================
+#              LMEnchanted
+#              config.yml
+# ========================================
+
+
+# ========================================
+#       КАСТОМНЫЕ ЗАЧАРОВАНИЯ
+# ========================================
+
+enchantments:
+
+  drill:
+    enabled: true
+    enchant-table-drop: true
+
+  auto-smelt:
+    enabled: true
+    enchant-table-drop: true
+
+  lumberjack:
+    enabled: true
+    enchant-table-drop: true
+
+    max-logs:
+      1: 20
+      2: 35
+      3: 50
+
+  veinminer:
+    enabled: true
+    enchant-table-drop: true
+
+    max-blocks:
+      1: 20
+      2: 30
+
+  lucky:
+    enabled: true
+    enchant-table-drop: true
+
+    chance-per-level:
+      1: 10
+      2: 20
+      3: 30
+
+    duration: 100
+
+  magnet:
+    enabled: true
+    enchant-table-drop: true
+
+  critical:
+    enabled: true
+    enchant-table-drop: true
+
+    chance-per-level: 15
+
+    damage-multiplier:
+      1: 1.5
+      2: 1.75
+      3: 2.0
+
+  ice-aspect:
+    enabled: true
+    enchant-table-drop: true
+
+    chance: 35
+
+    duration:
+      1: 60
+      2: 80
+
+  nausea:
+    enabled: true
+    enchant-table-drop: true
+
+    poison-chance: 30
+    wither-chance: 10
+
+  smash:
+    enabled: true
+    enchant-table-drop: true
+
+    damage-per-block:
+      1: 1.0
+      2: 1.5
+      3: 2.0
+
+    max-extra-damage:
+      1: 12.0
+      2: 16.0
+      3: 20.0
+
+  stun:
+    enabled: true
+    enchant-table-drop: true
+
+    chance:
+      1: 30
+      2: 40
+      3: 50
+
+    slow-duration:
+      1: 60
+      2: 80
+      3: 100
+
+
+# ========================================
+#       СОМНИТЕЛЬНЫЕ ЗАЧАРОВАНИЯ
+# ========================================
+
+suspicious-enchants:
+
+  enabled: true
+
+  max-level: 7
+
+  # ======================================
+  # ШАНСЫ КОВКИ
+  #
+  # I + I       -> II   50%
+  # II + II     -> III  45%
+  # III + III   -> IV   40%
+  # IV + IV     -> V    35%
+  # V + V       -> VI   25%
+  # VI + VI     -> VII  10%
+  #
+  # VII является максимальным.
+  # ======================================
+
+  success-chance:
+    1: 50
+    2: 45
+    3: 40
+    4: 35
+    5: 25
+    6: 10
+    7: 5
+
+  # ======================================
+  # ЯДРО
+  # ======================================
+
+  core-bonus: 1
+
+  max-success-chance: 100
+
+  core:
+
+    name: "&#DB3F3FЯ&#E5384Cд&#F03158р&#FA2A65о"
+
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI1NDdiOTJhODI0OTYyZjQ3YzY4NmY4MmU0YzMzMzZjODBmMTMxZmY5NTAyNWExNDM1NmNkYzM3MTE3OTc3NSJ9fX0="
+
+    lore:
+      - ""
+      - "&f Используется при ковке"
+      - "&f сомнительных зачарований."
+      - ""
+      - "&7• &fБонус за одно Ядро: &#00F15E+1%"
+      - ""
+      - "&#1CA769➥ &fИспользуйте в наковальне."
+
+
+  # ======================================
+  # ДОСТУПНЫЕ ЧАРЫ
+  # ======================================
+
+  enchants:
+
+    looting:
+      enabled: true
+      name: "Добыча"
+      vanilla-enchant: "looting"
+      max-level: 7
+
+    fortune:
+      enabled: true
+      name: "Удача"
+      vanilla-enchant: "fortune"
+      max-level: 7
+
+    efficiency:
+      enabled: true
+      name: "Эффективность"
+      vanilla-enchant: "efficiency"
+      max-level: 7
+
+    sweeping:
+      enabled: true
+      name: "Разящий клинок"
+      vanilla-enchant: "sweeping_edge"
+      max-level: 7
+
+    sharpness:
+      enabled: true
+      name: "Острота"
+      vanilla-enchant: "sharpness"
+      max-level: 7
+
+
+  # ======================================
+  # ОПЫТ
+  # ======================================
+
+  exp-cost:
+
+    combine:
+
+      # I + I -> II
+      1: 5
+
+      # II + II -> III
+      2: 8
+
+      # III + III -> IV
+      3: 12
+
+      # IV + IV -> V
+      4: 18
+
+      # V + V -> VI
+      5: 25
+
+      # VI + VI -> VII
+      6: 35
+
+    apply:
+
+      1: 5
+      2: 8
+      3: 12
+      4: 18
+      5: 25
+      6: 35
+      7: 50
+
+
+  # ======================================
+  # ОФОРМЛЕНИЕ КНИГ
+  # ======================================
+
+  book:
+
+    name: "&#1CA769{enchant} &f{level}"
+
+    lore:
+      - ""
+      - "&f Сомнительное зачарование"
+      - ""
+      - "&7• &fЗачарование: &#1CA769{enchant}"
+      - "&7• &fУровень: &#00F15E{level}"
+      - "&7• &fМаксимальный: &#00F15EVII"
+      - ""
+      - "&#1CA769➥ &fИспользуйте в наковальне."
+
+
+# ========================================
+#        BEDROCK КУЗНИЦА
+# ========================================
+
+suspicious-forge:
+
+  enabled: true
+
+  title: "• Кузница чар"
+
+  size: 27
+
+  slots:
+
+    first-book: 10
+
+    second-book: 12
+
+    core: 14
+
+    result: 16
+
+  filler:
+
+    material: BLUE_STAINED_GLASS_PANE
+
+    name: " "
+
+  first-book-hint:
+
+    material: BOOK
+
+    name: "&#1CA769Первый предмет"
+
+    lore:
+      - ""
+      - "&f Поместите сюда предмет"
+      - "&f или сомнительную книгу."
+
+  second-book-hint:
+
+    material: ENCHANTED_BOOK
+
+    name: "&#1CA769Вторая книга"
+
+    lore:
+      - ""
+      - "&f Поместите сюда"
+      - "&f сомнительную книгу."
+
+  core-hint:
+
+    material: PLAYER_HEAD
+
+    name: "&#DB3F3FЯ&#E5384Cд&#F03158р&#FA2A65о"
+
+    lore:
+      - ""
+      - "&f Повышает шанс"
+      - "&f успешной ковки."
+      - ""
+      - "&7• &fОдно Ядро: &#00F15E+1%"
+
+  result-waiting:
+
+    material: GRAY_DYE
+
+    name: "&7Результат"
+
+    lore:
+      - ""
+      - "&f Поместите необходимые"
+      - "&f предметы в слоты."
+
+  result-ready:
+
+    material: LIME_DYE
+
+    name: "&#1CA769Ковать"
+
+    lore:
+      - ""
+      - "&7• &fТекущий уровень: &#00F15E{level}"
+      - "&7• &fНовый уровень: &#00F15E{next_level}"
+      - ""
+      - "&7• &fБазовый шанс: &#00F15E{base_chance}%"
+      - "&7• &fИспользуется Ядер: &#00F15E{cores}"
+      - "&7• &fИтоговый шанс: &#00F15E{chance}%"
+      - ""
+      - "&7• &fСтоимость: &#00F15E{cost} уровней"
+      - ""
+      - "&#1CA769➥ &fНажмите, чтобы ковать."
+
+  result-max:
+
+    material: BARRIER
+
+    name: "&#DB3F3FМаксимальный уровень"
+
+    lore:
+      - ""
+      - "&f Уровень VII является"
+      - "&f максимальным."
+
+
+# ========================================
+#         ВАНИЛЬНАЯ НАКОВАЛЬНЯ
+# ========================================
+
+anvil:
+
+  # Protection IV + Protection IV
+  # -> Protection V
+  protection-five-cost: 10
+
+
+# ========================================
+#              ТОП-КИРКА
+# ========================================
+
+top-pickaxe:
+
+  enabled: true
+
+  name: "&#1CA769Топ-кирка"
+
+  lore:
+    - ""
+    - "&f Лучшая кирка для"
+    - "&f добычи ресурсов."
+    - ""
+    - "&#1CA769• &fУникальный инструмент"
+
+  vanilla-enchants:
+
+    efficiency: 7
+
+    unbreaking: 4
+
+    mending: 1
+
+    fortune: 5
+
+  custom-enchants:
+
+    - "drill:2"
+
+    - "auto-smelt:2"
+
+    - "veinminer:2"
+
+    - "lucky:3"
+
+    - "magnet:1"
+
+
+# ========================================
+#         ЧАРОДЕЙСКИЙ СТОЛ
+# ========================================
+
+enchanting-table:
+
+  enabled: true
+
+  # Максимальный общий шанс получить
+  # кастомное зачарование.
+  chance: 25
+
+  min-level: 15
+
+  show-message: true
+
+  double:
+
+    enabled: true
+
+    chance: 8
+
+  # ======================================
+  # ВЕСА
+  #
+  # Чем выше значение, тем чаще
+  # выбирается конкретный чар.
+  # ======================================
+
+  weights:
+
+    lucky: 25
+
+    drill: 20
+
+    lumberjack: 18
+
+    veinminer: 14
+
+    auto-smelt: 12
+
+    critical: 10
+
+    ice-aspect: 8
+
+    nausea: 7
+
+    smash: 5
+
+    magnet: 4
+
+    stun: 3
+
+  incompatibilities: {}
+
+
+# ========================================
+#                 ТОЧИЛО
+# ========================================
+
+grindstone-disenchant:
+
+  enabled: true
+
+  gui:
+
+    title: "• Снятие зачарований"
+
+    size: 54
+
+    input-slot: 22
+
+    filler:
+
+      material: BLACK_STAINED_GLASS_PANE
+
+      name: " "
+
+    free-slots:
+
+      - 22
+
+    enchant-slots:
+
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+
+    input-hint:
+
+      material: ITEM_FRAME
+
+      name: "&#1CA769Положите предмет"
+
+      lore:
+        - ""
+        - "&f Положите зачарованный предмет"
+        - "&f в этот слот."
+        - ""
+        - "&f Затем выберите зачарование"
+        - "&f для его удаления."
+
+    book:
+
+      name: "&#1CA769{enchant}"
+
+      lore:
+        - ""
+        - "&7ID: &f{id}"
+        - ""
+        - "{selected}"
+        - ""
+        - "&#1CA769➥ &fНажмите, чтобы выбрать."
+
+    buttons:
+
+      remove-all:
+
+        slot: 47
+
+        material: REDSTONE_BLOCK
+
+        name: "&#DB3F3FСнять все зачарования"
+
+        lore:
+          - ""
+          - "&f Удаляет все зачарования"
+          - "&f с выбранного предмета."
+          - ""
+          - "&#DB3F3F➥ &fНажмите, чтобы снять."
+
+      remove-selected:
+
+        slot: 51
+
+        material: LIME_CONCRETE
+
+        name: "&#1CA769Снять выбранное"
+
+        lore:
+          - ""
+          - "&f Удаляет только выбранное"
+          - "&f зачарование с предмета."
+          - ""
+          - "&#1CA769➥ &fНажмите, чтобы снять."
+
+  xp:
+
+    enabled: true
+
+    per-enchant: 2
+
+    per-level: 1
+
+    max: 50
+
+
+# ========================================
+#               СООБЩЕНИЯ
+# ========================================
+
+messages:
+
+  prefix: "&#1CA769&lЗачарования &7• &f"
+
+  enchant-from-table:
+    "&#1CA769✦ &fПолучено зачарование: &#1CA769{enchant} &f{level}"
+
+  enchant-from-table-double:
+    "&#1CA769✦ &fПолучены зачарования: &#1CA769{enchant1} &f{level1} &7+ &#1CA769{enchant2} &f{level2}"
+
+  no-permission:
+    "&#DB3F3F✖ &fУ вас недостаточно прав."
+
+  player-not-found:
+    "&#DB3F3F✖ &fИгрок не найден."
+
+  no-item-in-hand:
+    "&#DB3F3F✖ &fВозьмите предмет в основную руку."
+
+  enchant-success:
+    "&#1CA769✔ &fПредмет успешно зачарован."
+
+  enchant-invalid:
+    "&#DB3F3F✖ &fНеизвестное зачарование: &#1CA769{enchant}"
+
+  enchant-invalid-level:
+    "&#DB3F3F✖ &fНеверный уровень. Максимальный: &#1CA769{max}"
+
+  give-success:
+    "&#1CA769✔ &fКнига выдана игроку &#1CA769{player}&f."
+
+  reload:
+    "&#1CA769✔ &fКонфигурация перезагружена."
+
+  book:
+
+    applied:
+      "&#1CA769✔ &fЗачарование &#1CA769{enchant} &fприменено."
+
+    cannot-apply:
+      "&#DB3F3F✖ &fЭто зачарование нельзя применить к данному предмету."
+
+    invalid-item:
+      "&#DB3F3F✖ &fПоложите предмет в левую руку."
