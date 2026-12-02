@@ -1,0 +1,968 @@
+# =========================================================
+# LMevent config.yml
+# =========================================================
+
+auto-start: true
+min-online: 1
+protection-radius: 25
+
+start-times:
+- 00:00
+- 01:00
+- 02:00
+- 03:00
+- 04:00
+- 05:00
+- 06:00
+- 07:00
+- 08:00
+- 09:00
+- '10:00'
+- '11:00'
+- '12:00'
+- '13:00'
+- '14:00'
+- '15:00'
+- '16:00'
+- '17:00'
+- '18:00'
+- '19:00'
+- '20:00'
+- '21:00'
+- '22:00'
+- '23:00'
+
+rubik-spawn:
+  world: world
+  x: -219
+  y: 36
+  z: 2
+
+# ---------------------------
+# Сообщения
+# ---------------------------
+messages:
+  command-block: '&f┠ &#E94C4CК&#E94B4Cо&#E94A4Cм&#E8494Dа&#E8484Dн&#E8474Dды &#E8454Eз&#E7444Eа&#E7434Eп&#E7424Eр&#E7414Fе&#E7404Fщ&#E63F4Fе&#E63E4Fн&#E63E50ы
+    &#E63C50р&#E53B50я&#E53A50д&#E53951о&#E53851м &#E53651с &#E43452ив&#E43352е&#E43252н&#E33153т&#E33053о&#E32F53м'
+  
+  # ── Кубик-Рубик ─────────────────────────────────────────
+  rubik-spawn:
+  - ''
+  - '&e┠ &#34D711К&#41CF10у&#4EC80Eб&#5BC00Dи&#68B90Bк&#75B10A-&#81A909Р&#8EA207у&#9B9A06б&#A89304и&#B58B03к
+    &fпоявился на карте.'
+  - '&e┠ &fРедкость: %loot%'
+  - '&e┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  rubik-end:
+  - ''
+  - '&e┠ &#34D711К&#41CF10у&#4EC80Eб&#5BC00Dи&#68B90Bк&#75B10A-&#81A909Р&#8EA207у&#9B9A06б&#A89304и&#B58B03к
+    &fзавершён.'
+  - ''
+  
+  # ── Мистический сундук ──────────────────────────────────
+  mistic-spawn:
+  - ''
+  - '&d┠ &#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+    &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &fпоявился на карте.'
+  - '&d┠ &fРедкость: %loot%'
+  - '&d┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  mistic-activate:
+  - ''
+  - '&d┠ &#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+    &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &fактивирован!'
+  - ''
+  
+  mistic-open:
+  - ''
+  - '&d┠ &#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+    &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &aоткрыт! &fСпешите!'
+  - '&d┠ &fКоординаты: &6%x% %y% %z%'
+  - ''
+  
+  mistic-end:
+  - ''
+  - '&d┠ &#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+    &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &fзавершён.'
+  - ''
+  
+  # ── Санстрайк ───────────────────────────────────────────
+  sunstrike-spawn:
+  - ''
+  - '&6┠ &#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+    &fпоявился на карте.'
+  - '&6┠ &fРедкость: %loot%'
+  - '&6┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  sunstrike-activate:
+  - ''
+  - '&6┠ &#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+    &fактивирован!'
+  - ''
+  
+  sunstrike-open:
+  - ''
+  - '&6┠ &#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+    &aоткрыт! &fСпешите!'
+  - '&6┠ &fКоординаты: &6%x% %y% %z%'
+  - ''
+  
+  sunstrike-end:
+  - ''
+  - '&6┠ &#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+    &fзавершён.'
+  - ''
+  
+  # ── Капсула времени ─────────────────────────────────────
+  capsule-spawn:
+  - ''
+  - '&b┠ &#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и
+    &fпоявилась на карте.'
+  - '&b┠ &fРедкость: %loot%'
+  - '&b┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  capsule-activate:
+  - ''
+  - '&b┠ &#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и
+    &fактивирована!'
+  - ''
+  
+  capsule-open:
+  - ''
+  - '&b┠ &#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и
+    &aоткрыта! &fСпешите!'
+  - '&b┠ &fКоординаты: &6%x% %y% %z%'
+  - ''
+  
+  capsule-end:
+  - ''
+  - '&b┠ &#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и
+    &fзавершена.'
+  - ''
+  
+  # ── Аномалия ────────────────────────────────────────────
+  anomaly-spawn:
+  - ''
+  - '&5┠ &#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+    &fпоявилась на карте.'
+  - '&5┠ &fРедкость: %loot%'
+  - '&5┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  anomaly-activate:
+  - ''
+  - '&5┠ &#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+    &fстабилизирована!'
+  - ''
+  
+  anomaly-open:
+  - ''
+  - '&5┠ &#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+    &aоткрыта! &fСпешите!'
+  - '&5┠ &fКоординаты: &6%x% %y% %z%'
+  - ''
+  
+  anomaly-end:
+  - ''
+  - '&5┠ &#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+    &fисчезла.'
+  - ''
+  
+  # ── Таинственный Шалкер ─────────────────────────────────
+  shulker-spawn:
+  - ''
+  - '&7┠ &#A2CADDТ&#A3CADDа&#A4C9DCи&#A6C9DCн&#A7C9DCс&#A8C9DBт&#A9C8DBв&#AAC8DBе&#ABC8DAн&#ADC8DAн&#AEC7DAы&#AFC7D9й
+    &#B1C6D9Ш&#B2C6D8а&#B4C6D8л&#B5C6D8к&#B6C5D7е&#B7C5D7р &fпоявился на карте.'
+  - '&7┠ &fРедкость: %loot%'
+  - '&7┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  shulker-end:
+  - ''
+  - '&7┠ &#A2CADDТ&#A3CADDа&#A4C9DCи&#A6C9DCн&#A7C9DCс&#A8C9DBт&#A9C8DBв&#AAC8DBе&#ABC8DAн&#ADC8DAн&#AEC7DAы&#AFC7D9й
+    &#B1C6D9Ш&#B2C6D8а&#B4C6D8л&#B5C6D8к&#B6C5D7е&#B7C5D7р &fуничтожен!'
+  - '&7┠ &fЛут был разбросан.'
+  - ''
+  
+  # ── Огненное Ядро ───────────────────────────────────────
+  firencore-spawn:
+  - ''
+  - '&c┠ &#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+    &#568B19Я&#578217д&#587A14р&#597212о &fпоявилось на карте.'
+  - '&c┠ &fРедкость: %loot%'
+  - '&c┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - ''
+  
+  firencore-activate:
+  - ''
+  - '&c┠ &#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+    &#568B19Я&#578217д&#587A14р&#597212о &fактивировано! Все алтари заряжены!'
+  - ''
+  
+  firencore-open:
+  - ''
+  - '&c┠ &#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+    &#568B19Я&#578217д&#587A14р&#597212о &aначало извержение! &fСпешите!'
+  - ''
+  
+  firencore-end:
+  - ''
+  - '&c┠ &#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+    &#568B19Я&#578217д&#587A14р&#597212о &fзавершено. Причина: &7%reason%'
+  - ''
+  
+  firencore-shard-given:
+  - '&c┠ &fХранитель Пламени передал вам &#E51852О&#E41B53с&#E31F54к&#E12255о&#E02557л&#DF2858о&#DE2C59к
+    &#DB325BП&#DA365Cл&#D9395Dа&#D83C5Fм&#D63F60е&#D54361н&#D44662и&f.'
+  
+  firencore-shard-cooldown:
+  - '&c┠ &fПодожди &6%time%&f.'
+  
+  firencore-all-ready:
+  - '&c┠ &fВсе алтари уже активированы.'
+  
+  firencore-altar:
+  - '&c┠ &fАлтарь заряжен: &6%shards%&f/&6%required-shards%'
+  
+  # ── Метеорит ────────────────────────────────────────────
+  meteorite-spawn:
+  - ''
+  - '&4┠ &#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+    &fупал на карте.'
+  - '&4┠ &fРедкость: %loot%'
+  - '&4┠ &fКоординаты: &#E0C912%x% %y% %z%'
+  - '&4┠ &cВнимание! &fРядом с метеоритом вас поджигает!'
+  - ''
+  
+  meteorite-activate:
+  - ''
+  - '&4┠ &#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+    &fактивирован!'
+  - ''
+  
+  meteorite-open:
+  - ''
+  - '&4┠ &#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+    &aоткрыт! &fСпешите!'
+  - '&4┠ &fКоординаты: &6%x% %y% %z%'
+  - ''
+  
+  meteorite-end:
+  - ''
+  - '&4┠ &#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+    &fулетел в небытие.'
+  - ''
+
+# ---------------------------
+# Ивенты
+# ---------------------------
+events:
+  
+  # ═══════════════════════════════════════════════════════
+  #  КУБИК-РУБИК
+  # ═══════════════════════════════════════════════════════
+  rubik:
+    kind: BLOCK
+    chance: 0
+    prefix: '&#34D711К&#41CF10у&#4EC80Eб&#5BC00Dи&#68B90Bк&#75B10A-&#81A909Р&#8EA207у&#9B9A06б&#A89304и&#B58B03к'
+    block: YELLOW_GLAZED_TERRACOTTA
+    required-breaks: 1000
+    delete-time: 1800
+    scatter-count: 15
+    region-radius: 10
+    region-height: 10
+    rewards:
+      '1':
+      - p give {player} 1000
+      '2':
+      - p give {player} 600
+      '3':
+      - p give {player} 300
+    bossbar:
+      title: '&#34D711К&#41CF10у&#4EC80Eб&#5BC00Dи&#68B90Bк&#75B10A-&#81A909Р&#8EA207у&#9B9A06б&#A89304и&#B58B03к
+        &7| &fСломано: &6%breaks%&7/&f%required%'
+      color: YELLOW
+    hologram:
+      steps:
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#34D711К&#41CF10у&#4EC80Eб&#5BC00Dи&#68B90Bк&#75B10A-&#81A909Р&#8EA207у&#9B9A06б&#A89304и&#B58B03к'
+          - '&fСломано: &6%breaks% &f/ &6%required%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  МИСТИЧЕСКИЙ СУНДУК
+  # ═══════════════════════════════════════════════════════
+  mistic:
+    kind: CHEST
+    chance: 70
+    prefix: '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+      &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к'
+    world: world2
+    radius: 100-2500
+    schematic: mistic
+    schematic-y-offset: 0.0
+    clear-area: true
+    clear-radius: 2
+    clear-height: 2
+    chest-material: ENDER_CHEST
+    gui-title: '&7• Мистический сундук'
+    cooldown-effect: 20
+    wait-time: 300
+    delete-time: 900
+    after-open-delete-time: 180
+    region-radius: 10
+    region-height: 10
+    fake-items:
+      types: NAUTILUS_SHELL,GUNPOWDER,PHANTOM_MEMBRANE
+      chance: 60
+      names:
+      - '&eКость мамонта'
+      - '&6Рога носорога'
+      - '&cБогатое сокровище'
+    open-particle:
+      type: TOTEM_OF_UNDYING
+      amount: 25
+      y-offset: 1.0
+    bossbar:
+      title: '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+        &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &7| &fДо открытия:
+        &6%time%'
+      title-opened: '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+        &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к &7| &aОткрыт! &6%time%'
+      color: PURPLE
+    loot-levels:
+      mistic_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+      mistic_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+      mistic_rarest:
+        prefix: '&#D04B4BБ&#D04C4Cо&#CF4D4Dг&#CF4E4Eа&#CE4E4Eт&#CE4F4Fы&#CD5050й'
+        chance: 30
+    hologram:
+      steps:
+        activating:
+          y-offset: 1.5
+          lines:
+          - '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+            &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к'
+          - '&fРедкость: %loot%'
+          - '&#F17474На&#F27373жми&#F37272те &#F47171чт&#F57171о&#F57070бы &#F67070а&#F66F6Fк&#F76F6Fти&#F76E6Eв&#F86E6Eир&#F96D6Dова&#FA6C6Cть'
+        opening:
+          y-offset: 1.5
+          lines:
+          - '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+            &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к'
+          - '&fРедкость: %loot%'
+          - '&fОткрывается через: &#D79211%time%'
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#6253BFМ&#6256C0и&#6259C1с&#625CC3т&#625FC4и&#6362C5ч&#6365C6е&#6368C8с&#636BC9к&#636FCAи&#6372CBй
+            &#6378CEс&#647BCFу&#647ED0н&#6481D2д&#6484D3у&#6487D4к'
+          - '&fРедкость: %loot%'
+          - '&aОткрыт! Осталось: &#D79211%time%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  САНСТРАЙК
+  # ═══════════════════════════════════════════════════════
+  sunstrike:
+    kind: STRUCTURAL
+    chance: 20
+    prefix: '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к'
+    world: world2
+    radius: 100-2500
+    schematic: sunstrike
+    schematic-y-offset: 0.0
+    chest-material: ORANGE_SHULKER_BOX
+    chest-vectors:
+    - 3 0 0
+    - -3 0 0
+    - 0 0 -3
+    - 0 0 3
+    gui-title: '&7• Санстрайк'
+    cooldown-effect: 20
+    delete-time: 18000
+    opening-time: 300
+    after-open-delete-time: 180
+    explosion-enabled: false
+    explosion-force: 10.0
+    explosion-radius: 15
+    region-radius: 25
+    region-height: 20
+    fake-items:
+      types: NAUTILUS_SHELL,GUNPOWDER,PHANTOM_MEMBRANE
+      chance: 60
+      names:
+      - '&eОсколок звезды'
+      - '&6Обгоревший камень'
+      - '&cРасплавленный слиток'
+    bossbar:
+      title: '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+        &7| &fДо открытия: &6%time%'
+      title-opened: '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к
+        &7| &aОткрыт! &6%time%'
+      color: YELLOW
+    loot-levels:
+      sunstrike_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+      sunstrike_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+      sunstrike_rarest:
+        prefix: '&#D04B4BБ&#D04C4Cо&#CF4D4Dг&#CF4E4Eа&#CE4E4Eт&#CE4F4Fы&#CD5050й'
+        chance: 30
+    hologram:
+      steps:
+        activating:
+          y-offset: 1.5
+          lines:
+          - '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к'
+          - '&fРедкость: %loot%'
+          - '&#F17474На&#F27373жми&#F37272те &#F47171чт&#F57171о&#F57070бы &#F67070а&#F66F6Fк&#F76F6Fти&#F76E6Eв&#F86E6Eир&#F96D6Dова&#FA6C6Cть'
+        opening:
+          y-offset: 1.5
+          lines:
+          - '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к'
+          - '&fРедкость: %loot%'
+          - '&fОткрывается через: &#D79211%time%'
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#DE641EС&#D5651Fа&#CD6620н&#C46721с&#BB6823т&#B26924р&#AA6A25а&#A16B26й&#986C27к'
+          - '&fРедкость: %loot%'
+          - '&aОткрыт! Осталось: &#D79211%time%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  КАПСУЛА ВРЕМЕНИ
+  # ═══════════════════════════════════════════════════════
+  capsule:
+    kind: STRUCTURAL
+    chance: 10
+    prefix: '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и'
+    world: world2
+    radius: 100-2500
+    schematic: capsule
+    schematic-y-offset: -1.0
+    clear-area: true
+    clear-radius: 2
+    clear-height: 2
+    chest-material: LIGHT_BLUE_SHULKER_BOX
+    gui-title: '&7• Капсула времени'
+    cooldown-effect: 20
+    delete-time: 18000
+    opening-time: 300
+    after-open-delete-time: 180
+    xp-radius: 10
+    xp-amount: 5
+    glow-radius: 10
+    explosion-enabled: false
+    explosion-force: 0.0
+    region-radius: 20
+    region-height: 15
+    fake-items:
+      types: NAUTILUS_SHELL,GUNPOWDER,PHANTOM_MEMBRANE
+      chance: 60
+      names:
+      - '&eПыль веков'
+      - '&6Расколотые часы'
+      - '&cОсколок прошлого'
+    bossbar:
+      title: '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и
+        &7| &fДо открытия: &6%time%'
+      title-opened: '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а
+        &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и &7| &aОткрыта!
+        &6%time%'
+      color: BLUE
+    loot-levels:
+      capsule_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+      capsule_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+      capsule_rarest:
+        prefix: '&#D04B4BБ&#D04C4Cо&#CF4D4Dг&#CF4E4Eа&#CE4E4Eт&#CE4F4Fы&#CD5050й'
+        chance: 30
+    hologram:
+      steps:
+        activating:
+          y-offset: 1.5
+          lines:
+          - '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и'
+          - '&fРедкость: %loot%'
+          - '&#F17474На&#F27373жми&#F37272те &#F47171чт&#F57171о&#F57070бы &#F67070а&#F66F6Fк&#F76F6Fти&#F76E6Eв&#F86E6Eир&#F96D6Dова&#FA6C6Cть'
+        opening:
+          y-offset: 1.5
+          lines:
+          - '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и'
+          - '&fРедкость: %loot%'
+          - '&fОткрывается через: &#D79211%time%'
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#1ECEDEК&#1FC9D9а&#1FC4D4п&#20BFCFс&#21B9CAу&#21B4C5л&#22AFC0а &#23A5B6в&#24A0B1р&#249BACе&#2595A7м&#2690A2е&#268B9Dн&#278698и'
+          - '&fРедкость: %loot%'
+          - '&aОткрыта! Осталось: &#D79211%time%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  АНОМАЛИЯ
+  # ═══════════════════════════════════════════════════════
+  anomaly:
+    kind: STRUCTURAL
+    chance: 12
+    prefix: '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я'
+    world: world2
+    radius: 100-2500
+    schematic: anomaly
+    schematic-y-offset: 0.0
+    clear-area: false
+    chest-material: PINK_SHULKER_BOX
+    chest-vectors:
+    - 0 0 0
+    gui-title: '&7• Аномалия'
+    cooldown-effect: 20
+    delete-time: 18000
+    opening-time: 300
+    after-open-delete-time: 180
+    explosion-enabled: false
+    effect-radius: 18
+    region-radius: 25
+    region-height: 20
+    effects:
+      BLINDNESS:
+        duration: 80
+        amplifier: 0
+      NAUSEA:
+        duration: 100
+        amplifier: 0
+      SLOW:
+        duration: 120
+        amplifier: 1
+      WEAKNESS:
+        duration: 120
+        amplifier: 0
+    fake-items:
+      types: ENDER_PEARL,AMETHYST_SHARD,PURPLE_DYE
+      chance: 60
+      names:
+      - '&dИскажённый кристалл'
+      - '&5Фрагмент сферы'
+      - '&7Нестабильная материя'
+    open-particle:
+      type: PORTAL
+      amount: 80
+      y-offset: 2.0
+    bossbar:
+      title: '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+        &7| &fДо открытия: &6%time%'
+      title-opened: '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я
+        &7| &aОткрыта! &6%time%'
+      color: PURPLE
+    loot-levels:
+      anomaly_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAа&#A0D0C1я'
+        chance: 50
+      anomaly_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360а&#CBEC6Aя'
+        chance: 50
+      anomaly_rarest:
+        prefix: '&#D04B4BА&#D04C4Cн&#CF4D4Dо&#CF4E4Eм&#CE4E4Eа&#CE4F4Fл&#CD5050ь&#CC5151н&#CB5252а&#CA5353я'
+        chance: 30
+    hologram:
+      steps:
+        activating:
+          y-offset: 1.5
+          lines:
+          - '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я'
+          - '&fРедкость: %loot%'
+          - '&#F17474На&#F27373жми&#F37272те &#F47171чт&#F57171о&#F57070бы &#F67070а&#F66F6Fк&#F76F6Fти&#F76E6Eв&#F86E6Eир&#F96D6Dова&#FA6C6Cть'
+        opening:
+          y-offset: 1.5
+          lines:
+          - '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я'
+          - '&fРедкость: %loot%'
+          - '&fОткрывается через: &#D79211%time%'
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#481EDEА&#4326D4н&#3F2FCAо&#3A37C0м&#353FB6а&#3047ACл&#2C50A2и&#275898я'
+          - '&fРедкость: %loot%'
+          - '&aОткрыта! Осталось: &#D79211%time%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  ТАИНСТВЕННЫЙ ШАЛКЕР
+  # ═══════════════════════════════════════════════════════
+  shulker:
+    kind: BLOCK
+    chance: 15
+    prefix: '&#A2CADDТ&#A3CADDа&#A4C9DCи&#A6C9DCн&#A7C9DCс&#A8C9DBт&#A9C8DBв&#AAC8DBе&#ABC8DAн&#ADC8DAн&#AEC7DAы&#AFC7D9й
+      &#B1C6D9Ш&#B2C6D8а&#B4C6D8л&#B5C6D8к&#B6C5D7е&#B7C5D7р'
+    world: world2
+    radius: 100-2500
+    block: GRAY_SHULKER_BOX
+    required-breaks: 500
+    delete-time: 1800
+    scatter-count: 15
+    blindness-on-break: true
+    blindness-duration: 100
+    blindness-amplifier: 0
+    region-radius: 8
+    region-height: 8
+    rewards:
+      '1':
+      - eco give {player} 800
+      '2':
+      - eco give {player} 500
+      '3':
+      - eco give {player} 250
+    loot-levels:
+      shulker_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+        required-breaks: 500
+      shulker_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+        required-breaks: 750
+      shulker_rarest:
+        prefix: '&#D04B4BМ&#D04C4Cи&#CF4D4Dс&#CF4E4Eт&#CE4E4Eи&#CE4F4Fч&#CD5050е&#CC5151с&#CB5252к&#CA5353и&#C95454й'
+        chance: 30
+        required-breaks: 1000
+    bossbar:
+      title: '&#A2CADDТ&#A3CADDа&#A4C9DCи&#A6C9DCн&#A7C9DCс&#A8C9DBт&#A9C8DBв&#AAC8DBе&#ABC8DAн&#ADC8DAн&#AEC7DAы&#AFC7D9й
+        &#B1C6D9Ш&#B2C6D8а&#B4C6D8л&#B5C6D8к&#B6C5D7е&#B7C5D7р &7| &fСломано: &6%breaks%&7/&f%required%'
+      color: WHITE
+    hologram:
+      steps:
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#A2CADDТ&#A3CADDа&#A4C9DCи&#A6C9DCн&#A7C9DCс&#A8C9DBт&#A9C8DBв&#AAC8DBе&#ABC8DAн&#ADC8DAн&#AEC7DAы&#AFC7D9й
+            &#B1C6D9Ш&#B2C6D8а&#B4C6D8л&#B5C6D8к&#B6C5D7е&#B7C5D7р'
+          - '&fРедкость: %loot%'
+          - '&fСломано: &6%breaks% &f/ &6%required%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  ОГНЕННОЕ ЯДРО
+  # ═══════════════════════════════════════════════════════
+  firencore:
+    kind: FIRECORE
+    chance: 10
+    prefix: '&#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+      &#568B19Я&#578217д&#587A14р&#597212о'
+    world: world2
+    radius: 100-2500
+    schematic: firencore
+    schematic-y-offset: 0.0
+    clear-area: true
+    clear-radius: 6
+    clear-height: 4
+    guardian-name: '&cХранитель Пламени'
+    guardian-y-offset: 1.0
+    guardian-cooldown: 30
+    region-radius: 30
+    region-height: 20
+    shard:
+      material: BLAZE_POWDER
+      name: '&#E51852О&#E41B53с&#E31F54к&#E12255о&#E02557л&#DF2858о&#DE2C59к &#DB325BП&#DA365Cл&#D9395Dа&#D83C5Fм&#D63F60е&#D54361н&#D44662и'
+      lore:
+      - '&7Используется у алтарей'
+    altar:
+      inactive-material: NETHER_BRICKS
+      active-material: MAGMA_BLOCK
+      required-shards: 3
+      vectors:
+      - -4 0 0
+      - 4 0 0
+      - 0 0 -4
+      - 0 0 4
+    activation-time: 600
+    reward-duration: 120
+    reward-interval: 40
+    burn-radius: 15
+    burn-ticks: 100
+    open-particle:
+      type: FLAME
+      amount: 80
+      y-offset: 2.0
+    bossbar:
+      title: '&#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+        &#568B19Я&#578217д&#587A14р&#597212о &7| &fАлтари: &c%altars%&7/&c%total-altars%
+        &7| &6%time%'
+      title-opened: '&#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+        &#568B19Я&#578217д&#587A14р&#597212о &7| &aИзвержение! &6%time%'
+      color: RED
+    loot-levels:
+      firencore_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+        drop-count: 2
+      firencore_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+        drop-count: 3
+      firencore_rarest:
+        prefix: '&#D04B4BЛ&#D04C4Cе&#CF4D4Dг&#CF4E4Eе&#CE4E4Eн&#CE4F4Fд&#CD5050а&#CC5151р&#CB5252н&#CA5353ы&#C95454й'
+        chance: 30
+        drop-count: 4
+    hologram:
+      steps:
+        opening:
+          y-offset: 3.5
+          lines:
+          - '&#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+            &#568B19Я&#578217д&#587A14р&#597212о'
+          - '&fАлтари: &c%altars%&7/&f%total-altars%'
+          - '&fОсталось: &#D79211%time%'
+        opened:
+          y-offset: 3.5
+          lines:
+          - '&#4BD42EО&#4CCC2Cг&#4DC429н&#4FBC27е&#50B325н&#51AB22н&#52A320о&#539B1Eе
+            &#568B19Я&#578217д&#587A14р&#597212о'
+          - '&7Извержение...'
+          - '&fЛут летит ещё: &#D79211%time%'
+  
+  # ═══════════════════════════════════════════════════════
+  #  МЕТЕОРИТ
+  # ═══════════════════════════════════════════════════════
+  meteorite:
+    kind: STRUCTURAL
+    chance: 15
+    prefix: '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т'
+    world: world2
+    radius: 100-2500
+    schematic: meteorite
+    schematic-y-offset: 0.0
+    clear-area: false
+    chest-material: RED_SHULKER_BOX
+    chest-vectors:
+    - 0 0 0
+    gui-title: '&7• Метеорит'
+    cooldown-effect: 20
+    delete-time: 18000
+    opening-time: 300
+    after-open-delete-time: 180
+    burn-radius: 10
+    burn-ticks: 100
+    explosion-enabled: false
+    explosion-force: 10.0
+    explosion-radius: 15
+    region-radius: 30
+    region-height: 25
+    fake-items:
+      types: FLINT,GRAVEL,NETHERRACK,MAGMA_CREAM
+      chance: 60
+      names:
+      - '&cОбломок метеорита'
+      - '&7Космическая пыль'
+      - '&cРасплавленный камень'
+    open-particle:
+      type: FLAME
+      amount: 60
+      y-offset: 2.0
+    bossbar:
+      title: '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+        &7| &fДо открытия: &6%time%'
+      title-opened: '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т
+        &7| &aОткрыт! &6%time%'
+      color: RED
+    loot-levels:
+      meteorite_base:
+        prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+        chance: 50
+      meteorite_normal:
+        prefix: '&#27C138Р&#48CA42е&#69D24Cд&#89DB56к&#AAE360и&#CBEC6Aй'
+        chance: 50
+      meteorite_rarest:
+        prefix: '&#D04B4BК&#D04C4Cо&#CF4D4Dс&#CF4E4Eм&#CE4E4Eи&#CE4F4Fч&#CD5050е&#CC5151с&#CB5252к&#CA5353и&#C95454й'
+        chance: 30
+    hologram:
+      steps:
+        activating:
+          y-offset: 1.5
+          lines:
+          - '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т'
+          - '&fРедкость: %loot%'
+          - '&#F17474На&#F27373жми&#F37272те &#F47171чт&#F57171о&#F57070бы &#F67070а&#F66F6Fк&#F76F6Fти&#F76E6Eв&#F86E6Eир&#F96D6Dова&#FA6C6Cть'
+        opening:
+          y-offset: 1.5
+          lines:
+          - '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т'
+          - '&fРедкость: %loot%'
+          - '&fОткрывается через: &#D79211%time%'
+        opened:
+          y-offset: 1.5
+          lines:
+          - '&#FF1616М&#FF131Aе&#FF101Eт&#FF0D22е&#FF0926о&#FF062Aр&#FF032Eи&#FF0032т'
+          - '&fРедкость: %loot%'
+          - '&aОткрыт! Осталось: &#D79211%time%'
+
+# ---------------------------
+# PvP-сундуки
+# ---------------------------
+pvp-chests:
+  deadly-announce-before-seconds: 300
+  
+  tiers:
+    common:
+      prefix: '&#C2FFF5О&#BCF7ECб&#B7EFE4ы&#B1E8DBч&#ABE0D2н&#A6D8CAы&#A0D0C1й'
+      cycle-time: 600
+      open-time: 300
+      real-loot-count: 18
+      gui-title: '&7• Обычный PvP-сундук'
+      hologram-y-offset: 1.8
+      fake-items: STONE,COBBLESTONE,DIRT,GRAVEL
+      fake-chance: 60
+      fake-names:
+      - '&7Мусор'
+      - '&7Пустышка'
+      hologram:
+        wait:
+        - '%tier% &fPvP-сундук'
+        - '&fОткроется через: &#D79211%time%'
+        open:
+        - '%tier% &fPvP-сундук'
+        - '&a&lОТКРЫТ! &fПредметов: &e%loot-left%'
+        - '&fЗакроется через: &#D79211%time%'
+    
+    legendary:
+      prefix: '&#F1D744Л&#F1CC3Eе&#F1C138г&#F1B532е&#F1AA2Cн&#F19F26д&#F19420а&#F1891Aр&#F17E14н&#F1730Eы&#F16808й'
+      cycle-time: 1200
+      open-time: 600
+      real-loot-count: 25
+      gui-title: '&7• Легендарный PvP-сундук'
+      hologram-y-offset: 1.8
+      fake-items: GOLD_NUGGET,IRON_NUGGET,BONE
+      fake-chance: 55
+      fake-names:
+      - '&6Пустая находка'
+      - '&eПриманка'
+      hologram:
+        wait:
+        - '%tier% &fPvP-сундук'
+        - '&fОткроется через: &#D79211%time%'
+        open:
+        - '%tier% &fPvP-сундук'
+        - '&6&lОТКРЫТ! &fПредметов: &e%loot-left%'
+        - '&fЗакроется через: &#D79211%time%'
+    
+    deadly:
+      prefix: '&#FF1616С&#FF131Aм&#FF101Eе&#FF0D22р&#FF0926т&#FF062Aе&#FF032Eл&#FF0032ь&#F60036н&#EE003Aы&#E6003Eй'
+      cycle-time: 3600
+      open-time: 900
+      real-loot-count: 35
+      gui-title: '&7• Смертельный PvP-сундук'
+      hologram-y-offset: 1.8
+      fake-items: BONE,ROTTEN_FLESH,SPIDER_EYE,GUNPOWDER
+      fake-chance: 40
+      fake-names:
+      - '&cЛовушка!'
+      - '&4Проклятый хлам'
+      - '&cОбманка'
+      hologram:
+        wait:
+        - '%tier% &fPvP-сундук'
+        - '&fОткроется через: &#D79211%time%'
+        open:
+        - '%tier% &fPvP-сундук'
+        - '&c&lОТКРЫТ! &fПредметов: &e%loot-left%'
+        - '&fЗакроется через: &#D79211%time%'
+  
+  messages:
+    common-open: []
+    
+    legendary-open:
+    - ''
+    - '&6┠ %tier% &fPvP-сундук открылся!'
+    - '&6┠ &fКоординаты: &#E0C912%x% %y% %z%'
+    - '&6┠ &fОткрыт &610 минут.'
+    - ''
+    
+    deadly-open:
+    - ''
+    - '&4┠ %tier% &fPvP-сундук открылся!'
+    - '&4┠ &fКоординаты: &#E0C912%x% %y% %z%'
+    - '&4┠ &cОткрыт &415 минут!'
+    - ''
+    
+    deadly-announce:
+    - ''
+    - '&4┠ &c&lВНИМАНИЕ!'
+    - '&4┠ &cСмертельный сундук откроется через &4%time%&c!'
+    - '&4┠ &cГотовьтесь!'
+    - ''
+  registered:
+    '1':
+      world: world
+      x: -212
+      y: 36
+      z: 12
+      tier: deadly
+
+# ---------------------------
+# Осколки Вулкана
+# ---------------------------
+shard-volcano:
+  spawn-interval: 100
+  max-shards: 8
+  despawn-seconds: 60
+  launch-height: 1.5
+  launch-power: 1.2
+  spread: 0.6
+  
+  shard:
+    material: BLAZE_POWDER
+    name: '&#E51852О&#E41B53с&#E31F54к&#E12255о&#E02557л&#DF2858о&#DE2C59к &#DB325BВ&#DA365Cу&#D9395Dл&#D83C5Fк&#D63F60а&#D54361н&#D44662а'
+    lore:
+    - '&7Извергнут вулканом'
+    - '&7Соберите для награды'
+    - ''
+    - '&cОстерегайтесь жара!'
+  
+  messages:
+    start:
+    - ''
+    - '&c┠ &c&lВулкан пробудился!'
+    - '&c┠ &fКоординаты: &#E0C912%x% %y% %z%'
+    - '&c┠ &fСобирайте &#E51852Осколки Вулкана&f!'
+    - ''
+    stop:
+    - ''
+    - '&c┠ &c&lВулкан затих...'
+    - '&c┠ &7Лава снова застыла.'
+    - ''
+    pickup: '&c┠ &f+1 &#E51852Осколок Вулкана &7(всего: &6%total%&7)'
+  
+  rewards:
+    '10':
+      message: '&a┠ &fВы собрали &610 &fосколков! Награда выдана.'
+      commands:
+      - eco give {player} 400000
+    '25':
+      message: '&a┠ &fВы собрали &625 &fосколков!'
+      commands:
+      - eco give {player} 250000
+    '50':
+      message: '&6┠ &6&lВЫ СОБРАЛИ 50 ОСКОЛКОВ!'
+      commands:
+      - eco give {player} 150000
+  
+  volcanoes:
+    main:
+      world: world2
+      x: 100
+      y: 80
+      z: 100
+    second:
+      world: world2
+      x: -200
+      y: 70
+      z: -50
