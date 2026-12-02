@@ -1,0 +1,37 @@
+permissions:
+  use: prismec.use
+  admin: prismec.admin
+  bypass-blacklist: prismec.blacklist.bypass
+
+enderchest:
+  title: "&7Эндер-сундук"
+  base-slots: 27
+  max-slots: 54
+
+vanilla-integration:
+  open-prism-on-block-click: true
+  intercept-vanilla-inventory-open: true
+  migrate-items-on-open: true
+
+upgrade:
+  experience:
+    first-cost: 100
+    step: 15
+  playerpoints:
+    enabled: true
+    first-cost: 50
+    step: 10
+
+sounds:
+  volume: 1.0
+  pitch: 1.0
+  fail:
+    name: "block.anvil.land"
+  success:
+    name: "entity.splash_potion.break"
+
+anti-dupe:
+  save-delay-ticks: 2
+  autosave:
+    enabled: true
+    period-ticks: 100

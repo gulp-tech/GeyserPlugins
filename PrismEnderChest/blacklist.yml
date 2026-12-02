@@ -1,0 +1,8 @@
+enabled: true
+
+materials:
+  - SHULKER_BOX
+  - DRAGON_EGG
+
+name-contains: []
+lore-contains: []

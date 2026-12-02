@@ -1,0 +1,19 @@
+command:
+  no-permission: "&#FF4500VoidPe &8▸ &cНедостаточно прав."
+  no-permission-command: "&#FF4500VoidPe &8▸ &cУ вас нет доступа к этой команде."
+  player-only: "&#FF4500VoidPe &8▸ &cЭта команда доступна только игроку."
+  reloaded: "&#FF4500VoidPe &8▸ &aPrismEnderChest успешно перезагружен."
+  opened: "&#FF4500VoidPe &8▸ &fЭндер-сундук игрока &#00F15E{player} &fоткрыт."
+  upgraded: "&#FF4500VoidPe &8▸ &fЭндер-сундук игрока &#00F15E{player} &aполностью прокачан."
+  storage-error: "&#FF4500VoidPe &8▸ &cОшибка хранилища. Проверьте консоль."
+  usage-admin: "&#FF4500VoidPe &8▸ &fИспользование: &#FFD54A/prismec open <ник>&f, &#FFD54A/prismec upgrade <ник>&f, &#FFD54A/prismec reload"
+
+enderchest:
+  no-permission: "&#FB4F00▶ &7Для получения доступа к данной команде требуется привилегия &#2FFF2Bs&#74EF37ᴛ&#BADE43ᴀ&#FFCE4Fʀ&7, о которой можно узнать в меню: &#00D8FF/group"
+  not-enough-experience: "&#FF4500VoidPe &8▸ &cНедостаточно опыта. Нужно &#FFD54A{amount} &cуровней."
+  not-enough-points: "&#FF4500VoidPe &8▸ &cНедостаточно осколков. Нужно &#FFD54A{amount} &cосколков."
+  points-unavailable: "&#FF4500VoidPe &8▸ &cСистема осколков сейчас недоступна."
+  upgraded: "&#FF4500VoidPe &8▸ &aСлот успешно разблокирован!"
+  full: "&#FF4500VoidPe &8▸ &cЭндер-сундук уже полностью прокачан."
+  blacklisted: "&#FF4500VoidPe &8▸ &cЭтот предмет нельзя хранить в эндер-сундуке."
+  load-failed: "&#FF4500VoidPe &8▸ &cНе удалось открыть эндер-сундук."

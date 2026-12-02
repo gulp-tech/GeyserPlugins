@@ -1,0 +1,13 @@
+storage:
+  type: sqlite
+  pool-size: 5
+
+  sqlite:
+    file: prismenderchest.db
+
+  mysql:
+    host: localhost
+    port: 3306
+    database: prismenderchest
+    username: root
+    password: ""
