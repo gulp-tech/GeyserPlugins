@@ -1,0 +1,88 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:totem_of_undying": [
+      {
+        "type": "legacy",
+        "custom_model_data": 730001,
+        "bedrock_identifier": "geyser_custom:lm_rock",
+        "bedrock_options": {
+          "icon": "lm_talisman_rock",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730002,
+        "bedrock_identifier": "geyser_custom:lm_krait",
+        "bedrock_options": {
+          "icon": "lm_talisman_krait",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730003,
+        "bedrock_identifier": "geyser_custom:lm_dionysus",
+        "bedrock_options": {
+          "icon": "lm_talisman_dionysus",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730004,
+        "bedrock_identifier": "geyser_custom:lm_pufferfish",
+        "bedrock_options": {
+          "icon": "lm_talisman_pufferfish",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730005,
+        "bedrock_identifier": "geyser_custom:lm_cobra",
+        "bedrock_options": {
+          "icon": "lm_talisman_cobra",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730006,
+        "bedrock_identifier": "geyser_custom:lm_aegis",
+        "bedrock_options": {
+          "icon": "lm_talisman_aegis",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 730007,
+        "bedrock_identifier": "geyser_custom:lm_rocket",
+        "bedrock_options": {
+          "icon": "lm_talisman_rocket",
+          "allow_offhand": true,
+          "creative_category": "items"
+        }
+      }
+    ],
+    "minecraft:player_head": [
+      {
+        "type": "legacy",
+        "custom_model_data": 731001,
+        "bedrock_identifier": "geyser_custom:lmenchanted_core",
+        "bedrock_options": {
+          "icon": "lmenchanted_core",
+          "creative_category": "items"
+        }
+      }
+    ]
+  }
+}

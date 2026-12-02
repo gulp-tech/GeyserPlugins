@@ -72,6 +72,17 @@
           "creative_category": "items"
         }
       }
+    ],
+    "minecraft:player_head": [
+      {
+        "type": "legacy",
+        "custom_model_data": 731001,
+        "bedrock_identifier": "geyser_custom:lmenchanted_core",
+        "bedrock_options": {
+          "icon": "lmenchanted_core",
+          "creative_category": "items"
+        }
+      }
     ]
   }
 }
