@@ -1,0 +1,411 @@
+menu_title: • Сферы
+open_command:
+  - shars
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: BOOK
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Сферы — уникальные артефакты,'
+      - '&f дающие пассивные эффекты и'
+      - '&f баффы к характеристикам.'
+      - ''
+      - '&fКак использовать:'
+      - '&7• &fВозьмите сферу &#00F15Eво вторую руку&f,'
+      - '&7  &fчтобы её эффекты начали работать'
+      - ''
+      - '&7• &fТакже их можно использовать'
+      - '&7  &fкак катализатор в кузне талисманов'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  # =================================
+  #         СФЕРЫ - 1 УРОВЕНЬ (слоты 20-24)
+  # =================================
+  Сфера Хранителя I:
+    slots:
+    - 20
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19
+    display_name: '&x&1&C&A&7&6&9Сфера Хранителя I &7- &#00F15E450 осколков'
+    lore:
+      - ''
+      - '&f Универсальная сфера первого'
+      - '&f уровня для новичков.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15E+5%'
+      - '&7• &fУрон: &#00F15E+1'
+      - '&7• &fБроня: &#00F15E+1'
+      - '&7• &fЦена: &#00F15E450 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 450'
+      - '[console] talisman give %player_name% sphere void 1'
+      - '[message] &fВы купили &#00F15EСферу Хранителя I&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '450'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Мумии I:
+    slots:
+    - 21
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0=
+    display_name: '&x&1&F&A&8&6&8Сфера Мумии I &7- &#00F15E470 осколков'
+    lore:
+      - ''
+      - '&f Защитная сфера первого'
+      - '&f уровня для танков.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fБроня: &#00F15E+1'
+      - '&7• &fТвёрдость брони: &#00F15E+1'
+      - '&7• &fМакс. здоровье: &#00F15E+1'
+      - '&7• &fЦена: &#00F15E470 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 470'
+      - '[console] talisman give %player_name% sphere ice 1'
+      - '[message] &fВы купили &#00F15EСферу Мумии I&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '470'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Паладина I:
+    slots:
+    - 22
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0=
+    display_name: '&x&2&2&A&A&6&7Сфера Паладина I &7- &#00F15E700 осколков'
+    lore:
+      - ''
+      - '&f Сбалансированная сфера первого'
+      - '&f уровня с регенерацией.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fМакс. здоровье: &#00F15E+2'
+      - '&7• &fБроня: &#00F15E+1'
+      - '&7• &fРегенерация: &#00F15E+1'
+      - '&7• &fЦена: &#00F15E700 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 700'
+      - '[console] talisman give %player_name% sphere blood 1'
+      - '[message] &fВы купили &#00F15EСферу Паладина I&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '700'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Льда I:
+    slots:
+    - 23
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ==
+    display_name: '&x&2&5&A&B&6&5Сфера Льда I &7- &#00F15E600 осколков'
+    lore:
+      - ''
+      - '&f Атакующая сфера первого'
+      - '&f уровня с бонусом урона.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fУрон: &#00F15E+1'
+      - '&7• &fСкорость атаки: &#00F15E+5%'
+      - '&7• &fБроня: &#FF4B4B-1'
+      - '&7• &fЦена: &#00F15E600 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 600'
+      - '[console] talisman give %player_name% sphere poison 1'
+      - '[message] &fВы купили &#00F15EСферу Льда I&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '600'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Лавы I:
+    slots:
+    - 24
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ==
+    display_name: '&x&2&8&A&D&6&4Сфера Лавы I &7- &#00F15E750 осколков'
+    lore:
+      - ''
+      - '&f Мощная атакующая сфера'
+      - '&f первого уровня.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fСкорость атаки: &#00F15E+5%'
+      - '&7• &fМакс. здоровье: &#FF4B4B-1'
+      - '&7• &fЦена: &#00F15E750 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 750'
+      - '[console] talisman give %player_name% sphere fire 1'
+      - '[message] &fВы купили &#00F15EСферу Лавы I&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '750'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  # =================================
+  #         СФЕРЫ - 2 УРОВЕНЬ (слоты 29-33)
+  # =================================
+  Сфера Хранителя II:
+    slots:
+    - 29
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Сфера Хранителя II &7- &#00F15E550 осколков'
+    lore:
+      - ''
+      - '&f Улучшенная универсальная'
+      - '&f сфера второго уровня.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fСкорость: &#00F15E+10%'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fБроня: &#00F15E+2'
+      - '&7• &fЦена: &#00F15E550 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 550'
+      - '[console] talisman give %player_name% sphere void 2'
+      - '[message] &fВы купили &#00F15EСферу Хранителя II&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '550'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Мумии II:
+    slots:
+    - 30
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0=
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Сфера Мумии II &7- &#00F15E570 осколков'
+    lore:
+      - ''
+      - '&f Улучшенная защитная сфера'
+      - '&f второго уровня для танков.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fБроня: &#00F15E+3'
+      - '&7• &fТвёрдость брони: &#00F15E+2'
+      - '&7• &fМакс. здоровье: &#00F15E+2'
+      - '&7• &fЦена: &#00F15E570 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 570'
+      - '[console] talisman give %player_name% sphere ice 2'
+      - '[message] &fВы купили &#00F15EСферу Мумии II&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '570'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Паладина II:
+    slots:
+    - 31
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0=
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Сфера Паладина II &7- &#00F15E820 осколков'
+    lore:
+      - ''
+      - '&f Улучшенная сбалансированная'
+      - '&f сфера с усиленной регенерацией.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fМакс. здоровье: &#00F15E+4'
+      - '&7• &fБроня: &#00F15E+2'
+      - '&7• &fРегенерация: &#00F15E+2'
+      - '&7• &fЦена: &#00F15E820 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 820'
+      - '[console] talisman give %player_name% sphere blood 2'
+      - '[message] &fВы купили &#00F15EСферу Паладина II&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '820'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Льда II:
+    slots:
+    - 32
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ==
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FСфера Льда II &7- &#00F15E800 осколков'
+    lore:
+      - ''
+      - '&f Улучшенная атакующая сфера'
+      - '&f с усиленным уроном.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fСкорость атаки: &#00F15E+10%'
+      - '&7• &fБроня: &#FF4B4B-2'
+      - '&7• &fЦена: &#00F15E800 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 800'
+      - '[console] talisman give %player_name% sphere poison 2'
+      - '[message] &fВы купили &#00F15EСферу Льда II&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '800'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Сфера Лавы II:
+    slots:
+    - 33
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ==
+    glow: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CСфера Лавы II &7- &#00F15E850 осколков'
+    lore:
+      - ''
+      - '&f Улучшенная мощная атакующая'
+      - '&f сфера второго уровня.'
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fУрон: &#00F15E+3'
+      - '&7• &fСкорость атаки: &#00F15E+10%'
+      - '&7• &fМакс. здоровье: &#FF4B4B-2'
+      - '&7• &fЦена: &#00F15E850 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] points take %player_name% 850'
+      - '[console] talisman give %player_name% sphere fire 2'
+      - '[message] &fВы купили &#00F15EСферу Лавы II&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '850'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'

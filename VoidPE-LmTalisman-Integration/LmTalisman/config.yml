@@ -1,0 +1,905 @@
+settings:
+  gui_title: "&#FF5500&lМагическая Кузня Талисманов"
+  sphere_gui_title: "&#AA00FF&lКузня Сфер"
+  messages:
+    prefix: "&#FF8800[Кузня] &f"
+    success: "&#55FF55Успех! Вы сковали предмет {level} уровня!"
+    failed_safe: "&#FFAA00Заточка сорвалась! Свиток сгорел, но артефакт уцелел."
+    failed_downgrade: "&#FF5555Неудача... Энергия вырвалась и предмет потерял 1 уровень."
+    failed_break: "&#8B0000Катастрофа! Предмет не выдержал энергии и рассыпался в прах!"
+    sphere_success: "&#55FF55Успех! Сфера усилилась до {level} уровня!"
+    sphere_failed_safe: "&#FFAA00Эссенция сгорела, но сфера уцелела."
+    sphere_failed_downgrade: "&#FF5555Энергия вырвалась! Сфера потеряла уровень."
+    sphere_failed_break: "&#8B0000Сфера не выдержала и разрушилась!"
+
+spheres:
+  void:
+    1:
+      name: "&5Сфера Хранителя &7(Ур. 1)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19"
+      bonus_chance: 10
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fСкорость: &a+5%"
+        - " &#efab14▪ &fУрон: &a+1"
+        - " &#efab14▪ &fБроня: &a+1"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_MOVEMENT_SPEED: { amount: 0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ATTACK_DAMAGE: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 0, break: 15 }
+    2:
+      name: "&5Сфера Хранителя &6(Ур. 2)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19"
+      bonus_chance: 20
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fСкорость: &a+10%"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fБроня: &a+2"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_MOVEMENT_SPEED: { amount: 0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 35, downgrade: 25, break: 20 }
+    3:
+      name: "&5&lСфера Хранителя &4(МАКС)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19"
+      bonus_chance: 35
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fСкорость: &a+15%"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fБроня: &a+3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_MOVEMENT_SPEED: { amount: 0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&5&l✦ Супер-Сфера Хранителя ✦"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVlOGNjOTliYjQyZGRhMmFhZmJmZjQ1Nzc1Njc3NmIyOGM4ZTM0ZWUyNDVjYzU1M2QyNjk0ZTZiMDRiNzIifX19"
+      bonus_chance: 50
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fСкорость: &a+20%"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fБроня: &a+4"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСкорость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_MOVEMENT_SPEED: { amount: 0.2, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  ice:
+    1:
+      name: "&bСфера Мумии &7(Ур. 1)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0="
+      bonus_chance: 10
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+1"
+        - " &#efab14▪ &fТвердость брони: &a+1"
+        - " &#efab14▪ &fМакс. здоровье: &a+1"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 0, break: 15 }
+    2:
+      name: "&bСфера Мумии &6(Ур. 2)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0="
+      bonus_chance: 20
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+3"
+        - " &#efab14▪ &fТвердость брони: &a+2"
+        - " &#efab14▪ &fМакс. здоровье: &a+2"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 35, downgrade: 25, break: 20 }
+    3:
+      name: "&b&lСфера Мумии &4(МАКС)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0="
+      bonus_chance: 35
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+5"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fМакс. здоровье: &a+3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ARMOR: { amount: 5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&b&l✦ Супер-Сфера Мумии ✦"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0="
+      bonus_chance: 50
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+7"
+        - " &#efab14▪ &fТвердость брони: &a+4"
+        - " &#efab14▪ &fМакс. здоровье: &a+4"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fУстойчивость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ARMOR: { amount: 7.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  blood:
+    1:
+      name: "&cСфера Паладина &7(Ур. 1)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0="
+      bonus_chance: 10
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fМакс. здоровье: &a+2"
+        - " &#efab14▪ &fБроня: &a+1"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_MAX_HEALTH: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 0, break: 15 }
+    2:
+      name: "&cСфера Паладина &6(Ур. 2)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0="
+      bonus_chance: 20
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fМакс. здоровье: &a+4"
+        - " &#efab14▪ &fБроня: &a+2"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_MAX_HEALTH: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 35, downgrade: 25, break: 20 }
+    3:
+      name: "&c&lСфера Паладина &4(МАКС)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0="
+      bonus_chance: 35
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fМакс. здоровье: &a+6"
+        - " &#efab14▪ &fБроня: &a+3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_MAX_HEALTH: { amount: 6.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&c&l✦ Супер-Сфера Паладина ✦"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiYWViNGEzNWRhOGE4NWQxNGJkY2NmNzE4NGY1NTQ1MDg4Zjk1NGRhNTUxNDRmMjM1YzI5ODNmZGI4ZTA1YiJ9fX0="
+      bonus_chance: 50
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fМакс. здоровье: &a+10"
+        - " &#efab14▪ &fБроня: &a+4"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fРегенерация I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_MAX_HEALTH: { amount: 10.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  poison:
+    1:
+      name: "&aСфера Льда &7(Ур. 1)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ=="
+      bonus_chance: 10
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+1"
+        - " &#efab14▪ &fСкорость атаки: &a+5%"
+        - " &#efab14▪ &fБроня: &c-1"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 0, break: 15 }
+    2:
+      name: "&aСфера Льда &6(Ур. 2)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ=="
+      bonus_chance: 20
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fСкорость атаки: &a+10%"
+        - " &#efab14▪ &fБроня: &c-2"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 35, downgrade: 25, break: 20 }
+    3:
+      name: "&a&lСфера Льда &4(МАКС)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ=="
+      bonus_chance: 35
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fСкорость атаки: &a+15%"
+        - " &#efab14▪ &fБроня: &c-3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Сфера Льда ✦"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ=="
+      bonus_chance: 50
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+5"
+        - " &#efab14▪ &fСкорость атаки: &a+20%"
+        - " &#efab14▪ &fБроня: &c-3"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.2, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  fire:
+    1:
+      name: "&6Сфера Лавы &7(Ур. 1)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ=="
+      bonus_chance: 10
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fСкорость атаки: &a+5%"
+        - " &#efab14▪ &fМакс. здоровье: &c-1"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 0, break: 15 }
+    2:
+      name: "&6Сфера Лавы &6(Ур. 2)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ=="
+      bonus_chance: 20
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fСкорость атаки: &a+10%"
+        - " &#efab14▪ &fМакс. здоровье: &c-2"
+        - ""
+        - "&fШанс улучшения: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 35, downgrade: 25, break: 20 }
+    3:
+      name: "&6&lСфера Лавы &4(МАКС)"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ=="
+      bonus_chance: 35
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+5"
+        - " &#efab14▪ &fСкорость атаки: &a+15%"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&6&l✦ Супер-Сфера Лавы ✦"
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFmZjJlYjQ5OGU1YzZhMDQ0ODRmMGM5Zjc4NWI0NDg0NzlhYjIxM2RmOTVlYzkxMTc2YTMwOGExMmFkZDcwIn19fQ=="
+      bonus_chance: 50
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+7"
+        - " &#efab14▪ &fСкорость атаки: &a+20%"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - " &#55FF55▪ &fСкорость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 7.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.2, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+talismans:
+  rock:
+    1:
+      name: "&aТалисман Голем"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730001
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+2"
+        - " &#efab14▪ &fТвердость брони: &a+1"
+        - " &#efab14▪ &fАнти-отбрасывание: &a+5%"
+        - " &#efab14▪ &fСкорость атаки: &c-5%"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_KNOCKBACK_RESISTANCE: { amount: 0.05, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Голем &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730001
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+3"
+        - " &#efab14▪ &fТвердость брони: &a+2"
+        - " &#efab14▪ &fАнти-отбрасывание: &a+10%"
+        - " &#efab14▪ &fСкорость атаки: &c-10%"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_KNOCKBACK_RESISTANCE: { amount: 0.1, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Голем &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730001
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+4"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fАнти-отбрасывание: &a+15%"
+        - " &#efab14▪ &fСкорость атаки: &c-15%"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_KNOCKBACK_RESISTANCE: { amount: 0.15, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Голем ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730001
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+4"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fАнти-отбрасывание: &a+15%"
+        - " &#efab14▪ &fСкорость атаки: &c-15%"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fУстойчивость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_KNOCKBACK_RESISTANCE: { amount: 0.15, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+
+  krait:
+    1:
+      name: "&aТалисман Коготь"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730002
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fБроня: &a+1"
+        - " &#efab14▪ &fТвердость брони: &a+1"
+        - " &#efab14▪ &fСкорость атаки: &c-5%"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Коготь &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730002
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fБроня: &a+2"
+        - " &#efab14▪ &fТвердость брони: &a+2"
+        - " &#efab14▪ &fСкорость атаки: &c-10%"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Коготь &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730002
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fБроня: &a+3"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fСкорость атаки: &c-15%"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Коготь ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730002
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fБроня: &a+3"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fСкорость атаки: &c-15%"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: -0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+
+  dionysus:
+    1:
+      name: "&aТалисман Ярость"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730003
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fСкорость атаки: &a+5%"
+        - " &#efab14▪ &fСкорость бега: &c-3%"
+        - " &#efab14▪ &fМакс. здоровье: &c-1"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.05, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MOVEMENT_SPEED: { amount: -0.03, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Ярость &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730003
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fСкорость атаки: &a+10%"
+        - " &#efab14▪ &fСкорость бега: &c-6%"
+        - " &#efab14▪ &fМакс. здоровье: &c-2"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.1, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MOVEMENT_SPEED: { amount: -0.06, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Ярость &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730003
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fСкорость атаки: &a+15%"
+        - " &#efab14▪ &fСкорость бега: &c-9%"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MOVEMENT_SPEED: { amount: -0.09, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Ярость ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730003
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fСкорость атаки: &a+15%"
+        - " &#efab14▪ &fСкорость бега: &c-9%"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - " &#55FF55▪ &fСкорость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ATTACK_SPEED: { amount: 0.15, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MOVEMENT_SPEED: { amount: -0.09, operation: ADD_SCALAR, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  pufferfish:
+    1:
+      name: "&aТалисман Клык"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730004
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fБроня: &c-1"
+        - " &#efab14▪ &fМакс. здоровье: &c-1"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Клык &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730004
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fБроня: &c-2"
+        - " &#efab14▪ &fМакс. здоровье: &c-2"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Клык &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730004
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fБроня: &c-3"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Клык ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730004
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fБроня: &c-3"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  cobra:
+    1:
+      name: "&aТалисман Жнец"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730005
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fМакс. здоровье: &c-3"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Жнец &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730005
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+5"
+        - " &#efab14▪ &fМакс. здоровье: &c-4"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Жнец &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730005
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+6"
+        - " &#efab14▪ &fМакс. здоровье: &c-5"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 6.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Жнец ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730005
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+6"
+        - " &#efab14▪ &fМакс. здоровье: &c-5"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - " &#55FF55▪ &fРегенерация I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 6.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: -5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  aegis:
+    1:
+      name: "&aТалисман Щит"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730006
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+2"
+        - " &#efab14▪ &fТвердость брони: &a+1"
+        - " &#efab14▪ &fМакс. здоровье: &a+1"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 1.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 70, downgrade: 0, break: 10 }
+    2:
+      name: "&aТалисман Щит &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730006
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+3"
+        - " &#efab14▪ &fТвердость брони: &a+2"
+        - " &#efab14▪ &fМакс. здоровье: &a+2"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 40, downgrade: 20, break: 20 }
+    3:
+      name: "&a&lТалисман Щит &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730006
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+4"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fМакс. здоровье: &a+3"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&a&l✦ Супер-Талисман Щит ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730006
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fБроня: &a+4"
+        - " &#efab14▪ &fТвердость брони: &a+3"
+        - " &#efab14▪ &fМакс. здоровье: &a+3"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fУстойчивость I &7(постоянно)"
+        - " &#55FF55▪ &fРегенерация I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR_TOUGHNESS: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+
+  rocket:
+    1:
+      name: "&6Талисман Rocket"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730007
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+2"
+        - " &#efab14▪ &fМакс. здоровье: &a+3"
+        - " &#efab14▪ &fБроня: &a+2"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 2.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 60, downgrade: 10, break: 10 }
+    2:
+      name: "&6Талисман Rocket &6(II)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730007
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+3"
+        - " &#efab14▪ &fМакс. здоровье: &a+4"
+        - " &#efab14▪ &fБроня: &a+3"
+        - ""
+        - "&fШанс успешной ковки: &a{success}%"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 3.0, operation: ADD_NUMBER, slot: OFF_HAND }
+      upgrade: { success: 30, downgrade: 30, break: 20 }
+    3:
+      name: "&6&lТалисман Rocket &4(МАКС)"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730007
+      lore:
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fМакс. здоровье: &a+5"
+        - " &#efab14▪ &fБроня: &a+4"
+        - ""
+        - "&cМаксимум обычной ковки."
+        - "&fМожно пробудить до Супер-формы."
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 5.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+    4:
+      name: "&6&l✦ Супер-Талисман Rocket ✦"
+      material: TOTEM_OF_UNDYING
+      custom_model_data: 730007
+      lore:
+        - "&8Пробуждённая форма"
+        - ""
+        - "&fХарактеристики:"
+        - " &#efab14▪ &fУрон: &a+4"
+        - " &#efab14▪ &fМакс. здоровье: &a+6"
+        - " &#efab14▪ &fБроня: &a+4"
+        - ""
+        - "&fЭффекты зелий:"
+        - " &#55FF55▪ &fСила I &7(постоянно)"
+        - " &#55FF55▪ &fУстойчивость I &7(постоянно)"
+        - " &#55FF55▪ &fСкорость I &7(постоянно)"
+        - ""
+        - "&4&lМАКСИМАЛЬНЫЙ УРОВЕНЬ"
+      attributes:
+        GENERIC_ATTACK_DAMAGE: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_MAX_HEALTH: { amount: 6.0, operation: ADD_NUMBER, slot: OFF_HAND }
+        GENERIC_ARMOR: { amount: 4.0, operation: ADD_NUMBER, slot: OFF_HAND }
