@@ -1,0 +1,309 @@
+menu_title: • Талисманы
+open_command: talismanshop
+register_command: true
+size: 54
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: BOOK
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Талисманы — магические артефакты,'
+      - '&f дающие мощные пассивные эффекты'
+      - '&f и характеристики.'
+      - ''
+      - '&fКак использовать:'
+      - '&7• &fДержите талисман в &#00F15Eинвентаре'
+      - '&7• &fили во &#00F15Eвторой руке'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+
+  # =================================
+  #           РЯД 1 (слоты 19, 21, 23, 25)
+  # =================================
+  Талисман Голем:
+    slots:
+    - 19
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Талисман Голем &7- &#00F15E850 осколков'
+    lore:
+      - ''
+      - '&f Защитный талисман для'
+      - '&f настоящих танков.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fБроня: &#00F15E+2'
+      - '&7• &fТвёрдость брони: &#00F15E+1'
+      - '&7• &fАнти-отбрасывание: &#00F15E+5%'
+      - '&7• &fСкорость атаки: &#FF4B4B-5%'
+      - '&7• &fЦена: &#00F15E850 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman rock 1'
+      - '[console] p take %player_name% 850'
+      - '[message] &fВы купили &#00F15EТалисман Голем&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '850'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Талисман Коготь:
+    slots:
+    - 21
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&F&A&8&6&8Талисман Коготь &7- &#00F15E900 осколков'
+    lore:
+      - ''
+      - '&f Универсальный талисман для'
+      - '&f боя и защиты.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fБроня: &#00F15E+1'
+      - '&7• &fТвёрдость брони: &#00F15E+1'
+      - '&7• &fСкорость атаки: &#FF4B4B-5%'
+      - '&7• &fЦена: &#00F15E900 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman krait 1'
+      - '[console] p take %player_name% 900'
+      - '[message] &fВы купили &#00F15EТалисман Коготь&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '900'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Талисман Ярость:
+    slots:
+    - 23
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&2&A&A&6&7Талисман Ярость &7- &#00F15E760 осколков'
+    lore:
+      - ''
+      - '&f Атакующий талисман для'
+      - '&f настоящих берсерков.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fСкорость атаки: &#00F15E+5%'
+      - '&7• &fСкорость бега: &#FF4B4B-3%'
+      - '&7• &fМакс. здоровье: &#FF4B4B-1'
+      - '&7• &fЦена: &#00F15E760 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman dionysus 1'
+      - '[console] p take %player_name% 760'
+      - '[message] &fВы купили &#00F15EТалисман Ярость&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '760'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Талисман Клык:
+    slots:
+    - 25
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Талисман Клык &7- &#00F15E700 осколков'
+    lore:
+      - ''
+      - '&f Простой атакующий талисман'
+      - '&f с бонусом урона.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fБроня: &#FF4B4B-1'
+      - '&7• &fМакс. здоровье: &#FF4B4B-1'
+      - '&7• &fЦена: &#00F15E700 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman pufferfish 1'
+      - '[console] p take %player_name% 700'
+      - '[message] &fВы купили &#00F15EТалисман Клык&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '700'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  # =================================
+  #           РЯД 2 (слоты 28, 30, 32, 34)
+  # =================================
+  Талисман Жнец:
+    slots:
+    - 28
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&8&A&D&6&4Талисман Жнец &7- &#00F15E1150 осколков'
+    lore:
+      - ''
+      - '&f Мощный атакующий талисман'
+      - '&f для истинных убийц.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fУрон: &#00F15E+4'
+      - '&7• &fМакс. здоровье: &#FF4B4B-3'
+      - '&7• &fЦена: &#00F15E1150 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman cobra 1'
+      - '[console] p take %player_name% 1150'
+      - '[message] &fВы купили &#00F15EТалисман Жнец&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1150'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Талисман Щит:
+    slots:
+    - 30
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Талисман Щит &7- &#00F15E320 осколков'
+    lore:
+      - ''
+      - '&f Базовый защитный талисман'
+      - '&f для новичков сервера.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fБроня: &#00F15E+2'
+      - '&7• &fТвёрдость брони: &#00F15E+1'
+      - '&7• &fМакс. здоровье: &#00F15E+1'
+      - '&7• &fЦена: &#00F15E320 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman aegis 1'
+      - '[console] p take %player_name% 320'
+      - '[message] &fВы купили &#00F15EТалисман Щит&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '320'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Талисман Rocket:
+    slots:
+    - 32
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Талисман Rocket &7- &#00F15E1950 осколков'
+    lore:
+      - ''
+      - '&f Легендарный талисман высшего'
+      - '&f уровня для настоящих ценителей.'
+      - ''
+      - '&fЭффекты:'
+      - '&7• &fУрон: &#00F15E+2'
+      - '&7• &fМакс. здоровье: &#00F15E+3'
+      - '&7• &fБроня: &#00F15E+2'
+      - '&7• &fЦена: &#00F15E1950 осколков'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fОсколков: &#00F15E%playerpoints_points%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    left_click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] talisman give %player_name% talisman rocket 1'
+      - '[console] p take %player_name% 1950'
+      - '[message] &fВы купили &#00F15EТалисман Rocket&f!'
+    left_click_requirement:
+      requirements:
+        points_check:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '1950'
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно осколков!'
+
+  Назад /shop:
+    slots:
+    - 49
+    material: ARROW
+    model_data: 733001
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop'
+    lore:
+      - ''
+      - '&f Вернуться в донат-магазин.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop'
