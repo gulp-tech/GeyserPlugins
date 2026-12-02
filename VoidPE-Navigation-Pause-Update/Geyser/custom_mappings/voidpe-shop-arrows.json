@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "items": {
+    "minecraft:arrow": [
+      {
+        "name": "voidpe_shop_back",
+        "custom_model_data": 733001,
+        "icon": "voidpe_shop_back",
+        "allow_offhand": false,
+        "creative_category": 4,
+        "texture_size": 64
+      }
+    ],
+    "minecraft:ender_chest": [
+      {
+        "name": "voidpe_shop_forward",
+        "custom_model_data": 733002,
+        "icon": "voidpe_shop_forward",
+        "allow_offhand": false,
+        "creative_category": 4,
+        "texture_size": 64
+      }
+    ]
+  }
+}
