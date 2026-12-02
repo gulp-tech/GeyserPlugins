@@ -1330,6 +1330,7 @@ loot:
         id: minecraft:player_head
         count: 64
         components:
+          minecraft:custom_model_data: '{floats:[731001.0f]}'
           minecraft:profile: '{id:[I;-482230824,673596932,-1303129441,874036205],name:"",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI1NDdiOTJhODI0OTYyZjQ3YzY4NmY4MmU0YzMzMzZjODBmMTMxZmY5NTAyNWExNDM1NmNkYzM3MTE3OTc3NSJ9fX0="}]}'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"
             Используется при улучшении",underlined:0b}],text:""},{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"
@@ -1493,18 +1494,23 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
-          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+          minecraft:custom_model_data: '{floats:[730006.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:d9d04674-3a34-3e07-ac09-84e26b892405",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:e1099e44-9df2-3410-ae30-2a81711bd7fe",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:1.0d,id:"minecraft:922ab274-7d83-3335-8128-bce2e6a66cd1",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
-            ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Твердость
-            брони: ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
-            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"0%"}],text:""}]'
-          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
-          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+            брони: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
+            здоровье: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
           minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
             Щит",underlined:0b}],text:""}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
           minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"talisman","lmtalisman:talisman_id":"aegis"}}'
         schema_version: 1
       chance: 50
@@ -1529,21 +1535,23 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
-          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+          minecraft:custom_model_data: '{floats:[730003.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e110e351-9684-37bf-85ee-e81ad795b8ce",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:0.05d,id:"minecraft:6e22e99e-03d9-3513-8cab-36c9f1d49287",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"},{amount:-0.03d,id:"minecraft:59e1af0c-6aeb-35a3-a704-ef118f73687a",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:movement_speed"},{amount:-1.0d,id:"minecraft:5d6b8363-4ce9-397b-9464-b11d8bbb749e",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Урон:
-            ",underlined:0b},{color:"green",italic:0b,text:"+3"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
-            атаки: ",underlined:0b},{color:"green",italic:0b,text:"+10%"}],text:""},{extra:["
+            атаки: ",underlined:0b},{color:"green",italic:0b,text:"+5%"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
-            бега: ",underlined:0b},{color:"red",italic:0b,text:"-10%"}],text:""},{extra:["
+            бега: ",underlined:0b},{color:"red",italic:0b,text:"-3%"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
-            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-2"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
-            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"0%"}],text:""}]'
-          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-1"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
           minecraft:enchantments: '{"minecraft:unbreaking":1}'
           minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
             Ярость",underlined:0b}],text:""}'
@@ -1557,15 +1565,17 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
-          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+          minecraft:custom_model_data: '{floats:[730005.0f]}'
+          minecraft:attribute_modifiers: '[{amount:4.0d,id:"minecraft:87c76e5e-b4a8-3fa7-95bc-5729263832b3",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-3.0d,id:"minecraft:3df5cc39-11a8-34ad-9174-cdb4276c86b4",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Урон:
-            ",underlined:0b},{color:"green",italic:0b,text:"+6"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+4"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
-            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-8"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
-            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"0%"}],text:""}]'
-          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-3"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
           minecraft:enchantments: '{"minecraft:unbreaking":1}'
           minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
             Жнец",underlined:0b}],text:""}'
@@ -1579,22 +1589,23 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
-          minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Древний
-            артефакт",underlined:0b}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+          minecraft:custom_model_data: '{floats:[730001.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e4856a0b-55cb-3987-993d-3d601977f849",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:acb0abd4-c2f1-397b-a02f-2302deb474be",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:0.05d,id:"minecraft:98cf814d-8fb5-3887-85fe-bc25f8376546",operation:"add_value",slot:"offhand",type:"minecraft:knockback_resistance"},{amount:-0.05d,id:"minecraft:6737ad2b-2e59-385b-8238-8f1e064717c9",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
-            ",underlined:0b},{color:"green",italic:0b,text:"+4"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Твердость
-            брони: ",underlined:0b},{color:"green",italic:0b,text:"+3"}],text:""},{extra:["
+            брони: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Анти-отбрасывание:
-            ",underlined:0b},{color:"green",italic:0b,text:"+10%"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+5%"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
-            атаки: ",underlined:0b},{color:"red",italic:0b,text:"-20%"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
-            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"0%"}],text:""}]'
-          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+            атаки: ",underlined:0b},{color:"red",italic:0b,text:"-5%"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
           minecraft:enchantments: '{"minecraft:unbreaking":1}'
           minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
             Голем",underlined:0b}],text:""}'
@@ -1848,18 +1859,20 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
-          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+          minecraft:custom_model_data: '{floats:[730004.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:a3e4c09a-4537-3724-81f3-77c9af857add",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-1.0d,id:"minecraft:4ef9afcf-31f2-3f9a-addd-0d78ec4eb9d6",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:-1.0d,id:"minecraft:33245531-567d-3b25-a68c-d4baf7d48d1e",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Урон:
-            ",underlined:0b},{color:"green",italic:0b,text:"+5"}],text:""},{extra:["
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
-            ",underlined:0b},{color:"red",italic:0b,text:"-2"}],text:""},{extra:["
+            ",underlined:0b},{color:"red",italic:0b,text:"-1"}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
             ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
-            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-4"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
-            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"0%"}],text:""}]'
-          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-1"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
           minecraft:enchantments: '{"minecraft:unbreaking":1}'
           minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
             Клык",underlined:0b}],text:""}'

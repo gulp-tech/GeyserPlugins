@@ -840,6 +840,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730001.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e4856a0b-55cb-3987-993d-3d601977f849",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:acb0abd4-c2f1-397b-a02f-2302deb474be",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:0.05d,id:"minecraft:98cf814d-8fb5-3887-85fe-bc25f8376546",operation:"add_value",slot:"offhand",type:"minecraft:knockback_resistance"},{amount:-0.05d,id:"minecraft:6737ad2b-2e59-385b-8238-8f1e064717c9",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -869,6 +870,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730005.0f]}'
           minecraft:attribute_modifiers: '[{amount:4.0d,id:"minecraft:87c76e5e-b4a8-3fa7-95bc-5729263832b3",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-3.0d,id:"minecraft:3df5cc39-11a8-34ad-9174-cdb4276c86b4",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -892,6 +894,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730002.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:beaaad90-aae9-309c-928b-5e29c2e3aee1",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:1.0d,id:"minecraft:3793f0f0-9632-3cf3-96b0-0adb1ac075e9",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:010a6945-b120-317c-9d88-8270ff8c1c8e",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:-0.05d,id:"minecraft:27c99893-2ce7-302c-94fd-d93e6723d6d9",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -921,6 +924,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730006.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:d9d04674-3a34-3e07-ac09-84e26b892405",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:e1099e44-9df2-3410-ae30-2a81711bd7fe",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:1.0d,id:"minecraft:922ab274-7d83-3335-8128-bce2e6a66cd1",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -947,6 +951,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730003.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e110e351-9684-37bf-85ee-e81ad795b8ce",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:0.05d,id:"minecraft:6e22e99e-03d9-3513-8cab-36c9f1d49287",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"},{amount:-0.03d,id:"minecraft:59e1af0c-6aeb-35a3-a704-ef118f73687a",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:movement_speed"},{amount:-1.0d,id:"minecraft:5d6b8363-4ce9-397b-9464-b11d8bbb749e",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -976,6 +981,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730007.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:ac08d1ac-5b6c-3995-b8dc-6bd54318b649",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:3.0d,id:"minecraft:920fb860-01e2-3dd2-8ce4-d14a1fea3fde",operation:"add_value",slot:"offhand",type:"minecraft:max_health"},{amount:2.0d,id:"minecraft:2094c73f-d8f1-3d77-a910-87cfb0d786cd",operation:"add_value",slot:"offhand",type:"minecraft:armor"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
@@ -1002,6 +1008,7 @@ loot:
         id: minecraft:totem_of_undying
         count: 1
         components:
+          minecraft:custom_model_data: '{floats:[730004.0f]}'
           minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:a3e4c09a-4537-3724-81f3-77c9af857add",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-1.0d,id:"minecraft:4ef9afcf-31f2-3f9a-addd-0d78ec4eb9d6",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:-1.0d,id:"minecraft:33245531-567d-3b25-a68c-d4baf7d48d1e",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
           minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
             ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
