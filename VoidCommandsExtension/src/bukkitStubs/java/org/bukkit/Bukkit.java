@@ -11,5 +11,6 @@ public final class Bukkit {
     public static PluginManager getPluginManager() { throw new UnsupportedOperationException(); }
     public static BukkitScheduler getScheduler() { throw new UnsupportedOperationException(); }
     public static CommandMap getCommandMap() { throw new UnsupportedOperationException(); }
+    public static Player getPlayerExact(String name) { throw new UnsupportedOperationException(); }
     public static Player getPlayer(UUID id) { throw new UnsupportedOperationException(); }
 }

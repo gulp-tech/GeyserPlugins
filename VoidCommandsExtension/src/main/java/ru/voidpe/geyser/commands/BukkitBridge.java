@@ -9,13 +9,13 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.server.TabCompleteEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 /** All Bukkit API and tab-complete calls are confined to the server main thread. */
 final class BukkitBridge implements Listener {
@@ -67,11 +67,15 @@ final class BukkitBridge implements Listener {
             List<String> values;
             try {
                 values = SuggestionText.cachedCompletion(completedByLine, commandLine,
-                        () -> Bukkit.getCommandMap().tabComplete(player, commandLine),
+                        () -> complete(player, target.command(), commandLine),
                         extension.config().maxSuggestions());
             } catch (RuntimeException e) {
                 if (extension.config().verbose()) {
                     extension.logger().warning("VoidCommands: tabComplete failed for " + commandLine + ": " + e);
+                }
+                // A failed refresh must not leave previously authorised values visible.
+                if (session.updateValues(target.enumName(), List.of())) {
+                    extension.sendSoftEnum(session, target.enumName(), List.of());
                 }
                 continue;
             }
@@ -89,14 +93,48 @@ final class BukkitBridge implements Listener {
         }
     }
 
+    /** Run the actual player's completer and let Bukkit tab filters inspect its result. */
+    static List<String> complete(Player player, String root, String commandLine) {
+        // SimpleCommandMap expects a command line WITHOUT the chat's leading slash.
+        List<String> result = Bukkit.getCommandMap().tabComplete(player, commandLine);
+        if (result == null) return List.of();
+        TabCompleteEvent event = new TabCompleteEvent(player, "/" + commandLine, result);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return List.of();
+        java.util.ArrayList<String> visible = new java.util.ArrayList<>();
+        for (String value : event.getCompletions()) {
+            if (value == null) continue;
+            // EssentialsX may add "otherPlayer:" for staff. This feature is for own homes only.
+            if (SuggestionPolicy.isHome(root) && value.indexOf(':') >= 0) continue;
+            if (SuggestionPolicy.isClan(root) && value.equalsIgnoreCase("reload") && !player.hasPermission("voidclans.admin")) continue;
+            if (SuggestionPolicy.isPlayerTarget(root)) {
+                Player target = Bukkit.getPlayerExact(value);
+                if (target == null || !target.isOnline() || target.getUniqueId().equals(player.getUniqueId()) || !player.canSee(target)) continue;
+            }
+            visible.add(value);
+        }
+        return visible;
+    }
+
+    private void scheduleAllLater(long ticks) {
+        if (!closed) Bukkit.getScheduler().runTaskLater(schedulerOwner, () -> {
+            if (!closed) extension.scheduleAll();
+        }, ticks);
+    }
+
     @EventHandler
     public void onCommand(PlayerCommandPreprocessEvent event) {
         extension.schedule(event.getPlayer().getUniqueId(), extension.config().refreshAfterCommandTicks());
+        String label = event.getMessage().toLowerCase(java.util.Locale.ROOT).split("\\s+", 2)[0];
+        if (label.equals("/vanish") || label.equals("/v") || label.equals("/setwarp") || label.equals("/delwarp")) {
+            scheduleAllLater(20);
+        }
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         extension.schedule(event.getPlayer().getUniqueId(), 20);
+        scheduleAllLater(20);
     }
 
     @EventHandler
@@ -107,6 +145,7 @@ final class BukkitBridge implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         extension.close(event.getPlayer().getUniqueId());
+        scheduleAllLater(2);
     }
 
     void close() {

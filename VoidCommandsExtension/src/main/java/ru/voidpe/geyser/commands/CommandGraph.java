@@ -36,9 +36,11 @@ final class CommandGraph {
             CommandOverloadData[] overloads = overloads(command);
             if (overloads == null) continue;
             String commandName = command.name().toLowerCase(Locale.ROOT);
+            if (!SuggestionPolicy.supports(commandName)) continue;
             for (int overloadIndex = 0; overloadIndex < overloads.length; overloadIndex++) {
                 CommandParamData[] path = overloads[overloadIndex].getOverloads();
-                int depth = Math.min(path.length, config.maxDepth());
+                // Only the first argument can be refreshed without knowing what the player typed.
+                int depth = Math.min(path.length, 1);
                 for (int parameterIndex = 0; parameterIndex < depth; parameterIndex++) {
                     CommandParamData parameter = path[parameterIndex];
                     if (!isFreeForm(parameter)) continue;
@@ -72,8 +74,7 @@ final class CommandGraph {
             return false;
         }
         CommandParamType type = parameter.getType().getParamType();
-        return type == CommandParamType.STRING || type == CommandParamType.TEXT
-                || type == CommandParamType.MESSAGE || type == CommandParamType.FILE_PATH;
+        return type == CommandParamType.STRING;
     }
 
     private static CommandOverloadData[] overloads(ServerDefineCommandsEvent.CommandInfo command) {

@@ -13,7 +13,7 @@ record CommandConfig(boolean enabled, int maxDepth, int maxTargets, int maxSugge
                      long periodicRefreshTicks, boolean verbose) {
 
     static CommandConfig load(VoidCommandsExtension extension) {
-        CommandConfig defaults = new CommandConfig(true, 4, 1024, 100, 8, 2, 6000, false);
+        CommandConfig defaults = new CommandConfig(true, 1, 1024, 100, 8, 2, 1200, false);
         try {
             Path folder = extension.dataFolder();
             Files.createDirectories(folder);
@@ -44,8 +44,8 @@ record CommandConfig(boolean enabled, int maxDepth, int maxTargets, int maxSugge
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             writer.write("# VoidCommandsExtension — настоящие Bukkit tab-completion для Bedrock\n");
             writer.write("enabled=true\n");
-            writer.write("# Сколько аргументов каждой ветки команды обогащать (1 = только первый).\n");
-            writer.write("max-depth=4\n");
+            writer.write("# Версия 1.0.3 обрабатывает только первый аргумент.\n");
+            writer.write("max-depth=1\n");
             writer.write("# Общий предохранитель от слишком большого AvailableCommandsPacket.\n");
             writer.write("max-targets=1024\n");
             writer.write("# Максимум значений в одном per-player soft enum.\n");
@@ -55,7 +55,7 @@ record CommandConfig(boolean enabled, int maxDepth, int maxTargets, int maxSugge
             writer.write("# Повтор после выполнения команды: /sethome, /delhome, /warp и т.д.\n");
             writer.write("refresh-after-command-ticks=2\n");
             writer.write("# Фоновое обновление внешних изменений; 0 = выключить.\n");
-            writer.write("periodic-refresh-ticks=6000\n");
+            writer.write("periodic-refresh-ticks=1200\n");
             writer.write("verbose=false\n");
         }
     }

@@ -3,6 +3,7 @@ package ru.voidpe.geyser.commands;
 import org.cloudburstmc.protocol.bedrock.data.command.SoftEnumUpdateType;
 import org.cloudburstmc.protocol.bedrock.packet.UpdateSoftEnumPacket;
 import org.geysermc.event.subscribe.Subscribe;
+import org.geysermc.event.PostOrder;
 import org.geysermc.geyser.api.connection.GeyserConnection;
 import org.geysermc.geyser.api.event.bedrock.SessionDisconnectEvent;
 import org.geysermc.geyser.api.event.downstream.ServerDefineCommandsEvent;
@@ -23,7 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class VoidCommandsExtension implements Extension {
     private final Map<UUID, SuggestionSession> sessions = new ConcurrentHashMap<>();
-    private volatile CommandConfig config = new CommandConfig(true, 4, 1024, 100, 8, 2, 6000, false);
+    private volatile CommandConfig config = new CommandConfig(true, 1, 1024, 100, 8, 2, 1200, false);
     private volatile BukkitBridge bridge;
     private volatile boolean enabled;
     private volatile Method sendUpstreamPacket;
@@ -40,7 +41,7 @@ public final class VoidCommandsExtension implements Extension {
         try {
             bridge = new BukkitBridge(this);
             logger().info("VoidCommands включён: Bukkit tab-completion для аргументов Bedrock-команд, "
-                    + "глубина " + config.maxDepth() + ", до " + config.maxSuggestions() + " значений.");
+                    + "первый аргумент, до " + config.maxSuggestions() + " значений.");
         } catch (Throwable t) {
             enabled = false;
             logger().error("VoidCommands требует Geyser-Spigot на том же Purpur-сервере; расширение отключено: "
@@ -48,7 +49,7 @@ public final class VoidCommandsExtension implements Extension {
         }
     }
 
-    @Subscribe
+    @Subscribe(postOrder = PostOrder.LAST, ignoreCancelled = true)
     public void onDefineCommands(ServerDefineCommandsEvent event) {
         if (!enabled || bridge == null) return;
         GeyserConnection connection = event.connection();
@@ -58,13 +59,16 @@ public final class VoidCommandsExtension implements Extension {
         SuggestionSession session = sessions.computeIfAbsent(playerId, id -> new SuggestionSession(id, connection));
         if (session.closed()) return;
         session.connection(connection);
+        // Cancel old refresh batches and avoid cached values in a new permission graph.
+        session.nextGeneration();
+        session.values.clear();
         List<DynamicParam> targets = CommandGraph.attach(event.commands(), session.values, config, this);
         session.targets(targets);
         if (config.verbose()) {
             logger().info("VoidCommands: " + connection.bedrockUsername() + ": "
                     + targets.size() + " динамических аргументов.");
         }
-        bridge.scheduleRefresh(session, 1);
+        bridge.scheduleRefresh(session, 5);
     }
 
     @Subscribe

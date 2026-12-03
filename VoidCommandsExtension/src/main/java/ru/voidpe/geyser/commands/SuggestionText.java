@@ -19,10 +19,9 @@ final class SuggestionText {
         Set<String> unique = new LinkedHashSet<>();
         for (String candidate : raw) {
             if (candidate == null) continue;
-            String value = candidate.replace('\r', ' ').replace('\n', ' ').replace("\0", "").trim();
-            if (value.isEmpty()) continue;
-            if (value.length() > MAX_VALUE_LENGTH) value = value.substring(0, MAX_VALUE_LENGTH).trim();
-            if (value.isEmpty()) continue;
+            String value = candidate.trim();
+            // Do not truncate or rewrite suggestions into a different command argument.
+            if (value.isEmpty() || value.length() > MAX_VALUE_LENGTH || value.chars().anyMatch(Character::isISOControl)) continue;
             unique.add(value);
             if (unique.size() >= limit) break;
         }
@@ -40,16 +39,12 @@ final class SuggestionText {
     }
 
     static String enumName(String command, int overload, int parameter) {
-        String safe = command.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_.-]", "_");
-        if (safe.isEmpty()) safe = "command";
-        if (safe.length() > 40) {
-            safe = safe.substring(0, 32) + "_" + Integer.toHexString(command.hashCode());
-        }
-        return "voidpe_" + safe + "_" + overload + "_" + parameter;
+        String digest = java.util.UUID.nameUUIDFromBytes(command.toLowerCase(Locale.ROOT).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString().replace("-", "");
+        return "vpc_" + digest + "_" + overload + "_" + parameter;
     }
 
     static String commandLine(String command, List<String> prefix) {
-        StringBuilder result = new StringBuilder("/").append(command);
+        StringBuilder result = new StringBuilder(command);
         for (String token : prefix) result.append(' ').append(quote(token));
         return result.append(' ').toString();
     }
