@@ -1,0 +1,15 @@
+com\example\lmboss\BedrockUtils.class
+com\example\lmboss\BedrockManager.class
+com\example\lmboss\Boss.class
+com\example\lmboss\BossManager.class
+com\example\lmboss\BossManager$1.class
+com\example\lmboss\ColorUtils.class
+com\example\lmboss\BossType.class
+com\example\lmboss\ItemManager.class
+com\example\lmboss\AltarListener.class
+com\example\lmboss\BossListener.class
+com\example\lmboss\BossManager$2.class
+com\example\lmboss\LMboss.class
+com\example\lmboss\BossCommand.class
+com\example\lmboss\AltarManager.class
+com\example\lmboss\BossManager$3.class

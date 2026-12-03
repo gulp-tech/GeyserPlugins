@@ -1,0 +1,26 @@
+name: LMboss
+version: 1.3.0
+main: com.example.lmboss.LMboss
+api-version: '1.21'
+authors: [YourName]
+description: Плагин на кастомных боссов с алтарем, RGB и поддержкой Bedrock.
+
+softdepend: [PlayerPoints, Geyser-Spigot, floodgate]
+
+commands:
+  boss:
+    description: Управление боссами
+    usage: /boss <spawn|items|setspawn|list|remove|reload|delay>
+    aliases: [lmboss]
+    permission: lmboss.use
+  lmboss:
+    description: Алиас для команды boss
+    usage: /lmboss
+
+permissions:
+  lmboss.admin:
+    description: Полный доступ к управлению боссами
+    default: op
+  lmboss.use:
+    description: Базовый доступ (команда delay)
+    default: true
