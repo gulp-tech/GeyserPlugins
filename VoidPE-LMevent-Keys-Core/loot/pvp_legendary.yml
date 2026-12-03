@@ -1,0 +1,543 @@
+loot:
+  pvp_legendary:
+    '1':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENCHANTED_BOOK
+        meta:
+          ==: ItemMeta
+          meta-type: ENCHANTED
+          stored-enchants:
+            minecraft:efficiency: 5
+      chance: 40
+    '2':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENCHANTED_BOOK
+        meta:
+          ==: ItemMeta
+          meta-type: ENCHANTED
+          stored-enchants:
+            minecraft:multishot: 1
+      chance: 50
+    '3':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_INGOT
+        amount: 16
+      chance: 50
+    '4':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_AXE
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          enchants:
+            minecraft:efficiency: 3
+            minecraft:unbreaking: 1
+      chance: 50
+    '5':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_PICKAXE
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          enchants:
+            minecraft:efficiency: 3
+            minecraft:unbreaking: 1
+      chance: 50
+    '6':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_HELMET
+        meta:
+          ==: ItemMeta
+          meta-type: ARMOR
+          enchants:
+            minecraft:protection: 2
+            minecraft:unbreaking: 1
+      chance: 50
+    '7':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_CHESTPLATE
+        meta:
+          ==: ItemMeta
+          meta-type: ARMOR
+          enchants:
+            minecraft:protection: 3
+            minecraft:unbreaking: 1
+      chance: 50
+    '8':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_LEGGINGS
+        meta:
+          ==: ItemMeta
+          meta-type: ARMOR
+          enchants:
+            minecraft:protection: 3
+            minecraft:unbreaking: 1
+      chance: 50
+    '9':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GHAST_TEAR
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '"§b💧 Сфера очищения"'
+          lore:
+          - '""'
+          - '{"text":"","extra":[" ",{"text":"• ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"Снимает
+            негативные эффекты","italic":false,"color":"gray"}]}'
+          - '""'
+          PublicBukkitValues: |-
+            {
+                "lmpridmet:lmpridmet_id": "cleansing-tear"
+            }
+      chance: 40
+    '10':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TURTLE_EGG
+        amount: 2
+      chance: 50
+    '11':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: FOX_SPAWN_EGG
+      chance: 50
+    '12':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: COPPER_INGOT
+        amount: 16
+      chance: 50
+    '13':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLD_INGOT
+        amount: 16
+      chance: 50
+    '14':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHERITE_SCRAP
+        amount: 5
+      chance: 50
+    '15':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENDER_PEARL
+        amount: 16
+      chance: 50
+    '16':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE
+        amount: 3
+      chance: 50
+    '17':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+        amount: 3
+      chance: 50
+    '18':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TURTLE_SCUTE
+        amount: 4
+      chance: 50
+    '19':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PRISMARINE_CRYSTALS
+        amount: 8
+      chance: 50
+    '20':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: FIRE_CHARGE
+        amount: 16
+      chance: 50
+    '21':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENCHANTED_BOOK
+        meta:
+          ==: ItemMeta
+          meta-type: ENCHANTED
+          stored-enchants:
+            minecraft:infinity: 1
+      chance: 50
+    '22':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+        amount: 3
+      chance: 40
+    '23':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE
+        amount: 3
+      chance: 50
+    '24':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+        amount: 3
+      chance: 50
+    '25':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: EXPERIENCE_BOTTLE
+        amount: 64
+      chance: 40
+    '26':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GUNPOWDER
+        amount: 32
+      chance: 50
+    '27':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: REDSTONE
+        amount: 32
+      chance: 50
+    '28':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DRAGON_BREATH
+        amount: 4
+      chance: 50
+    '29':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SPIDER_EYE
+        amount: 32
+      chance: 50
+    '30':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SUGAR
+        amount: 32
+      chance: 50
+    '31':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: FERMENTED_SPIDER_EYE
+        amount: 16
+      chance: 50
+    '32':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GLASS_BOTTLE
+        amount: 32
+      chance: 50
+    '33':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ECHO_SHARD
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"💀 Осколок дезертира","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"dark_red","bold":false}]}'
+          lore:
+          - '""'
+          - '{"text":"","extra":[" ",{"text":"• ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"Накладывает
+            5 проклятий на врага","italic":false,"color":"gray"}]}'
+          - '{"text":"","extra":[" ",{"text":"• ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"Радиус:
+            ","italic":false,"color":"gray"},{"text":"10 б.","italic":false,"color":"white"}]}'
+          - '{"text":"","extra":[" ",{"text":"• ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"Кулдаун:
+            ","italic":false,"color":"gray"},{"text":"120с","italic":false,"color":"white"}]}'
+          - '""'
+          PublicBukkitValues: |-
+            {
+                "lmpridmet:lmpridmet_id": "deserter-shard"
+            }
+      chance: 40
+    '34':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TURTLE_HELMET
+      chance: 50
+    '35':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GLOWSTONE_DUST
+        amount: 32
+      chance: 50
+    '36':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SLIME_BALL
+        amount: 16
+      chance: 50
+    '37':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TRIPWIRE_HOOK
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"✦ Ключ Зелий ✦","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#FF5555","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AAAAAA","bold":false}]}'
+          - '{"text":"","extra":[{"text":"Открывает тайник алхимика","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#DDDDDD","bold":false}]}'
+          - '{"text":"","extra":[{"text":"с могущественными зельями.","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#DDDDDD","bold":false}]}'
+          - '{"text":"","extra":[{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AAAAAA","bold":false}]}'
+          enchants:
+            minecraft:unbreaking: 1
+          ItemFlags:
+          - HIDE_ENCHANTS
+          custom-model-data: 732004
+          PublicBukkitValues: |-
+            {
+                "lmstash:case_key": "potion"
+            }
+      chance: 20
+    '38':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TRIPWIRE_HOOK
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"✦ Ключ Ресурсов ✦","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#55FF55","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AAAAAA","bold":false}]}'
+          - '{"text":"","extra":[{"text":"Открывает ценный кейс","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#DDDDDD","bold":false}]}'
+          - '{"text":"","extra":[{"text":"с редкими ресурсами.","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#DDDDDD","bold":false}]}'
+          - '{"text":"","extra":[{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AAAAAA","bold":false}]}'
+          enchants:
+            minecraft:unbreaking: 1
+          ItemFlags:
+          - HIDE_ENCHANTS
+          custom-model-data: 732002
+          PublicBukkitValues: |-
+            {
+                "lmstash:case_key": "resource"
+            }
+      chance: 20
+    '39':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PAPER
+        amount: 2
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"Древний Свиток ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#FFD700","bold":false},{"text":"(Ур.
+            2)","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"gray","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"Сливается с талисманами ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"2
+            уровня","italic":false,"color":"yellow"}]}'
+          - '{"text":"","extra":[{"text":"Команда ковки: /talismanupgrade","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"dark_gray","bold":false}]}'
+          PublicBukkitValues: |-
+            {
+                "lmtalisman:item_level": 2,
+                "lmtalisman:item_type": "scroll"
+            }
+      chance: 30
+    '40':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHER_STAR
+        amount: 2
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"Эссенция Хаоса ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AA00FF","bold":false},{"text":"(Ур.
+            2)","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"gray","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"Сливается со сферами ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"2
+            уровня","italic":false,"color":"yellow"}]}'
+          - '{"text":"","extra":[{"text":"Команда ковки: /sphereupgrade","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"dark_gray","bold":false}]}'
+          PublicBukkitValues: |-
+            {
+                "lmtalisman:item_level": 2,
+                "lmtalisman:item_type": "essence"
+            }
+      chance: 30
+    '41':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHER_STAR
+        amount: 2
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"Эссенция Хаоса ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#AA00FF","bold":false},{"text":"(Ур.
+            1)","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"gray","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"Сливается со сферами ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"1
+            уровня","italic":false,"color":"yellow"}]}'
+          - '{"text":"","extra":[{"text":"Команда ковки: /sphereupgrade","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"dark_gray","bold":false}]}'
+          PublicBukkitValues: |-
+            {
+                "lmtalisman:item_level": 1,
+                "lmtalisman:item_type": "essence"
+            }
+      chance: 30
+    '42':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PAPER
+        amount: 2
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          display-name: '{"text":"","extra":[{"text":"Древний Свиток ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"#FFD700","bold":false},{"text":"(Ур.
+            1)","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"gray","bold":false}]}'
+          lore:
+          - '{"text":"","extra":[{"text":"Сливается с талисманами ","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"white","bold":false},{"text":"1
+            уровня","italic":false,"color":"yellow"}]}'
+          - '{"text":"","extra":[{"text":"Команда ковки: /talismanupgrade","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"dark_gray","bold":false}]}'
+          PublicBukkitValues: |-
+            {
+                "lmtalisman:item_level": 1,
+                "lmtalisman:item_type": "scroll"
+            }
+      chance: 40
+    '43':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: BREAD
+        amount: 32
+      chance: 50
+    '44':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLDEN_CARROT
+        amount: 32
+      chance: 50
+    '45':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: COOKED_MUTTON
+        amount: 32
+      chance: 50
+    '46':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENDER_EYE
+        amount: 14
+      chance: 50
+    '47':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_BOOTS
+        meta:
+          ==: ItemMeta
+          meta-type: ARMOR
+          enchants:
+            minecraft:protection: 2
+            minecraft:unbreaking: 1
+      chance: 50
+    '48':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: BLAZE_POWDER
+        amount: 16
+      chance: 50
+    '49':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHER_WART
+        amount: 16
+      chance: 50
+    '50':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_SWORD
+        meta:
+          ==: ItemMeta
+          meta-type: UNSPECIFIC
+          enchants:
+            minecraft:sharpness: 3
+            minecraft:unbreaking: 1
+      chance: 50
+    '51':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: BLAZE_ROD
+        amount: 32
+      chance: 50
+    '52':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLDEN_APPLE
+        amount: 16
+      chance: 30
+    '53':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: CHORUS_FRUIT
+        amount: 24
+      chance: 50
+    '54':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SHULKER_SHELL
+        amount: 8
+      chance: 50

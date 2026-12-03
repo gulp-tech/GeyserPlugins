@@ -333,6 +333,7 @@ loot:
             minecraft:unbreaking: 1
           ItemFlags:
           - HIDE_ENCHANTS
+          custom-model-data: 732004
           PublicBukkitValues: |-
             {
                 "lmstash:case_key": "potion"
@@ -356,6 +357,7 @@ loot:
             minecraft:unbreaking: 1
           ItemFlags:
           - HIDE_ENCHANTS
+          custom-model-data: 732002
           PublicBukkitValues: |-
             {
                 "lmstash:case_key": "resource"

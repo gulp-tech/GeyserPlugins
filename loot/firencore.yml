@@ -1667,6 +1667,7 @@ loot:
             ",underlined:0b},{color:"white",italic:0b,text:"Шанс за одно Ядро: "},{color:"green",italic:0b,text:"+1%"}],text:""},"",{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"
             Используется в наковальне.",underlined:0b}],text:""}]'
           minecraft:custom_name: '{extra:[{bold:0b,color:"#DB3F3F",italic:0b,obfuscated:0b,strikethrough:0b,text:"Я",underlined:0b},{bold:0b,color:"#E5384C",italic:0b,obfuscated:0b,strikethrough:0b,text:"д",underlined:0b},{bold:0b,color:"#F03158",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:0b,color:"#FA2A65",italic:0b,obfuscated:0b,strikethrough:0b,text:"о",underlined:0b}],text:""}'
+          minecraft:custom_model_data: '{floats:[731001.0f]}'
           minecraft:custom_data: '{PublicBukkitValues:{"lmenchanted:upgrade_core":1b}}'
         schema_version: 1
       chance: 50

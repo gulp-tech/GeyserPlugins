@@ -1,0 +1,96 @@
+{
+  "format_version": 1,
+  "items": {
+    "minecraft:totem_of_undying": [
+      {
+        "name": "lm_rock",
+        "custom_model_data": 730001,
+        "icon": "lm_talisman_rock",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_krait",
+        "custom_model_data": 730002,
+        "icon": "lm_talisman_krait",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_dionysus",
+        "custom_model_data": 730003,
+        "icon": "lm_talisman_dionysus",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_pufferfish",
+        "custom_model_data": 730004,
+        "icon": "lm_talisman_pufferfish",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_cobra",
+        "custom_model_data": 730005,
+        "icon": "lm_talisman_cobra",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_aegis",
+        "custom_model_data": 730006,
+        "icon": "lm_talisman_aegis",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_rocket",
+        "custom_model_data": 730007,
+        "icon": "lm_talisman_rocket",
+        "allow_offhand": true,
+        "creative_category": 4
+      }
+    ],
+    "minecraft:player_head": [
+      {
+        "name": "lmenchanted_core",
+        "custom_model_data": 731001,
+        "icon": "lmenchanted_core",
+        "allow_offhand": false,
+        "creative_category": 4,
+        "texture_size": 64
+      }
+    ],
+    "minecraft:tripwire_hook": [
+      {
+        "name": "lm_key_talisman",
+        "custom_model_data": 732001,
+        "icon": "lm_key_talisman",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_key_resource",
+        "custom_model_data": 732002,
+        "icon": "lm_key_resource",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_key_sphere",
+        "custom_model_data": 732003,
+        "icon": "lm_key_sphere",
+        "allow_offhand": true,
+        "creative_category": 4
+      },
+      {
+        "name": "lm_key_potion",
+        "custom_model_data": 732004,
+        "icon": "lm_key_potion",
+        "allow_offhand": true,
+        "creative_category": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+loot:
+  pvp_common:
+    '1':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_INGOT
+        amount: 8
+      chance: 50
+    '2':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_AXE
+      chance: 50
+    '3':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: EXPERIENCE_BOTTLE
+        amount: 32
+      chance: 50
+    '4':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: COPPER_INGOT
+        amount: 8
+      chance: 50
+    '5':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_SWORD
+      chance: 50
+    '6':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_SWORD
+      chance: 50
+    '7':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GHAST_TEAR
+        amount: 6
+      chance: 50
+    '8':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: FERMENTED_SPIDER_EYE
+        amount: 4
+      chance: 50
+    '9':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: RABBIT_FOOT
+        amount: 6
+      chance: 50
+    '10':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHER_STAR
+      chance: 50
+    '11':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: FIREWORK_ROCKET
+        amount: 8
+      chance: 50
+    '12':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TURTLE_SCUTE
+        amount: 4
+      chance: 50
+    '13':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: SHIELD
+      chance: 50
+    '14':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TURTLE_HELMET
+      chance: 50
+    '15':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PHANTOM_MEMBRANE
+        amount: 6
+      chance: 50
+    '16':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENCHANTED_BOOK
+        meta:
+          ==: ItemMeta
+          meta-type: ENCHANTED
+          stored-enchants:
+            minecraft:looting: 3
+      chance: 50
+    '17':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: MAGMA_CREAM
+        amount: 16
+      chance: 50
+    '18':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_SHOVEL
+      chance: 50
+    '19':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_SHOVEL
+      chance: 50
+    '20':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLDEN_CARROT
+        amount: 16
+      chance: 50
+    '21':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GLISTERING_MELON_SLICE
+        amount: 8
+      chance: 50
+    '22':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: COOKED_BEEF
+        amount: 16
+      chance: 50
+    '23':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND
+        amount: 8
+      chance: 50
+    '24':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_PICKAXE
+      chance: 50
+    '25':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: CHAINMAIL_BOOTS
+      chance: 50
+    '26':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: REDSTONE
+        amount: 32
+      chance: 50
+    '27':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: CHAINMAIL_CHESTPLATE
+      chance: 50
+    '28':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: CHAINMAIL_LEGGINGS
+      chance: 50
+    '29':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENDER_PEARL
+        amount: 8
+      chance: 50
+    '30':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: ENCHANTED_BOOK
+        meta:
+          ==: ItemMeta
+          meta-type: ENCHANTED
+          stored-enchants:
+            minecraft:sweeping_edge: 3
+      chance: 50
+    '31':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLD_INGOT
+        amount: 8
+      chance: 50
+    '32':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: TIPPED_ARROW
+        amount: 16
+        meta:
+          ==: ItemMeta
+          meta-type: POTION
+          potion-type: minecraft:healing
+          custom-effects: []
+      chance: 50
+    '33':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: LEAD
+        amount: 3
+      chance: 50
+    '34':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GLASS_BOTTLE
+        amount: 32
+      chance: 50
+    '35':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: CHAINMAIL_HELMET
+      chance: 50
+    '36':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_HOE
+      chance: 50
+    '37':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: MELON_SEEDS
+        amount: 4
+      chance: 50
+    '38':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: BLAZE_ROD
+        amount: 8
+      chance: 50
+    '39':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PUMPKIN
+        amount: 4
+      chance: 50
+    '40':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_LEGGINGS
+      chance: 50
+    '41':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_CHESTPLATE
+      chance: 50
+    '42':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: MELON
+        amount: 4
+      chance: 50
+    '43':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: IRON_AXE
+      chance: 50
+    '44':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_PICKAXE
+      chance: 50
+    '45':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GOLDEN_APPLE
+        amount: 8
+      chance: 50
+    '46':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_BOOTS
+      chance: 50
+    '47':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: LAPIS_LAZULI
+        amount: 32
+      chance: 50
+    '48':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: COCOA_BEANS
+        amount: 4
+      chance: 50
+    '49':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: NETHER_WART
+        amount: 16
+      chance: 50
+    '50':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: DIAMOND_HELMET
+      chance: 50
+    '51':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: PUMPKIN_SEEDS
+        amount: 4
+      chance: 50
+    '52':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: WHEAT_SEEDS
+        amount: 4
+      chance: 50
+    '53':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: GLOWSTONE_DUST
+        amount: 16
+      chance: 50
+    '54':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        v: 3953
+        type: BROWN_MUSHROOM
+        amount: 4
+      chance: 50
