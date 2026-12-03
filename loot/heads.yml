@@ -1,0 +1,9 @@
+# Лут за головы (Палач)
+# Настраивается через /event headedit <тир>
+
+loot:
+  common: {}
+  uncommon: {}
+  rare: {}
+  epic: {}
+  legendary: {}

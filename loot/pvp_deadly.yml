@@ -1,0 +1,763 @@
+loot:
+  pvp_deadly:
+    '1':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:nether_wart
+        count: 32
+        schema_version: 1
+      chance: 50
+    '2':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:glass_bottle
+        count: 32
+        schema_version: 1
+      chance: 50
+    '3':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:ghast_tear
+        count: 2
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Снимает
+            негативные эффекты",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Кулдаун:
+            ",underlined:0b},{color:"white",italic:0b,text:"45с"}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"#00CBFF",text:"💧 "},{color:"#00D1FF",text:"С"},{color:"#00D4FF",text:"ф"},{color:"#00D7FF",text:"е"},{color:"#00DAFF",text:"р"},{color:"#00DDFF",text:"а
+            "},{color:"#00E3FF",text:"о"},{color:"#00E7FF",text:"ч"},{color:"#00EAFF",text:"и"},{color:"#00EDFF",text:"щ"},{color:"#00F0FF",text:"е"},{color:"#00F3FF",text:"н"},{color:"#00F6FF",text:"и"},{color:"#00F9FF",text:"я"},{color:"#00FCFF",text:""}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"cleansing-tear"}}'
+        schema_version: 1
+      chance: 50
+    '4':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:apple
+        count: 32
+        schema_version: 1
+      chance: 50
+    '5':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:golden_apple
+        count: 32
+        schema_version: 1
+      chance: 50
+    '6':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:tripwire_hook
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Открывает
+            мистический кейс",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"с
+            древними талисманами.",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#CC88FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"✦
+            Ключ Талисманов ✦",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmstash:case_key":"talisman"}}'
+        schema_version: 1
+      chance: 50
+    '7':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:shulker_shell
+        count: 16
+        schema_version: 1
+      chance: 50
+    '8':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:glistering_melon_slice
+        count: 32
+        schema_version: 1
+      chance: 50
+    '9':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:player_head
+        count: 1
+        components:
+          minecraft:profile: '{id:[I;-180756278,526463522,-1929045656,-1846608039],name:"",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2IyZWE5NDIzYmRmM2MzM2E5NjEyZGZmY2EwYjQ1ZmIyYTQ3NzkzNWNjYTcyNjM0YmNlYTY5NTFjZmVkNTE3In19fQ=="}]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e15e9dac-7b3e-39b5-80ee-cf615ffe697e",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:0.1d,id:"minecraft:1dd502ef-ba63-3f3d-9392-173779149971",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"},{amount:-2.0d,id:"minecraft:bc40fcc7-5e67-3869-9e63-13307ca43f58",operation:"add_value",slot:"offhand",type:"minecraft:armor"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Урон:
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
+            атаки: ",underlined:0b},{color:"green",italic:0b,text:"+10%"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
+            ",underlined:0b},{color:"red",italic:0b,text:"-2"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            улучшения: ",underlined:0b},{color:"green",italic:0b,text:"35%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сфера
+            Яда ",underlined:0b},{color:"gold",italic:0b,text:"(Ур. 2)"}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":2,"lmtalisman:item_type":"sphere","lmtalisman:talisman_id":"poison"}}'
+        schema_version: 1
+      chance: 50
+    '10':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:golden_carrot
+        count: 64
+        schema_version: 1
+      chance: 50
+    '11':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Универсальный
+            эликсир",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Чуть-чуть
+            всего понемногу",underlined:0b}],text:""}]'
+          minecraft:potion_contents: '{custom_effects:[{duration:600,id:"minecraft:regeneration",show_icon:1b},{duration:2400,id:"minecraft:absorption",show_icon:1b},{duration:2400,id:"minecraft:speed",show_icon:1b},{duration:1200,id:"minecraft:strength",show_icon:1b}]}'
+          minecraft:custom_name: '{extra:[{bold:1b,color:"light_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Зелье
+            Алхимика",underlined:0b}],text:""}'
+        schema_version: 1
+      chance: 50
+    '12':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:magma_cream
+        count: 32
+        schema_version: 1
+      chance: 50
+    '13':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:glowstone_dust
+        count: 32
+        schema_version: 1
+      chance: 50
+    '14':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:redstone
+        count: 32
+        schema_version: 1
+      chance: 50
+    '15':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:nether_star
+        count: 4
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            со сферами ",underlined:0b},{color:"yellow",italic:0b,text:"2 уровня"}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /sphereupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#AA00FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"Эссенция
+            Хаоса ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            2)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":2,"lmtalisman:item_type":"essence"}}'
+        schema_version: 1
+      chance: 50
+    '16':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:netherite_scrap
+        count: 8
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Создаёт
+            бедрок-клетку",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Длительность:
+            ",underlined:0b},{color:"white",italic:0b,text:"15с"}],text:""},{extra:["
+            ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Кулдаун:
+            ",underlined:0b},{color:"white",italic:0b,text:"30с"}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"#F1294A",text:"◆ "},{color:"#E0234E",text:"Л"},{color:"#D8204F",text:"о"},{color:"#D01E51",text:"в"},{color:"#C71B53",text:"у"},{color:"#BF1855",text:"ш"},{color:"#B61556",text:"к"},{color:"#AE1258",text:"а"}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"trap-cube"}}'
+        schema_version: 1
+      chance: 50
+    '17':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:echo_shard
+        count: 5
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Накладывает
+            негативные эффекты",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Радиус:
+            ",underlined:0b},{color:"white",italic:0b,text:"10.0"}],text:""},{extra:["
+            ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Длительность:
+            ",underlined:0b},{color:"white",italic:0b,text:"20с"}],text:""},{extra:["
+            ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Кулдаун:
+            ",underlined:0b},{color:"white",italic:0b,text:"120с"}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"dark_red",text:"💀 "},{color:"#F82C2C",text:"О"},{color:"#F82D30",text:"с"},{color:"#F82E35",text:"к"},{color:"#F82F39",text:"о"},{color:"#F9303D",text:"л"},{color:"#F93041",text:"о"},{color:"#F93146",text:"к
+            "},{color:"#F9334E",text:"д"},{color:"#F93452",text:"е"},{color:"#F93557",text:"з"},{color:"#F9365B",text:"е"},{color:"#FA375F",text:"р"},{color:"#FA3763",text:"т"},{color:"#FA3868",text:"и"},{color:"#FA396C",text:"р"},{color:"#FA3A70",text:"а"}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"deserter-shard"}}'
+        schema_version: 1
+      chance: 50
+    '18':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:dragon_breath
+        count: 32
+        schema_version: 1
+      chance: 50
+    '19':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:fermented_spider_eye
+        count: 64
+        schema_version: 1
+      chance: 50
+    '20':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:paper
+        count: 2
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            с талисманами ",underlined:0b},{color:"yellow",italic:0b,text:"3 уровня"}],text:""},{extra:[{bold:1b,color:"#FF4500",italic:0b,obfuscated:0b,strikethrough:0b,text:"Может
+            пробудить Супер-форму!",underlined:0b}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /talismanupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"Древний
+            Свиток ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            3)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":3,"lmtalisman:item_type":"scroll"}}'
+        schema_version: 1
+      chance: 50
+    '21':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:slime_ball
+        count: 5
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Отравляет
+            врагов",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Радиус:
+            ",underlined:0b},{color:"white",italic:0b,text:"4.0"}],text:""},{extra:["
+            ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Длительность:
+            ",underlined:0b},{color:"white",italic:0b,text:"7с"}],text:""},{extra:["
+            ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Кулдаун:
+            ",underlined:0b},{color:"white",italic:0b,text:"45с"}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"#29F177",text:"◆ "},{color:"#33E96B",text:"К"},{color:"#38E565",text:"и"},{color:"#3DE15F",text:"с"},{color:"#43DD59",text:"л"},{color:"#48D953",text:"о"},{color:"#4DD54D",text:"т"},{color:"#52D147",text:"н"},{color:"#57CE42",text:"ы"},{color:"#5CCA3C",text:"й
+            "},{color:"#66C230",text:"п"},{color:"#6CBE2A",text:"у"},{color:"#71BA24",text:"з"},{color:"#76B61E",text:"ы"},{color:"#7BB218",text:"р"},{color:"#80AE12",text:"ь"}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"acid-bubble"}}'
+        schema_version: 1
+      chance: 50
+    '22':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:experience_bottle
+        count: 64
+        schema_version: 1
+      chance: 50
+    '23':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:ender_pearl
+        count: 16
+        schema_version: 1
+      chance: 50
+    '24':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:eye_armor_trim_smithing_template
+        count: 4
+        schema_version: 1
+      chance: 50
+    '25':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:silence_armor_trim_smithing_template
+        count: 4
+        schema_version: 1
+      chance: 50
+    '26':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_helmet
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '27':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_chestplate
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '28':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_leggings
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '29':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_boots
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '30':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_axe
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '31':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_pickaxe
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '32':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:diamond_sword
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:fire_aspect":1,"minecraft:sharpness":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+      chance: 50
+    '33':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:tide_armor_trim_smithing_template
+        count: 4
+        schema_version: 1
+      chance: 50
+    '34':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:trident
+        count: 1
+        components:
+          minecraft:repair_cost: '1'
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:1b,obfuscated:0b,strikethrough:0b,text:"Осталось
+            использований: 1",underlined:0b}],text:""}]'
+          minecraft:enchantments: '{"minecraft:channeling":1,"minecraft:riptide":5}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#F3924F",italic:0b,obfuscated:0b,strikethrough:0b,text:"З",underlined:0b},{bold:0b,color:"#F29756",italic:0b,obfuscated:0b,strikethrough:0b,text:"а",underlined:0b},{bold:0b,color:"#F29C5E",italic:0b,obfuscated:0b,strikethrough:0b,text:"б",underlined:0b},{bold:0b,color:"#F1A165",italic:0b,obfuscated:0b,strikethrough:0b,text:"ы",underlined:0b},{bold:0b,color:"#F0A66C",italic:0b,obfuscated:0b,strikethrough:0b,text:"т",underlined:0b},{bold:0b,color:"#EFAB73",italic:0b,obfuscated:0b,strikethrough:0b,text:"ы",underlined:0b},{bold:0b,color:"#EFB07B",italic:0b,obfuscated:0b,strikethrough:0b,text:"й
+            ",underlined:0b},{bold:0b,color:"#EDB989",italic:0b,obfuscated:0b,strikethrough:0b,text:"Т",underlined:0b},{bold:0b,color:"#ECBE90",italic:0b,obfuscated:0b,strikethrough:0b,text:"о",underlined:0b},{bold:0b,color:"#ECC398",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:0b,color:"#EBC89F",italic:0b,obfuscated:0b,strikethrough:0b,text:"о",underlined:0b},{bold:0b,color:"#EACDA6",italic:0b,obfuscated:0b,strikethrough:0b,text:"м",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"executableitems:ei-id":"donat3","score:usage":1}}'
+        schema_version: 1
+      chance: 50
+    '35':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:enchanted_golden_apple
+        count: 1
+        schema_version: 1
+      chance: 50
+    '36':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:golden_pickaxe
+        count: 1
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Ломает
+            спавнер",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сохраняет
+            тип моба с 100% шансом",underlined:0b}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"#00FF3B",text:"⛏ "},{color:"#2AFF31",text:"С"},{color:"#3FFF2C",text:"п"},{color:"#54FF27",text:"а"},{color:"#69FF22",text:"в"},{color:"#7EFF1E",text:"н"},{color:"#93FF19",text:"е"},{color:"#A8FF14",text:"р"},{color:"#BDFF0F",text:"о"},{color:"#D2FF0A",text:"л"},{color:"#E7FF05",text:"о"},{color:"#FCFF00",text:"м"}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"spawner-breaker"}}'
+        schema_version: 1
+      chance: 50
+    '37':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:totem_of_undying
+        count: 1
+        components:
+          minecraft:custom_model_data: '{floats:[730006.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:d9d04674-3a34-3e07-ac09-84e26b892405",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:e1099e44-9df2-3410-ae30-2a81711bd7fe",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:1.0d,id:"minecraft:922ab274-7d83-3335-8128-bce2e6a66cd1",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Твердость
+            брони: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
+            здоровье: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
+            Щит",underlined:0b}],text:""}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"talisman","lmtalisman:talisman_id":"aegis"}}'
+        schema_version: 1
+      chance: 50
+    '38':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:totem_of_undying
+        count: 1
+        components:
+          minecraft:custom_model_data: '{floats:[730001.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:e4856a0b-55cb-3987-993d-3d601977f849",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:1.0d,id:"minecraft:acb0abd4-c2f1-397b-a02f-2302deb474be",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:0.05d,id:"minecraft:98cf814d-8fb5-3887-85fe-bc25f8376546",operation:"add_value",slot:"offhand",type:"minecraft:knockback_resistance"},{amount:-0.05d,id:"minecraft:6737ad2b-2e59-385b-8238-8f1e064717c9",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Твердость
+            брони: ",underlined:0b},{color:"green",italic:0b,text:"+1"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Анти-отбрасывание:
+            ",underlined:0b},{color:"green",italic:0b,text:"+5%"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
+            атаки: ",underlined:0b},{color:"red",italic:0b,text:"-5%"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
+            Голем",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"talisman","lmtalisman:talisman_id":"rock"}}'
+        schema_version: 1
+      chance: 50
+    '39':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:sugar
+        count: 32
+        schema_version: 1
+      chance: 50
+    '40':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:paper
+        count: 4
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            с талисманами ",underlined:0b},{color:"yellow",italic:0b,text:"1 уровня"}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /talismanupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"Древний
+            Свиток ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            1)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"scroll"}}'
+        schema_version: 1
+      chance: 50
+    '41':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:paper
+        count: 4
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            с талисманами ",underlined:0b},{color:"yellow",italic:0b,text:"2 уровня"}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /talismanupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"Древний
+            Свиток ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            2)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":2,"lmtalisman:item_type":"scroll"}}'
+        schema_version: 1
+      chance: 50
+    '42':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:nether_star
+        count: 4
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            со сферами ",underlined:0b},{color:"yellow",italic:0b,text:"1 уровня"}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /sphereupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#AA00FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"Эссенция
+            Хаоса ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            1)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"essence"}}'
+        schema_version: 1
+      chance: 50
+    '43':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:nether_star
+        count: 2
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сливается
+            со сферами ",underlined:0b},{color:"yellow",italic:0b,text:"3 уровня"}],text:""},{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Команда
+            ковки: /sphereupgrade",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#AA00FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"Эссенция
+            Хаоса ",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"(Ур.
+            3)",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":3,"lmtalisman:item_type":"essence"}}'
+        schema_version: 1
+      chance: 50
+    '44':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:netherite_sword
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:1b,obfuscated:0b,strikethrough:0b,text:"Осталось
+            использований: 1",underlined:0b}],text:""}]'
+          minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:knockback":1,"minecraft:mending":1,"minecraft:sharpness":5,"minecraft:unbreaking":3}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#6470FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"Э",underlined:0b},{bold:0b,color:"#6971FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:0b,color:"#6D73FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"ь",underlined:0b},{bold:0b,color:"#7274FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"ф",underlined:0b},{bold:0b,color:"#7775FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:0b,color:"#7B77FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"й",underlined:0b},{bold:0b,color:"#8078FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"с",underlined:0b},{bold:0b,color:"#8579FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"к",underlined:0b},{bold:0b,color:"#8A7AFF",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:0b,color:"#8E7CFF",italic:0b,obfuscated:0b,strikethrough:0b,text:"й
+            ",underlined:0b},{bold:0b,color:"#987EFF",italic:0b,obfuscated:0b,strikethrough:0b,text:"м",underlined:0b},{bold:0b,color:"#9C80FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:0b,color:"#A181FF",italic:0b,obfuscated:0b,strikethrough:0b,text:"ч",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"executableitems:ei-id":"mech212","score:usage":1}}'
+        schema_version: 1
+      chance: 50
+    '45':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:1b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Легендарное
+            зелье",underlined:0b}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Эффекты:",underlined:0b}],text:""},{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Скорость
+            I ",underlined:0b},{color:"dark_gray",italic:0b,text:"(10:00)"}],text:""},{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Прыгучесть
+            I ",underlined:0b},{color:"dark_gray",italic:0b,text:"(10:00)"}],text:""},{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Ночное
+            зрение ",underlined:0b},{color:"dark_gray",italic:0b,text:"(10:00)"}],text:""},{extra:[{bold:0b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Водное
+            дыхание ",underlined:0b},{color:"dark_gray",italic:0b,text:"(10:00)"}],text:""}]'
+          minecraft:potion_contents: '{custom_effects:[{duration:12000,id:"minecraft:speed",show_icon:1b},{duration:12000,id:"minecraft:jump_boost",show_icon:1b},{duration:12000,id:"minecraft:night_vision",show_icon:1b},{duration:12000,id:"minecraft:water_breathing",show_icon:1b}],potion:"minecraft:water"}'
+          minecraft:custom_name: '{extra:[{bold:1b,color:"#FFD700",italic:0b,obfuscated:0b,strikethrough:0b,text:"Благословение
+            Странника",underlined:0b}],text:""}'
+        schema_version: 1
+      chance: 50
+    '46':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Растворись
+            во тьме",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"И
+            нанеси удар первым",underlined:0b}],text:""}]'
+          minecraft:potion_contents: '{custom_effects:[{duration:900,id:"minecraft:invisibility",show_icon:1b},{amplifier:1b,duration:900,id:"minecraft:speed",show_icon:1b},{duration:900,id:"minecraft:night_vision",show_icon:1b}]}'
+          minecraft:custom_name: '{extra:[{bold:1b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Тень
+            Ассасина",underlined:0b}],text:""}'
+        schema_version: 1
+      chance: 50
+    '47':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Восстанавливает
+            силы",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Дар
+            светлых жрецов",underlined:0b}],text:""}]'
+          minecraft:potion_contents: '{custom_effects:[{amplifier:1b,duration:400,id:"minecraft:regeneration",show_icon:1b},{duration:2400,id:"minecraft:absorption",show_icon:1b},{duration:1200,id:"minecraft:resistance",show_icon:1b}]}'
+          minecraft:custom_name: '{extra:[{bold:1b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Святая
+            Вода",underlined:0b}],text:""}'
+        schema_version: 1
+      chance: 50
+    '48':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:tripwire_hook
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Открывает
+            тайник алхимика",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"с
+            могущественными зельями.",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#FF5555",italic:0b,obfuscated:0b,strikethrough:0b,text:"✦
+            Ключ Зелий ✦",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmstash:case_key":"potion"}}'
+        schema_version: 1
+      chance: 50
+    '49':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:tripwire_hook
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Открывает
+            ценный кейс",underlined:0b}],text:""},{extra:[{bold:0b,color:"#DDDDDD",italic:0b,obfuscated:0b,strikethrough:0b,text:"с
+            редкими ресурсами.",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",underlined:0b}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#55FF55",italic:0b,obfuscated:0b,strikethrough:0b,text:"✦
+            Ключ Ресурсов ✦",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmstash:case_key":"resource"}}'
+        schema_version: 1
+      chance: 50
+    '50':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:tnt
+        count: 1
+        components:
+          minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Разрушитель
+            баз",underlined:0b}],text:""},"",{extra:[" ",{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▸
+            ",underlined:0b},{color:"white",italic:0b,text:"Описание:"}],text:""},{extra:["   ",{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"▸
+            ",underlined:0b},{color:"white",italic:0b,text:"Способен взрывать "},{color:"dark_purple",italic:0b,text:"Обсидиан"},{color:"white",italic:0b,text:"."}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+          minecraft:enchantments: '{"minecraft:luck_of_the_sea":1}'
+          minecraft:custom_name: '{extra:[{bold:1b,color:"blue",italic:0b,obfuscated:0b,strikethrough:0b,text:"Посейдон",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"hypertnt:tnt_type":"tnt_poseidon"}}'
+        schema_version: 1
+      chance: 50
+    '51':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:composter
+        count: 1
+        components:
+          minecraft:lore: '["",{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Ускоряет
+            рост урожая",underlined:0b}],text:""},{extra:[" ",{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{bold:0b,color:"#04FCD3",italic:0b,obfuscated:0b,strikethrough:0b,text:"Радиус:
+            ",underlined:0b},{color:"white",italic:0b,text:"15.0"}],text:""},""]'
+          minecraft:custom_name: '{extra:[{color:"#2CF89D",text:"🌾 "},{color:"#2CF89D",text:"З"},{color:"#31F899",text:"а"},{color:"#37F894",text:"ч"},{color:"#3CF890",text:"а"},{color:"#42F88C",text:"р"},{color:"#47F887",text:"о"},{color:"#4DF983",text:"в"},{color:"#52F97F",text:"а"},{color:"#58F97B",text:"н"},{color:"#5DF976",text:"н"},{color:"#63F972",text:"а"},{color:"#68F96E",text:"я
+            "},{color:"#73F965",text:"к"},{color:"#79F961",text:"о"},{color:"#7EF95C",text:"м"},{color:"#84F958",text:"п"},{color:"#89F954",text:"о"},{color:"#8FFA50",text:"с"},{color:"#94FA4B",text:"т"},{color:"#9AFA47",text:"н"},{color:"#9FFA43",text:"и"},{color:"#A5FA3E",text:"ц"},{color:"#AAFA3A",text:"а"}],italic:0b,text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmpridmet:lmpridmet_id":"enchanted-composter"}}'
+        schema_version: 1
+      chance: 50
+    '52':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:totem_of_undying
+        count: 1
+        components:
+          minecraft:custom_model_data: '{floats:[730004.0f]}'
+          minecraft:attribute_modifiers: '[{amount:2.0d,id:"minecraft:a3e4c09a-4537-3724-81f3-77c9af857add",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-1.0d,id:"minecraft:4ef9afcf-31f2-3f9a-addd-0d78ec4eb9d6",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:-1.0d,id:"minecraft:33245531-567d-3b25-a68c-d4baf7d48d1e",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Урон:
+            ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
+            ",underlined:0b},{color:"red",italic:0b,text:"-1"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
+            здоровье: ",underlined:0b},{color:"red",italic:0b,text:"-1"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            успешной ковки: ",underlined:0b},{color:"green",italic:0b,text:"70%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Талисман
+            Клык",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":1,"lmtalisman:item_type":"talisman","lmtalisman:talisman_id":"pufferfish"}}'
+        schema_version: 1
+      chance: 50
+    '53':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:breeze_rod
+        count: 16
+        schema_version: 1
+      chance: 50
+    '54':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:player_head
+        count: 1
+        components:
+          minecraft:profile: '{id:[I;-1932186714,-1029096549,-1267312750,-841786575],name:"",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJkNGIzMGVjNWRlNTIyZDNiMDc5NjhlMWRhOTQ2OThlMjY3MGYwM2UzYTVkMmM0NWYyMjc3N2ZhMGZiMWMxYyJ9fX0="}]}'
+          minecraft:attribute_modifiers: '[{amount:3.0d,id:"minecraft:c32462d2-f6a0-3ad2-9220-d953bf567cd2",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:2.0d,id:"minecraft:e65345f6-e9ef-39a1-8498-64b4f194b53b",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:2.0d,id:"minecraft:e6bc2f00-329a-32b2-906c-f7b889f275d4",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Характеристики:",underlined:0b}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Броня:
+            ",underlined:0b},{color:"green",italic:0b,text:"+3"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Твердость
+            брони: ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},{extra:["
+            ",{bold:0b,color:"#EFAB14",italic:0b,obfuscated:0b,strikethrough:0b,text:"▪
+            ",underlined:0b},{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Макс.
+            здоровье: ",underlined:0b},{color:"green",italic:0b,text:"+2"}],text:""},"",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Шанс
+            улучшения: ",underlined:0b},{color:"green",italic:0b,text:"35%"}],text:""}]'
+          minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Сфера
+            Мумии ",underlined:0b},{color:"gold",italic:0b,text:"(Ур. 2)"}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmtalisman:item_level":2,"lmtalisman:item_type":"sphere","lmtalisman:talisman_id":"ice"}}'
+        schema_version: 1
+      chance: 50
+    '55':
+      item:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4903
+        id: minecraft:player_head
+        count: 64
+        components:
+          minecraft:profile: '{id:[I;1319423376,-230340633,-2069772832,508148352],name:"",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI1NDdiOTJhODI0OTYyZjQ3YzY4NmY4MmU0YzMzMzZjODBmMTMxZmY5NTAyNWExNDM1NmNkYzM3MTE3OTc3NSJ9fX0="}]}'
+          minecraft:lore: '["",{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"
+            Используется при улучшении",underlined:0b}],text:""},{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"
+            Сомнительных зачарований.",underlined:0b}],text:""},"",{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"•
+            ",underlined:0b},{color:"white",italic:0b,text:"Шанс за одно Ядро: "},{color:"green",italic:0b,text:"+1%"}],text:""},"",{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"
+            Используется в наковальне.",underlined:0b}],text:""}]'
+          minecraft:custom_name: '{extra:[{bold:0b,color:"#DB3F3F",italic:0b,obfuscated:0b,strikethrough:0b,text:"Я",underlined:0b},{bold:0b,color:"#E5384C",italic:0b,obfuscated:0b,strikethrough:0b,text:"д",underlined:0b},{bold:0b,color:"#F03158",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:0b,color:"#FA2A65",italic:0b,obfuscated:0b,strikethrough:0b,text:"о",underlined:0b}],text:""}'
+          minecraft:custom_data: '{PublicBukkitValues:{"lmenchanted:upgrade_core":1b}}'
+        schema_version: 1
+      chance: 30
