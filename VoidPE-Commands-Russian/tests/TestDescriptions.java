@@ -10,7 +10,12 @@ public class TestDescriptions {
         same("§6Скопировать выделение", RussianCommandDescriptions.translate("copy", "/copy"));
         same("§6Скопировать выделение", RussianCommandDescriptions.translate("copy", "worldedit:copy"));
         same("English unknown", RussianCommandDescriptions.translate("English unknown", "unknown_command"));
-        same("", RussianCommandDescriptions.translate("", "unknown_command"));
+        same("§6Команда сервера", RussianCommandDescriptions.translate("", "unknown_command"));
+        same("§6Команда сервера", RussianCommandDescriptions.translate("Registered MyCommand Command", "unknown_command"));
+        same("§6Команда сервера", RussianCommandDescriptions.translate("DeluxeMenus main commands", "unknown_command"));
+        same("§6Открыть аукцион", RussianCommandDescriptions.translate("Auction house", "auction"));
+        same("§6Открыть меню кастомных блоков", RussianCommandDescriptions.translate("Registered MyCommand Command", "custom_blocks"));
+        same("§6Управление меню сервера", RussianCommandDescriptions.translate("DeluxeMenus main commands", "dm"));
         System.out.println("Description mappings and unknown-command fallback passed");
     }
 }

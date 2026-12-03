@@ -49,6 +49,12 @@ public final class RussianCommandDescriptions {
                 }
             }
         }
-        return text == null ? original : "\u00a76" + text;
+        if (text != null) return "\u00a76" + text;
+        if (original == null || original.isBlank()) return "\u00a76Команда сервера";
+        String normalized = original.trim().toLowerCase(Locale.ROOT);
+        if (normalized.equals("registered mycommand command") || normalized.equals("deluxemenus main commands")) {
+            return "\u00a76Команда сервера";
+        }
+        return original;
     }
 }
