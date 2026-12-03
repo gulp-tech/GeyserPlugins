@@ -1,0 +1,309 @@
+menu_title: • Инструменты
+open_command:
+  - tools
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: NETHERITE_PICKAXE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Шахтёрские инструменты для'
+      - '&f эффективной добычи.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+
+  Алмазная кирка:
+    slots:
+    - 19
+    material: DIAMOND_PICKAXE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Алмазная кирка &7- &#00F15E300 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fУдача &#00F15EIII'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E300 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 300000'
+      - '[console] minecraft:give %player_name% diamond_pickaxe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:fortune":3,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазную кирку&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 300000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазный топор:
+    slots:
+    - 21
+    material: DIAMOND_AXE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&0&A&9&6&7Алмазный топор &7- &#00F15E300 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fОстрота &#00F15EV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E300 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 300000'
+      - '[console] minecraft:give %player_name% diamond_axe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:sharpness":5,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазный топор&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 300000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазная лопата:
+    slots:
+    - 23
+    material: DIAMOND_SHOVEL
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Алмазная лопата &7- &#00F15E200 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E200 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 200000'
+      - '[console] minecraft:give %player_name% diamond_shovel[enchantments={levels:{"minecraft:efficiency":5,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазную лопату&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 200000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Алмазная мотыга:
+    slots:
+    - 25
+    material: DIAMOND_HOE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Алмазная мотыга &7- &#00F15E200 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fУдача &#00F15EIII'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E200 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 200000'
+      - '[console] minecraft:give %player_name% diamond_hoe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:fortune":3,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EАлмазную мотыгу&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 200000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовая кирка:
+    slots:
+    - 28
+    material: NETHERITE_PICKAXE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Незеритовая кирка &7- &#00F15E900 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fУдача &#00F15EIII'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E900 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 900000'
+      - '[console] minecraft:give %player_name% netherite_pickaxe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:fortune":3,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовую кирку&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 900000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовый топор:
+    slots:
+    - 30
+    material: NETHERITE_AXE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Незеритовый топор &7- &#00F15E800 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fОстрота &#00F15EV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E800 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 800000'
+      - '[console] minecraft:give %player_name% netherite_axe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:sharpness":5,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовый топор&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 800000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовая лопата:
+    slots:
+    - 32
+    material: NETHERITE_SHOVEL
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FНезеритовая лопата &7- &#00F15E600 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E600 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 600000'
+      - '[console] minecraft:give %player_name% netherite_shovel[enchantments={levels:{"minecraft:efficiency":5,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовую лопату&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 600000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Незеритовая мотыга:
+    slots:
+    - 34
+    material: NETHERITE_HOE
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CНезеритовая мотыга &7- &#00F15E600 000$'
+    lore:
+      - ''
+      - '&fЗачарования:'
+      - '&7• &fЭффективность &#00F15EV'
+      - '&7• &fУдача &#00F15EIII'
+      - '&7• &fПрочность &#00F15EIII'
+      - '&7• &fПочинка &#00F15EI'
+      - '&7• &fЦена: &#00F15E600 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 600000'
+      - '[console] minecraft:give %player_name% netherite_hoe[enchantments={levels:{"minecraft:efficiency":5,"minecraft:fortune":3,"minecraft:unbreaking":3,"minecraft:mending":1}}] 1'
+      - '[message] &fВы купили &#00F15EНезеритовую мотыгу&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 600000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Назад /shop_monetka:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop_monetka'
+    lore:
+      - ''
+      - '&f Вернуться в магазин'
+      - '&f за монетки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop_monetka'

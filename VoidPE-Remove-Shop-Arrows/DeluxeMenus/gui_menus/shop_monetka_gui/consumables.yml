@@ -1,0 +1,290 @@
+menu_title: • Расходники
+open_command:
+  - consumables
+register_command: true
+size: 45
+
+open_commands:
+  - '[sound] ITEM_BOOK_PAGE_TURN'
+
+items:
+  Информация:
+    slots:
+    - 4
+    material: ENDER_PEARL
+    display_name: '&x&1&C&A&7&6&9И&x&2&0&A&9&6&7н&x&2&5&A&B&6&5ф&x&2&9&A&D&6&3о&x&2&E&B&0&6&2р&x&3&2&B&2&6&0м&x&3&6&B&4&5&Eа&x&3&B&B&6&5&Cц&x&4&3&B&A&5&Aия'
+    lore:
+      - ''
+      - '&f Полезные предметы для боя'
+      - '&f и повседневной жизни.'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+
+  Эндер-жемчуг:
+    slots:
+    - 19
+    material: ENDER_PEARL
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&1&C&A&7&6&9Эндер-жемчуг x16 &7- &#00F15E20 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E20 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 20000'
+      - '[console] minecraft:give %player_name% ender_pearl 16'
+      - '[message] &fВы купили &#00F15EЭндер-жемчуг x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 20000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Стрелы:
+    slots:
+    - 21
+    material: ARROW
+    amount: 64
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&0&A&9&6&7Стрелы x64 &7- &#00F15E5 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E64 шт'
+      - '&7• &fЦена: &#00F15E5 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 5000'
+      - '[console] minecraft:give %player_name% arrow 64'
+      - '[message] &fВы купили &#00F15EСтрелы x64&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 5000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Тотем бессмертия:
+    slots:
+    - 23
+    material: TOTEM_OF_UNDYING
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&5&A&B&6&5Тотем бессмертия &7- &#00F15E300 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fТип: &#00F15EСпасает от смерти'
+      - '&7• &fЦена: &#00F15E300 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 300000'
+      - '[console] minecraft:give %player_name% totem_of_undying 1'
+      - '[message] &fВы купили &#00F15EТотем бессмертия&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 300000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Фейерверки:
+    slots:
+    - 25
+    material: FIREWORK_ROCKET
+    amount: 64
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&B&A&E&6&3Фейерверки x64 &7- &#00F15E80 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E64 шт'
+      - '&7• &fЦена: &#00F15E80 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 80000'
+      - '[console] minecraft:give %player_name% firework_rocket 64'
+      - '[message] &fВы купили &#00F15EФейерверки x64&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 80000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Паутина:
+    slots:
+    - 28
+    material: COBWEB
+    amount: 16
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&2&E&B&0&6&2Паутина x16 &7- &#00F15E15 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E16 шт'
+      - '&7• &fЦена: &#00F15E15 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 15000'
+      - '[console] minecraft:give %player_name% cobweb 16'
+      - '[message] &fВы купили &#00F15EПаутину x16&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 15000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Ведро воды:
+    slots:
+    - 30
+    material: WATER_BUCKET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&1&B&1&6&1Ведро воды &7- &#00F15E5 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E1 шт'
+      - '&7• &fЦена: &#00F15E5 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 5000'
+      - '[console] minecraft:give %player_name% water_bucket 1'
+      - '[message] &fВы купили &#00F15EВедро воды&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 5000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Ведро лавы:
+    slots:
+    - 32
+    material: LAVA_BUCKET
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&5&B&3&5&FВедро лавы &7- &#00F15E10 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E1 шт'
+      - '&7• &fЦена: &#00F15E10 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 10000'
+      - '[console] minecraft:give %player_name% lava_bucket 1'
+      - '[message] &fВы купили &#00F15EВедро лавы&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 10000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Пузырёк опыта:
+    slots:
+    - 34
+    material: EXPERIENCE_BOTTLE
+    amount: 32
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&x&3&B&B&6&5&CПузырёк опыта x32 &7- &#00F15E100 000$'
+    lore:
+      - ''
+      - '&fХарактеристики:'
+      - '&7• &fКоличество: &#00F15E32 шт'
+      - '&7• &fЦена: &#00F15E100 000$'
+      - ''
+      - '&fВаш баланс:'
+      - '&7• &fМонет: &#00F15E%vault_eco_balance_formatted%'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы купить.'
+    click_commands:
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[console] eco take %player_name% 100000'
+      - '[console] minecraft:give %player_name% experience_bottle 32'
+      - '[message] &fВы купили &#00F15EПузырёк опыта x32&f!'
+    click_requirement:
+      requirements:
+        money_check:
+          type: 'has money'
+          amount: 100000
+      deny_commands:
+        - '[sound] ENTITY_VILLAGER_NO'
+        - '[message] &#FF4B4BНедостаточно монет!'
+
+  Назад /shop_monetka:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд &7/shop_monetka'
+    lore:
+      - ''
+      - '&f Вернуться в магазин'
+      - '&f за монетки.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop_monetka'
