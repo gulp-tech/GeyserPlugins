@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as raw:
  cp=os.pathsep.join(map(str,[mocks,classes,stubs,jar]))
  for test in ('DisplayPolicyTest','ViewerTest','RankLookupTest','BridgeTest'):
   run(java,'-ea','-Xverify:all','-cp',cp,'ru.voidpe.nametag.'+test)
- out=root/'VoidPENametag-0.1.0-test.jar'
+ out=root/'VoidPENametag-0.1.1-test.jar'
  with zipfile.ZipFile(out,'w') as z:
   def write(name,data):
    info=zipfile.ZipInfo(name,(2020,1,1,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED; info.external_attr=0o644<<16

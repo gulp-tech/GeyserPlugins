@@ -5,28 +5,35 @@ import org.geysermc.geyser.*; import org.geysermc.geyser.session.GeyserSession; 
 import org.cloudburstmc.protocol.bedrock.packet.SetEntityDataPacket; import org.cloudburstmc.protocol.bedrock.data.entity.EntityDataTypes;
 import net.luckperms.api.*; import net.luckperms.api.model.user.*; import net.luckperms.api.model.group.*;
 public class BridgeTest {
- static class MockPlugin implements Plugin {public boolean isEnabled(){return true;}}
+ static class MockPlugin implements Plugin {boolean enabled=true;public boolean isEnabled(){return enabled;}}
  static class MockTask implements BukkitTask {public boolean cancelled;public void cancel(){cancelled=true;}}
  static class P implements Player {
-  UUID uuid=UUID.randomUUID(); World world; double x; int id; boolean see=true;
-  P(World w,double x,int id){world=w;this.x=x;this.id=id;}
-  public UUID getUniqueId(){return uuid;} public int getEntityId(){return id;} public String getName(){return "user"+id;} public double getHealth(){return 20;} public int getPing(){return 10;}
+  UUID uuid=UUID.randomUUID(); World world; double x; int id; boolean see=true; String display;
+  P(World w,double x,int id){world=w;this.x=x;this.id=id;this.display="user"+id;}
+  public UUID getUniqueId(){return uuid;} public int getEntityId(){return id;} public String getName(){return "user"+id;} public String getDisplayName(){return display;} public double getHealth(){return 20;} public int getPing(){return 10;}
   public Location getLocation(){return new Location(world,x,0,0);} public boolean canSee(Player p){return see;}
  }
  static String last(GeyserSession s){return ((SetEntityDataPacket)s.sent.get(s.sent.size()-1)).getMetadata().get(EntityDataTypes.NAME).toString();}
+ static void check(boolean b,String msg){if(!b)throw new AssertionError(msg);}
+ static PlayerEntity entity(int id,long eid){PlayerEntity e=new PlayerEntity();e.javaId=id;e.bedrockId=eid;return e;}
  public static void main(String[] args)throws Exception {
-  MockPlugin plugin=new MockPlugin(); Bukkit.manager=name->plugin; MockTask task=new MockTask();
+  MockPlugin main=new MockPlugin(), nick=new MockPlugin(); Bukkit.manager=name->name.equals("VoidNick")?nick:main; MockTask task=new MockTask();
   Bukkit.scheduler=(p,r,d,i)->task;
   LuckPermsProvider.instance=new LuckPerms(){public UserManager getUserManager(){return id->()->"knyaz";}public GroupManager getGroupManager(){return id->null;}};
-  World w=new World(){}; P viewer=new P(w,0,1), target=new P(w,5,2);Bukkit.players=Arrays.asList(viewer,target);
-  GeyserSession s=new GeyserSession();GeyserImpl.getInstance().sessions.put(viewer.uuid,s);
-  PlayerEntity entity=new PlayerEntity(); entity.javaId=2;entity.bedrockId=50;s.cache.players.put(target.uuid,entity);
+  World w=new World(){}; P viewer=new P(w,0,1), target=new P(w,5,2), distant=new P(w,11,3);
+  target.display="§bNewNick"; Bukkit.players=Arrays.asList(viewer,target,distant);
+  GeyserSession s=new GeyserSession(), s2=new GeyserSession();GeyserImpl.getInstance().sessions.put(viewer.uuid,s);GeyserImpl.getInstance().sessions.put(distant.uuid,s2);
+  s.cache.players.put(target.uuid,entity(2,50));s2.cache.players.put(target.uuid,entity(2,51));
   Bridge bridge=new Bridge(new NametagExtension());bridge.update();
-  if(!last(s).contains("20 ❤") || !last(s).contains("Князь"))throw new AssertionError("near");
-  target.x=5.01;bridge.update(); if(last(s).contains("❤"))throw new AssertionError("far");
-  viewer.see=false;bridge.update(); if(!last(s).equals(""))throw new AssertionError("hidden");
-  target.world=new World(){};int n=s.sent.size();bridge.update();if(n!=s.sent.size())throw new AssertionError("cross-world");
-  bridge.close();if(!task.cancelled)throw new AssertionError("task");bridge.update();if(n!=s.sent.size())throw new AssertionError("after shutdown");
-  System.out.println("Bridge: Bukkit snapshots, near/far, viewer visibility, worlds and task shutdown passed");
+  check(last(s).contains("20 ❤") && last(s).contains("Князь") && last(s).contains("NewNick"),"near and VoidNick");
+  check(!last(s2).contains("❤") && last(s2).contains("NewNick"),"independent far viewer");
+  target.display="§aOtherNick";bridge.update();check(last(s).contains("OtherNick") && last(s2).contains("OtherNick"),"nickname changed");
+  nick.enabled=false;bridge.update();check(last(s).contains("user2") && !last(s).contains("OtherNick"),"fallback without VoidNick");
+  nick.enabled=true;target.display="§c";bridge.update();check(last(s).contains("user2"),"empty display fallback");
+  target.x=5.01;bridge.update();check(!last(s).contains("❤"),"far boundary");
+  viewer.see=false;bridge.update();check(last(s).equals(""),"hidden");
+  target.world=new World(){};int n=s.sent.size();bridge.update();check(n==s.sent.size(),"cross-world");
+  bridge.close();check(task.cancelled,"task");bridge.update();check(n==s.sent.size(),"after shutdown");
+  System.out.println("Bridge: two viewer distances, VoidNick, fallback, worlds, visibility, shutdown passed");
  }
 }

@@ -42,6 +42,8 @@ final class Bridge {
             ticks++;
             Map<UUID,Target> targets=new HashMap<>();
             Set<UUID> onlineIds=new HashSet<>();
+            Plugin voidNick=Bukkit.getPluginManager().getPlugin("VoidNick");
+            boolean useVoidNick=voidNick!=null && voidNick.isEnabled();
             for(Player p:online) {
                 UUID pid=p.getUniqueId(); onlineIds.add(pid);
                 CachedRank cached=rankCache.get(pid);
@@ -55,7 +57,12 @@ final class Bridge {
                 GeyserSession target=GeyserImpl.getInstance().connectionByUuid(p.getUniqueId());
                 String platform=target==null?"Java":DisplayPolicy.platform(target.platform().name());
                 int ping=target==null?p.getPing():target.ping();
-                targets.put(p.getUniqueId(),new Target(p.getUniqueId(),p.getEntityId(),p.getName(),rank,p.getHealth(),platform,ping,p.getLocation()));
+                // VoidNick 1.0.2 stores its current nickname as Bukkit displayName.
+                // Do not generally trust displayName when that plugin is absent: other
+                // plugins can prepend ranks/chat formatting to it.
+                String nick=useVoidNick?DisplayPolicy.safe(p.getDisplayName()):"";
+                if(nick.isBlank()) nick=p.getName();
+                targets.put(p.getUniqueId(),new Target(p.getUniqueId(),p.getEntityId(),nick,rank,p.getHealth(),platform,ping,p.getLocation()));
             }
             rankCache.keySet().retainAll(onlineIds);
             viewers.keySet().retainAll(onlineIds);
