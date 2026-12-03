@@ -1,0 +1,15 @@
+diff --git a/common/src/main/java/ac/boar/anticheat/packets/player/PlayerInventoryPackets.java b/common/src/main/java/ac/boar/anticheat/packets/player/PlayerInventoryPackets.java
+--- a/common/src/main/java/ac/boar/anticheat/packets/player/PlayerInventoryPackets.java
++++ b/common/src/main/java/ac/boar/anticheat/packets/player/PlayerInventoryPackets.java
+@@ -117,7 +117,10 @@ public class PlayerInventoryPackets implements PacketListener {
+                 inventory.openContainer = null;
+             }
+             case MobEquipmentPacket packet when player.runtimeEntityId == packet.getRuntimeEntityId() && packet.getContainerId() == ContainerId.INVENTORY -> {
+-                if (!inventory.switchHeldSlot(packet.getHotbarSlot())) {
++                // Still update the local model, but observation mode must not drop
++                // the client's hotbar change. In enforcement mode keep the
++                // original invalid-slot protection.
++                if (!inventory.switchHeldSlot(packet.getHotbarSlot()) && !player.disableMitigations()) {
+                     event.setCancelled(true);
+                 }
+             }
