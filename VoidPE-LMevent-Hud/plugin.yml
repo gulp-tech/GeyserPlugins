@@ -1,0 +1,7 @@
+name: VoidEventHud
+version: 1.0.0-test
+main: ru.voidpe.eventhud.VoidEventHud
+api-version: '1.21'
+folia-supported: false
+depend: [LMevent, floodgate]
+description: Bedrock HUD for active LMevent events
