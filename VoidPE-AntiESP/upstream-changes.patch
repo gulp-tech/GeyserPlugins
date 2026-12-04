@@ -1,0 +1,62 @@
+--- a/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsEntityViewController.java
++++ b/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsEntityViewController.java
+@@ -85,6 +85,7 @@
+ 
+     @Override
+     public void onPacketSend(PacketSendEvent event) {
++        if (!ru.voidpe.antiesp.BedrockGate.packet(event.getUser().getUUID())) return;
+         UUID viewerUUID = event.getUser().getUUID();
+         if (viewerUUID == null) {
+             return;
+--- a/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
++++ b/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
+@@ -68,6 +68,7 @@
+ 
+     @Override
+     public void onPacketSend(PacketSendEvent event) {
++        if (!ru.voidpe.antiesp.BedrockGate.packet(event.getUser().getUUID())) return;
+         UUID viewerUUID = event.getUser().getUUID();
+         if (viewerUUID == null) {
+             return;
+--- a/platform-paper/src/main/java/games/cubi/raycastedantiesp/paper/EventListener.java
++++ b/platform-paper/src/main/java/games/cubi/raycastedantiesp/paper/EventListener.java
+@@ -60,6 +60,7 @@
+ 
+     @EventHandler(priority = EventPriority.LOWEST) //Runs first
+     public void onPlayerJoin(PlayerClientLoadedWorldEvent e) {
++        if (!ru.voidpe.antiesp.BedrockGate.loaded(e.getPlayer().getUniqueId())) return;
+         Player player = e.getPlayer();
+ 
+         if (player.hasMetadata("NPC")) return;
+--- a/platform-paper/src/main/resources/plugin.yml
++++ b/platform-paper/src/main/resources/plugin.yml
+@@ -18,6 +18,7 @@
+         default: op
+ depend:
+     - packetevents
++    - floodgate
+ softdepend:
+     - FancyNpcs
+     - FancyHolograms
+--- a/platform-paper/src/main/resources/config.yml
++++ b/platform-paper/src/main/resources/config.yml
+@@ -10,7 +10,7 @@
+         hide-on-spawn-distance: 24
+         visible-recheck-interval-ticks: 5  # -1 disables visible rechecks. When set to -1, once an entity is shown by any mechanism, it will be permanently visible.
+         keep-client-entity-when-hidden: false
+-        only-check-sneaking: true
++        only-check-sneaking: false
+     entity:
+         enabled: true
+         hide-sounds-when-hidden: true
+--- a/platform-paper/src/main/java/games/cubi/raycastedantiesp/paper/commands/Attribution.java
++++ b/platform-paper/src/main/java/games/cubi/raycastedantiesp/paper/commands/Attribution.java
+@@ -32,7 +32,7 @@
+         sender.sendRichMessage("<white>This server runs <gold><click:open_url:'https://github.com/Cubicake/RaycastedAntiESP'>RaycastedAntiESP</click></gold>, a packet-based anti-esp plugin.\n" +
+                 "\n" +
+                 "<white>The plugin is <dark_green>copyright © 2025-2026 Cubicake and Contributors</dark_green>, and licenced under the <dark_green>AGPLv3 licence</dark_green>, which requires the source code to be available to all users of the plugin, including you. \n" +
+-                "<white>As such, the source code can be found at <u><blue><hover:show_text:'Click to view source'><click:open_url:'https://github.com/Cubicake/RaycastedAntiESP'>https://github.com/Cubicake/RaycastedAntiESP</click></hover></blue></u>.");
++                "<white>As such, the source code can be found at <u><blue><hover:show_text:'Click to view source'><click:open_url:'https://github.com/Cubicake/RaycastedAntiESP'>https://github.com/Cubicake/RaycastedAntiESP</click></hover></blue></u>.\n<yellow>VoidPE Bedrock-only modified test version. Full modified source: <click:open_url:'https://github.com/gulp-tech/GeyserPlugins/tree/arena%2F41da8305-geyserplugins/VoidPE-AntiESP'>https://github.com/gulp-tech/GeyserPlugins/tree/arena%2F41da8305-geyserplugins/VoidPE-AntiESP</click>");
+         /* Fork developers: Comment out the above message and uncomment this one, making sure to replace the placeholders with the appropriate information about your fork.
+ // Some notes for fork developers:
+ // While you are allowed to modify the message below, you must still include all of the legally obligated information. As such, I recommend you only modify the {bracketed} placeholders and the formatting of the message.
