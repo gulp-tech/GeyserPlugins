@@ -29,6 +29,22 @@ public class BytecodeTest {
     new Analyzer<BasicValue>(new BasicVerifier()).analyze(b.name,now);
     System.out.println("Verified injected gate and preserved instructions: "+names[i]+"/"+m);
    }
+   String[] owners={"games/cubi/raycastedantiesp/core/view/controller/PacketEntityViewController", "games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController"};
+   String[] methods={"handleEntitySpawn0", "visibleIfNew"};
+   for(int j=0;j<owners.length;j++){
+    ClassNode oldClass=read(orig,owners[j]), newClass=read(patched,owners[j]);
+    MethodNode old=method(oldClass,methods[j]), now=method(newClass,methods[j]);
+    List<AbstractInsnNode> x=ops(old), y=ops(now); int changes=0, k=0;
+    for(AbstractInsnNode op:x){
+     if(op instanceof FieldInsnNode f && f.getOpcode()==Opcodes.GETFIELD && f.name.equals("hideOnSpawnDistanceSquared") && f.desc.equals("I")){
+      ok(y.get(k++).getOpcode()==Opcodes.POP,"first-send pop");
+      ok(y.get(k++).getOpcode()==Opcodes.ICONST_M1,"first-send negative cutoff"); changes++;
+     } else ok(code(op).equals(code(y.get(k++))),"unexpected first-send operation in "+methods[j]);
+    }
+    ok(changes==1 && k==y.size(),"first-send edit count");
+    new Analyzer<BasicValue>(new BasicVerifier()).analyze(newClass.name,now);
+    System.out.println("Verified first-send cutoff and preserved instructions: "+owners[j]+"/"+methods[j]);
+   }
   }
  }
 }

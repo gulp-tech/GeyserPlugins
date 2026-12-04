@@ -1,0 +1,39 @@
+--- a/platform-paper/src/main/resources/config.yml
++++ b/platform-paper/src/main/resources/config.yml
+@@ -4,8 +4,8 @@
+     player:
+         enabled: true
+         hide-sounds-when-hidden: true
+-        max-occluding-count: 3
+-        always-show-radius: 8
++        max-occluding-count: 0
++        always-show-radius: 2
+         raycast-radius: 128
+         hide-on-spawn-distance: 24
+         visible-recheck-interval-ticks: 5  # -1 disables visible rechecks. When set to -1, once an entity is shown by any mechanism, it will be permanently visible.
+@@ -14,8 +14,8 @@
+     entity:
+         enabled: true
+         hide-sounds-when-hidden: true
+-        max-occluding-count: 3
+-        always-show-radius: 8
++        max-occluding-count: 0
++        always-show-radius: 2
+         raycast-radius: 92
+         hide-on-spawn-distance: 24
+         visible-recheck-interval-ticks: 5 # -1 disables visible rechecks. When set to -1, once an entity is shown by any mechanism, it will be permanently visible.
+@@ -65,11 +65,11 @@
+             # You can add more excluded types using the name for the entity which would be used by the /summon <entity> command, adding "- <entity>" to the list above.
+     tile-entity:
+         enabled: true
+-        max-occluding-count: 3
+-        always-show-radius: 8
++        max-occluding-count: 0
++        always-show-radius: 2
+         raycast-radius: 64
+         hide-on-spawn-distance: 24
+-        visible-recheck-interval-ticks: -1  # -1 disables visible rechecks. When set to -1, once an entity is shown by any mechanism, it will be permanently visible.
++        visible-recheck-interval-ticks: 5  # -1 disables visible rechecks. When set to -1, once an entity is shown by any mechanism, it will be permanently visible.
+     sound-effects:
+         enabled: false
+         max-occluding-count: 3

@@ -1,0 +1,22 @@
+--- a/core/src/main/java/games/cubi/raycastedantiesp/core/view/controller/PacketEntityViewController.java
++++ b/core/src/main/java/games/cubi/raycastedantiesp/core/view/controller/PacketEntityViewController.java
+@@ -127,7 +127,7 @@
+             Locatable ownLocation = playerData.ownLocation();
+             boolean staleOwnLocation = ownLocation == null || ownLocation.world() == null || !ownLocation.world().equals(world);
+             double distanceSquared = staleOwnLocation ? Double.POSITIVE_INFINITY : ownLocation.distanceSquared(entity);
+-            if (distanceSquared > config.hideOnSpawnDistanceSquared) {
++            if (distanceSquared > -1 /* wait for the visibility engine on initial tracked spawn */) {
+                 entity.setVisible(false);
+                 entity.setClientVisible(false);
+                 if (isPlayer) {
+--- a/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
++++ b/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
+@@ -304,7 +304,7 @@
+         if (playerLocation == null || playerLocation.world() == null || !playerLocation.world().equals(packetWorld)) {
+             return false;
+         }
+-        return location.distanceSquared(playerLocation) <= tileEntityConfig.hideOnSpawnDistanceSquared;
++        return location.distanceSquared(playerLocation) <= -1 /* wait for the visibility engine on new blocks */;
+     }
+ 
+     private WrapperPlayServerBlockEntityData buildBlockEntityDataPacket(BlockSpatial location, PacketEventsTileEntityReplayData replayData) {
