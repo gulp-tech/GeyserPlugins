@@ -15,6 +15,7 @@ import org.geysermc.geyser.session.GeyserSession;
 final class Bridge {
     private final NametagExtension extension;
     private final RankLookup ranks;
+    private final FloodgateDevices floodgate;
     private final BukkitTask task;
     private final Map<UUID, Viewer> viewers = new ConcurrentHashMap<>();
     private volatile boolean closed;
@@ -32,6 +33,7 @@ final class Bridge {
         Plugin luck=Bukkit.getPluginManager().getPlugin("LuckPerms");
         if(owner==null || luck==null || !luck.isEnabled()) throw new IllegalStateException("Geyser-Spigot и LuckPerms должны быть включены");
         ranks=new RankLookup(luck);
+        floodgate=new FloodgateDevices();
         task=Bukkit.getScheduler().runTaskTimer(owner,this::update,20L,1L);
     }
     void update() {
@@ -55,7 +57,7 @@ final class Bridge {
                 String rank=cached.rank();
                 if(rank==null) continue;
                 GeyserSession target=GeyserImpl.getInstance().connectionByUuid(p.getUniqueId());
-                String platform=target==null?"Java":DisplayPolicy.platform(target.platform().name());
+                String platform=target==null?floodgate.label(pid):DeviceDetector.label(target);
                 int ping=target==null?p.getPing():target.ping();
                 // VoidNick 1.0.2 stores its current nickname as Bukkit displayName.
                 // Do not generally trust displayName when that plugin is absent: other

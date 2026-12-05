@@ -41,16 +41,6 @@ final class DisplayPolicy {
         }
         return b.toString().trim();
     }
-    static String platform(String raw) {
-        if(raw==null) return "Неизвестно";
-        return switch(raw.toUpperCase(Locale.ROOT)) {
-            case "GOOGLE", "ANDROID" -> "Android"; case "IOS" -> "iOS";
-            case "WINDOWS", "WIN32", "UWP", "WINDOWS_PHONE" -> "Windows"; case "OSX", "MACOS" -> "macOS";
-            case "XBOX" -> "Xbox"; case "PLAYSTATION", "PLAYSTATION_4", "PS4" -> "PlayStation";
-            case "NINTENDO", "NX" -> "Switch"; case "AMAZON" -> "Fire"; case "JAVA" -> "Java";
-            default -> "Bedrock";
-        };
-    }
     static String rankColor(String rank) {
         return switch (safe(rank).toLowerCase(Locale.ROOT)) {
             case "князь", "knyaz", "admin", "админ", "владелец", "owner" -> "§c";

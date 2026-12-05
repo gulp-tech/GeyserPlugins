@@ -3,6 +3,7 @@ import java.util.*;
 import org.bukkit.*; import org.bukkit.entity.Player; import org.bukkit.plugin.*; import org.bukkit.scheduler.*;
 import org.geysermc.geyser.*; import org.geysermc.geyser.session.GeyserSession; import org.geysermc.geyser.entity.type.player.PlayerEntity;
 import org.cloudburstmc.protocol.bedrock.packet.SetEntityDataPacket; import org.cloudburstmc.protocol.bedrock.data.entity.EntityDataTypes;
+import org.geysermc.api.util.BedrockPlatform; import org.geysermc.geyser.session.auth.BedrockClientData;
 import net.luckperms.api.*; import net.luckperms.api.model.user.*; import net.luckperms.api.model.group.*;
 public class BridgeTest {
  static class MockPlugin implements Plugin {boolean enabled=true;public boolean isEnabled(){return enabled;}}
@@ -26,6 +27,11 @@ public class BridgeTest {
   s.cache.players.put(target.uuid,entity(2,50));s2.cache.players.put(target.uuid,entity(2,51));
   Bridge bridge=new Bridge(new NametagExtension());bridge.update();
   check(last(s).contains("20 ❤") && last(s).contains("Князь") && last(s).contains("NewNick"),"near and VoidNick");
+  check(last(s).contains("Java"),"non Bedrock player detected via Floodgate");
+  GeyserSession targetSession=new GeyserSession();targetSession.device=BedrockPlatform.IOS;targetSession.clientData=new BedrockClientData();targetSession.clientData.model="iPhone16,2";
+  GeyserImpl.getInstance().sessions.put(target.uuid,targetSession);bridge.update();check(last(s).contains("iPhone"),"target iPhone, not observer device");
+  targetSession.device=BedrockPlatform.GOOGLE;bridge.update();check(last(s).contains("Android"),"target platform update");
+  GeyserImpl.getInstance().sessions.remove(target.uuid);bridge.update();check(last(s).contains("Java"),"Java fallback after session removal");
   check(!last(s2).contains("❤") && last(s2).contains("NewNick"),"independent far viewer");
   target.display="§aOtherNick";bridge.update();check(last(s).contains("OtherNick") && last(s2).contains("OtherNick"),"nickname changed");
   nick.enabled=false;bridge.update();check(last(s).contains("user2") && !last(s).contains("OtherNick"),"fallback without VoidNick");
