@@ -1,0 +1,6 @@
+id: voidpenametag
+name: VoidPENametag
+main: ru.voidpe.nametag.NametagExtension
+version: 0.1.3
+api: 2.11.0
+authors: [VoidPE]
