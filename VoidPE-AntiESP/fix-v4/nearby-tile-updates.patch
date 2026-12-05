@@ -1,0 +1,18 @@
+--- a/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
++++ b/packetevents/src/main/java/games/cubi/raycastedantiesp/packetevents/viewcontrollers/PacketEventsBlockViewController.java
+@@ -162,6 +162,7 @@
+             if (tileEntity) {
+                 boolean visibleIfNew = !tileChecksEnabled || visibleIfNew(key, playerLocation, world);
+                 TrackedTileEntity<?> state = blockView.updateOrInsertTileEntity(world, key, blockID, visibleIfNew);
++                state = ru.voidpe.antiesp.NearbyTileUpdate.allow(state, blockView, key, playerLocation, world);
+                 if (!tileChecksEnabled) {
+                     blockView.recordOutboundTileEntityVisibility(state, true);
+                 } else if (state != null) {
+@@ -275,6 +276,7 @@
+         if (tileEntity) {
+             boolean visibleIfNew = !tileChecksEnabled || visibleIfNew(location, playerData.ownLocation(), world);
+             TrackedTileEntity<?> state = playerData.blockView().updateOrInsertTileEntity(world, location, blockID, visibleIfNew);
++            state = ru.voidpe.antiesp.NearbyTileUpdate.allow(state, playerData.blockView(), location, playerData.ownLocation(), world);
+             if (!tileChecksEnabled) {
+                 playerData.blockView().recordOutboundTileEntityVisibility(state, true);
+             } else if (state != null) {
