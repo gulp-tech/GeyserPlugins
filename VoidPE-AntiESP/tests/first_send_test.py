@@ -45,6 +45,10 @@ public class FirstSendRun {
     if(c.inserted!=(player?1:2))throw new AssertionError("not tracked");
     c=new PacketEntityViewController(); c.playerConfig.active=false; c.entityConfig.active=false;
     eq(c.handleEntitySpawn0(new Object(),player,p,world,0),false,"disabled check");
+    c=new PacketEntityViewController(); c.playerConfig.active=true; c.entityConfig.active=false;
+    boolean independentlyHidden=c.handleEntitySpawn0(new Object(),player,p,world,0);
+    eq(independentlyHidden, player && (patch || d>576),"mob check disabled, player check unchanged");
+    if (!player) eq(c.entity.clientVisible,true,"mob spawn kept client-visible");
    }
    PacketEventsBlockViewController b=new PacketEventsBlockViewController();
    eq(b.visibleIfNew(block,loc,world),!patch && d<=576,"block distance="+d);
