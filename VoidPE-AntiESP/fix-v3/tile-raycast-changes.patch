@@ -1,0 +1,11 @@
+--- a/core/src/main/java/games/cubi/raycastedantiesp/core/engine/AsyncEngine.java
++++ b/core/src/main/java/games/cubi/raycastedantiesp/core/engine/AsyncEngine.java
+@@ -438,7 +438,7 @@
+                 return BlockView.VisibilityResolver.HIDE;
+             }
+             timings.incrementTileRaycasts();
+-            boolean canSee = RaycastUtil.raycastUnrolledAccumulated(tileEntityConfig.getMaxOccludingCount(), tileEntityConfig.alwaysShowRadiusSquared, tileEntityConfig.raycastRadiusSquared, debugParticles, 0, blockView, playerLocation, tileEntityLocation, particleSpawner);
++            boolean canSee = ru.voidpe.antiesp.TileVisibilityRaycast.visible(tileEntityConfig.getMaxOccludingCount(), tileEntityConfig.alwaysShowRadiusSquared, tileEntityConfig.raycastRadiusSquared, debugParticles, 0, blockView, playerLocation, tileEntityLocation, particleSpawner);
+             return canSee ? BlockView.VisibilityResolver.SHOW : BlockView.VisibilityResolver.HIDE;
+         });
+         timings.addTileChecked(checked);

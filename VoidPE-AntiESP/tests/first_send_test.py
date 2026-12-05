@@ -5,7 +5,12 @@ This is not a Paper, PacketEvents, Floodgate or Geyser integration test.
 """
 import pathlib, subprocess, sys, tempfile
 
-java, ecj, asm, original, patched = sys.argv[1:]
+java, ecj, asm, original, patched = sys.argv[1:6]
+# "original" verifies that a later build preserves the original cutoff;
+# the default "patched" verifies v2's stricter cutoff.
+patched_mode = sys.argv[6] if len(sys.argv) > 6 else 'patched'
+if patched_mode not in ('original', 'patched'):
+    raise SystemExit('expected patched mode original or patched')
 files = {
 'games/cubi/locatables/api/Spatial.java': '''package games.cubi.locatables.api; public interface Spatial {}''',
 'games/cubi/locatables/api/Locatable.java': '''package games.cubi.locatables.api; import java.util.UUID; public interface Locatable extends Spatial { UUID world(); double distanceSquared(Spatial s); }''',
@@ -75,6 +80,6 @@ with tempfile.TemporaryDirectory(prefix='first-send-test-') as tmp:
         p=src/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(content)
     sources=[str(p) for p in src.rglob('*.java')]
     subprocess.run([java,'-cp',ecj,'org.eclipse.jdt.internal.compiler.batch.Main','-21','-proc:none','-cp',asm,'-d',str(classes),*sources],check=True)
-    for label,jar in [('original',original),('patched',patched)]:
+    for label,jar in [('original',original),(patched_mode,patched)]:
         subprocess.run([java,'-cp',str(classes)+':'+asm,'TestWeaver',jar,str(classes)],check=True)
         subprocess.run([java,'-Xverify:all','-cp',str(classes),'FirstSendRun',label],check=True)
