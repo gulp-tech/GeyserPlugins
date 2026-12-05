@@ -1,0 +1,297 @@
+menu_title: • Донат-магазин
+open_command:
+  - shop
+  - ushop
+register_command: true
+size: 45
+items:
+  Донат-валюта:
+    slots:
+    - 4
+    material: amethyst_shard
+    display_name: '&x&1&C&A&7&6&9Д&x&2&0&A&9&6&7о&x&2&4&A&B&6&6н&x&2&8&A&D&6&4а&x&2&C&A&F&6&2т&x&3&0&B&1&6&1-&x&3&4&B&3&5&Fв&x&3&8&B&5&5&Eа&x&3&C&B&7&5&Cл&x&4&0&B&8&5&Bю&x&4&3&B&A&5&Aт&x&4&3&B&A&5&Aа'
+    lore:
+      - ''
+      - '&f Осколки можно приобрести в конкретном'
+      - '&f количестве, либо Вы можете испытать'
+      - '&f удачу, купив кейсы с осколками.'
+      - ''
+      - '&#1CA769➥ &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+    click_commands:
+      - '[sound] BLOCK_AMETHYST_BLOCK_CHIME'
+      - '[message] &fПокупать на сайте: &#FBE800https://lavamineanarchy.easydonate.ru/'
+      - '[close]'
+
+  Донат-вещи /uitems:
+    slots:
+    - 10
+    material: NETHERITE_SWORD
+    display_name: '&x&1&C&A&7&6&9Д&x&2&0&A&9&6&7о&x&2&5&A&B&6&5н&x&2&9&A&D&6&3а&x&2&E&B&0&6&2т&x&3&2&B&2&6&0-&x&3&6&B&4&5&Eв&x&3&B&B&6&5&Cе&x&3&F&B&8&5&Bщ&x&4&3&B&A&5&Aи
+      &7/uitems'
+    lore:
+      - ''
+      - '&f Эксклюзивный раздел с самыми'
+      - '&f мощными и ценными предметами'
+      - '&f нашего сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] uitems'
+      - '[close]'
+
+  Магазин за монетки /shop_monetka:
+    slots:
+    - 11
+    material: GOLD_INGOT
+    display_name: '&x&1&C&A&7&6&9М&x&1&E&A&8&6&8а&x&2&1&A&9&6&7г&x&2&3&A&A&6&6а&x&2&6&A&C&6&5з&x&2&8&A&D&6&4и&x&2&B&A&E&6&3н
+      &x&3&0&B&1&6&2з&x&3&3&B&2&6&0а &x&3&8&B&5&5&Eм&x&3&A&B&6&5&Dо&x&3&C&B&7&5&Cн&x&3&F&B&8&5&Bе&x&4&1&B&9&5&Bт&x&4&3&B&A&5&Aк&x&4&3&B&A&5&Aи
+      &7/shop_monetka'
+    lore:
+      - ''
+      - '&f Покупка предметов за обычные'
+      - '&f игровые монетки: броня, оружие,'
+      - '&f ресурсы и многое другое.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] shop_monetka'
+      - '[close]'
+
+  Клинки /klinki:
+    slots:
+    - 12
+    material: DIAMOND_SWORD
+    display_name: '&x&1&C&A&7&6&9К&x&2&3&A&A&6&6л&x&2&B&A&E&6&3и&x&3&3&B&2&6&0н&x&3&B&B&6&5&Cк&x&4&3&B&A&5&Aи
+      &7/klinki'
+    lore:
+      - ''
+      - '&f Смертоносные мечи с уникальными'
+      - '&f способностями для настоящих'
+      - '&f воинов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] klinki'
+      - '[close]'
+
+  Снаряжение /armores:
+    slots:
+    - 13
+    material: NETHERITE_CHESTPLATE
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9С&x&2&0&A&9&6&7н&x&2&4&A&B&6&5а&x&2&8&A&D&6&4р&x&2&C&A&F&6&2я&x&3&0&B&1&6&1ж&x&3&4&B&3&5&Fе&x&3&8&B&5&5&Eн&x&3&C&B&7&5&Cи&x&4&3&B&A&5&Aе
+      &7/armores'
+    lore:
+      - ''
+      - '&f Мощные комплекты брони для'
+      - '&f выживания и PvP-сражений.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] armores'
+      - '[close]'
+
+  Кирки /pickaxes:
+    slots:
+    - 14
+    material: DIAMOND_PICKAXE
+    hide_attributes: true
+    display_name: '&x&1&C&A&7&6&9К&x&2&3&A&A&6&6и&x&2&B&A&E&6&3р&x&3&3&B&2&6&0к&x&3&B&B&6&5&Cи
+      &7/pickaxes'
+    lore:
+      - ''
+      - '&f Лучшие инструменты для'
+      - '&f сверхбыстрой добычи ресурсов.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] pickaxes'
+      - '[close]'
+
+  Зелья /potions:
+    slots:
+    - 15
+    material: POTION
+    hide_effects: true
+    display_name: '&x&1&C&A&7&6&9З&x&2&3&A&A&6&6е&x&2&B&A&E&6&3л&x&3&3&B&2&6&0ь&x&3&B&B&6&5&Cя
+      &7/potions'
+    lore:
+      - ''
+      - '&f Редкие магические эссенции'
+      - '&f и отвары для настоящих алхимиков.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] potions'
+      - '[close]'
+
+  Талисманы /talismanshop:
+    slots:
+    - 16
+    material: TOTEM_OF_UNDYING
+    display_name: '&x&1&C&A&7&6&9Т&x&2&0&A&9&6&7а&x&2&4&A&B&6&5л&x&2&8&A&D&6&4и&x&2&C&A&F&6&2с&x&3&0&B&1&6&1м&x&3&4&B&3&5&Fа&x&3&8&B&5&5&Eн&x&3&C&B&7&5&Cы
+      &7/talismanshop'
+    lore:
+      - ''
+      - '&f Артефакты, дающие пассивные'
+      - '&f эффекты прямо из инвентаря.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] talismanshop'
+      - '[close]'
+
+  Шарики /shars:
+    slots:
+    - 20
+    material: texture-e5e8cc99bb42dda2aafbff457756776b28c8e34ee245cc553d2694e6b04b72
+    display_name: '&x&1&C&A&7&6&9Ш&x&2&1&A&9&6&7а&x&2&6&A&C&6&5р&x&2&B&A&E&6&3и&x&3&0&B&1&6&2к&x&3&5&B&3&6&0и
+      &7/shars'
+    lore:
+      - ''
+      - '&f Особые сферы и шары с'
+      - '&f уникальными механиками.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] sfr'
+
+  Спавнеры /spawners:
+    slots:
+    - 21
+    material: SPAWNER
+    display_name: '&x&1&C&A&7&6&9С&x&2&0&A&9&6&7п&x&2&5&A&B&6&5а&x&2&9&A&D&6&3в&x&2&E&B&0&6&2н&x&3&2&B&2&6&0е&x&3&6&B&4&5&Eр&x&3&B&B&6&5&Cы
+      &7/spawners'
+    lore:
+      - ''
+      - '&f Постройте лучшую ферму для'
+      - '&f пассивного дохода на сервере.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] spawners'
+      - '[close]'
+
+  Стрелы /strely:
+    slots:
+    - 22
+    material: TIPPED_ARROW
+    nbt_int: CustomPotionColor:16711680
+    hide_effects: true
+    display_name: '&x&1&C&A&7&6&9М&x&1&F&A&9&6&7а&x&2&2&A&A&6&6г&x&2&5&A&B&6&5а&x&2&8&A&D&6&4з&x&2&B&A&E&6&3и&x&2&E&B&0&6&2н
+      &x&3&3&B&2&6&0с&x&3&6&B&4&5&Eт&x&3&9&B&5&5&Dр&x&3&D&B&7&5&Cе&x&4&0&B&8&5&Bл&x&4&3&B&A&5&A
+      &7/strely'
+    lore:
+      - ''
+      - '&f Стрелы с разными эффектами:'
+      - '&f яды, замедление, исцеление.'
+      - '&f Идеально для PvP-боёв.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] strely'
+      - '[close]'
+
+  Рюкзаки /backpacks:
+    slots:
+    - 23
+    material: CHEST
+    display_name: '&x&1&C&A&7&6&9Р&x&2&0&A&9&6&7ю&x&2&5&A&B&6&5к&x&2&9&A&D&6&3з&x&2&E&B&0&6&2а&x&3&2&B&2&6&0к&x&3&6&B&4&5&Eи
+      &7/backpacks'
+    lore:
+      - ''
+      - '&f Удобные рюкзаки для хранения'
+      - '&f ресурсов и добытого лута.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] backpacks'
+      - '[close]'
+
+  Обмен валют /exchange:
+    slots:
+    - 24
+    material: GOLD_NUGGET
+    display_name: '&x&1&C&A&7&6&9О&x&2&0&A&9&6&7б&x&2&4&A&B&6&5м&x&2&8&A&D&6&4е&x&2&C&A&F&6&2н
+      &x&3&1&B&1&6&1в&x&3&5&B&3&6&0а&x&3&8&B&5&5&Eл&x&3&C&B&7&5&Cю&x&4&0&B&8&5&Bт
+      &7/exchange'
+    lore:
+      - ''
+      - '&f Обменяйте монеты на осколки'
+      - '&f и наоборот.'
+      - ''
+      - '&7• &f1 осколок = &#00F15E5,000 монет'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] exchange'
+      - '[close]'
+
+  Магазин II /shop2:
+    slots:
+    - 30
+    material: ENDER_CHEST
+    display_name: '&x&1&C&A&7&6&9М&x&2&0&A&9&6&7а&x&2&5&A&B&6&5г&x&2&9&A&D&6&3а&x&2&E&B&0&6&2з&x&3&2&B&2&6&0и&x&3&6&B&4&5&Eн
+      &x&3&B&B&6&5&CI&x&4&3&B&A&5&AI &7/shop2'
+    lore:
+      - ''
+      - '&f Вторая страница магазина:'
+      - '&f прочие донат-предметы, расходники'
+      - '&f и полезные вещи.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[player] shop2'
+      - '[close]'
+
+  Кастомные блоки /custom_blocks:
+    slots:
+    - 32
+    material: TRIAL_SPAWNER
+    display_name: '&#2DB161К&#2CAF5Eа&#2CAD5Cс&#2BAB59т&#2BA957о&#2AA754м&#2AA551н&#29A34Fы&#29A24Cе &#289E47б&#279C44л&#279A42о&#26983Fк&#26963Dи  &7/custom_blocks'
+    lore:
+      - ''
+      - '&f Улучшенные версии стандартных'
+      - '&f блоков с уникальными механиками.'
+      - ''
+      - '&fДоступно:'
+      - '&7• &fКастомные печи'
+      - '&7• &fКастомные воронки'
+      - '&7• &fКастомные зельеварки'
+      - '&7• &fБесконечное топливо'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] custom_blocks'
+      - '[close]'
+
+  Назад /menu:
+    slots:
+    - 40
+    material: ARROW
+    display_name: '&x&1&C&A&7&6&9Н&x&2&3&A&A&6&6а&x&2&B&A&E&6&3з&x&3&3&B&2&6&0а&x&3&B&B&6&5&Cд
+      &7/menu'
+    lore:
+      - ''
+      - '&f Вернуться к списку основных'
+      - '&f разделов сервера.'
+      - ''
+      - '&#1CA769➥ &fНажмите, чтобы открыть.'
+    click_commands:
+      - '[sound] ITEM_BOOK_PAGE_TURN'
+      - '[openguimenu] menu'
+      - '[close]'
