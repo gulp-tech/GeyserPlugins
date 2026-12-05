@@ -1,0 +1,97 @@
+# Geyser-Spigot: настройки для LavaMine
+# Адрес для игроков: 46.174.52.192, порт: 29578.
+# Оставлен режим both: RakNet использует UDP 29578, NetherNet — UDP 19133.
+# Оба UDP-порта должны быть доступны и направлены на этот сервер.
+# Для встроенного signaling нужен TCP 29578; если он занят Java-сервером,
+# Geyser по документации переключается на внешний NXS.
+# Порты, настройки роутера и хостинга сам конфиг открыть не может.
+
+bedrock:
+  address: 0.0.0.0
+  port: 29578
+  webrtc-port: 19133
+  transport: both
+  clone-remote-port: false
+  signaling:
+    mode: builtin
+    advertise-addresses:
+      - '46.174.52.192'
+    stun-discovery: true
+    builtin:
+      https:
+        certificate: ''
+        private-key: ''
+        password: ''
+    nxs:
+      token: ''
+      endpoint: https://agent.warden.cloud
+
+java:
+  auth-type: floodgate
+
+motd:
+  primary-motd: Geyser
+  secondary-motd: Another Geyser server.
+  passthrough-motd: true
+  max-players: 100
+  passthrough-player-counts: true
+  integrated-ping-passthrough: true
+  ping-passthrough-interval: 3
+
+gameplay:
+  server-name: Geyser
+  cooldown-type: crosshair
+  command-suggestions: true
+  show-coordinates: true
+  disable-bedrock-scaffolding: false
+  nether-roof-workaround: false
+  emotes-enabled: true
+  block-legacy-codes: true
+  unusable-space-block: minecraft:barrier
+  enable-custom-content: true
+  force-resource-packs: true
+  enable-integrated-pack: true
+  forward-player-ping: false
+  xbox-achievements-enabled: false
+  max-visible-custom-skulls: 128
+  custom-skull-render-distance: 32
+
+default-locale: system
+log-player-ip-addresses: true
+saved-user-logins:
+  - ThisExampleUsernameShouldBeLongEnoughToNeverBeAnXboxUsername
+  - ThisOtherExampleUsernameShouldAlsoBeLongEnough
+pending-authentication-timeout: 120
+notify-on-new-bedrock-update: true
+
+advanced:
+  cache-images: 0
+  scoreboard-packet-threshold: 20
+  add-team-suggestions: true
+  resource-pack-urls: []
+  floodgate-key-file: key.pem
+  java:
+    use-haproxy-protocol: false
+    use-direct-connection: true
+    disable-compression: true
+  bedrock:
+    broadcast-port: 0
+    compression-level: 6
+    haproxy-protocol-whitelisted-ips: []
+    signaling-trusted-proxies: []
+    webrtc-proxy-protocol-relays: []
+    prefer-signaling-proxy-address: false
+    use-waterdogpe-forwarding: false
+    mtu: 1400
+    # Включена проверка аккаунтов. false разрешён только в защищённой
+    # прокси-схеме и позволяет подделку имён при прямом подключении.
+    validate-bedrock-login: true
+    nethernet-debug: false
+  nxs:
+    assisted-joins: false
+    connection-checks: true
+    location: {}
+    deregister-on-shutdown: false
+
+debug-mode: false
+config-version: 12
