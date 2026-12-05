@@ -1,0 +1,567 @@
+version: "16P"
+
+debug: false
+update-notify: true
+proxy-mode: false
+
+op-protection: true
+
+allowed-operators:
+  - musd348
+  - gulping19999
+
+op-message: "&cЭтот игрок не находится в списке разрешённых операторов!"
+unauthorized-operator-kick-message: "&cВы не можете быть оператором этого сервера!"
+
+pl-message: "Неизвестная команда."
+
+replace-f3-server-brand: false
+f3-server-brand: ""
+
+plugin_channel_hider:
+  enabled: false
+  whitelist:
+    - "minecraft:brand"
+    - "bungeecord:main"
+    - "velocity:main"
+    - "geyserutils:main"
+
+auto_lowercase_base_commands: true
+
+command_spam:
+  amount: 40
+  kick_message: "Вы отправляете команды слишком быстро."
+
+minimessage: false
+
+per_world_group_updates: false
+
+groups:
+
+  default:
+
+    commands:
+
+      # ==========================================
+      # DELUXEMENUS
+      # ==========================================
+      - plugin:deluxemenus
+
+      - menu
+      - events
+      - weeklyreward
+      - cf
+      - sb 
+      # ==========================================
+      # ВАРПЫ
+      # ==========================================
+      - warps
+      - warp
+      - lmac timer
+      - hub
+      - sethome
+      - home 
+      # ==========================================
+      # BATTLEPASS
+      # ==========================================
+      - bp
+      - battlepass
+
+      # ==========================================
+      # ТИТУЛЫ
+      # ==========================================
+      - titul
+      - titles
+      - titul_2024
+
+      # ==========================================
+      # МАГАЗИНЫ
+      # ==========================================
+      - shop
+      - shop2
+      - shopmoney
+      - customshop
+      - privat_shop
+      - miner
+      - buyer
+      - enchants
+      - enchantforge
+      - baryga
+      # ==========================================
+      # ОБМЕННИК
+      # ==========================================
+      - exchange
+
+      # ==========================================
+      # АУКЦИОН
+      # ==========================================
+      - ah
+      - auc
+      - auction
+
+      # ==========================================
+      # РЮКЗАКИ
+      # ==========================================
+      - backpacks
+
+      # ==========================================
+      # ПРЕДМЕТЫ / СНАРЯЖЕНИЕ
+      # ==========================================
+      - armor
+      - arrows
+      - strely
+      - uitems
+      - custom_blocks
+      - pickaxes
+      - potions
+      - spawners
+
+      # ==========================================
+      # УЛУЧШЕНИЯ
+      # ==========================================
+      - sphereupgrade
+      - talismanupgrade
+      - talismanshop
+
+      # ==========================================
+      # РУССКИЕ КОМАНДЫ
+      # ==========================================
+      - яйцатоп
+      - скиллы
+      - монетки
+      - лидеры
+      - кф
+      - дракон
+
+      # ==========================================
+      # ЗАРПЛАТА
+      # ==========================================
+      - zarplata
+      - salary
+      - playersalary
+      - starsalary
+      - meteorsalary
+      - guardiansalary
+      - paladinsalary
+      - neosalary
+      - moonsalary
+      - magistersalary
+      - rocketsalary
+      - ytsalary
+      - ghostsalary
+      # ==========================================
+      # ОПЫТ / НАВЫКИ
+      # ==========================================
+      - xp
+      - skills
+
+      # ==========================================
+      # RTP
+      # ==========================================
+      - rtp
+
+      # ==========================================
+      # КЕЙСЫ / КЛЮЧИ
+      # ==========================================
+      - cases
+      - keys
+
+      # ==========================================
+      # ДОНАТ
+      # ==========================================
+      - donate
+
+      # ==========================================
+      # КИТЫ
+      # ==========================================
+      - kit
+      - kits
+
+      # ==========================================
+      # КЛАНЫ
+      # ==========================================
+      - clans
+      - clan
+      - clanchat
+
+      # ==========================================
+      # КЛИНКИ
+      # ==========================================
+      - klinki
+
+      # ==========================================
+      # СООБЩЕНИЯ
+      # ==========================================
+      - msg
+      - m
+      - msgtoggle
+      - ignore
+
+      # ==========================================
+      # РЫБАЛКА
+      # ==========================================
+      - fisherman
+      - fish
+
+      # ==========================================
+      # ТЕЛЕПОРТАЦИЯ
+      # ==========================================
+      - tpa
+      - tpacancel
+      - tpadeny
+      - tpahere
+      - tpask
+      - tpyes
+      - tpdeny
+
+      # ==========================================
+      # ОБМЕН
+      # ==========================================
+      - soultrade
+
+      # ==========================================
+      # СПАВН
+      # ==========================================
+      - spawn
+
+      # ==========================================
+      # ГРУППЫ
+      # ==========================================
+      - group
+      - links
+      - rules
+      - miner2
+
+      # ==========================================
+      # ПРИВАТЫ
+      # /ps add
+      # /ps remove
+      # /ps list
+      # ==========================================
+      - ps
+
+      # ==========================================
+      # КВЕСТЫ / ТОПЫ
+      # ==========================================
+      - quest
+      - tops
+
+      # ==========================================
+      # ENDER CHEST
+      # ==========================================
+      - ec
+
+      # ==========================================
+      # УТИЛИТЫ
+      # ==========================================
+      - near
+      - hat
+      - craft
+      - iteminfo
+      - loom
+      - ext
+      - clear
+      - heal
+      - feed
+      - ptime
+      - repair
+      - fix
+      - head
+      - stonecutter
+      - invsee
+      - trash
+      - nick
+      - realname
+      - free
+      - fly
+      - anvil
+      - food
+      - baff
+
+      # ==========================================
+      # ОБЪЯВЛЕНИЯ
+      # ==========================================
+      - broadcast
+
+      # ==========================================
+      # СКРЫТЫ ИЗ TAB, НО МОЖНО ВЫПОЛНЯТЬ
+      # ==========================================
+      - event
+      - boss
+      - gladiator
+      - kubikarubika
+      - customize
+      - code
+      - pay
+      - bal
+      - titul_2026
+
+    # ==========================================================
+    # TAB COMPLETION
+    # ==========================================================
+
+    tabcomplete:
+
+      - plugin:deluxemenus
+
+      - menu
+      - events
+      - cf
+      - sb 
+
+      - warps
+      - warp
+      - lmac timer
+      - hub
+
+      - bp
+      - battlepass
+
+      - titul
+      - titles
+      - titul_2024
+
+      - shop
+      - shop2
+      - shopmoney
+      - customshop
+      - privat_shop
+      - miner
+      - buyer
+      - enchants
+      - enchantforge
+      - baryga
+
+      - exchange
+
+      - ah
+      - auc
+      - auction
+
+      - backpacks
+
+      - armor
+      - arrows
+      - strely
+      - uitems
+      - custom_blocks
+      - pickaxes
+      - potions
+      - spawners
+
+      - sphereupgrade
+      - talismanupgrade
+      - talismanshop
+
+      - яйцатоп
+      - скиллы
+      - монетки
+      - лидеры
+      - кф
+      - дракон
+
+      - zarplata
+      - salary
+
+      - xp
+      - skills
+
+      - rtp
+
+      - cases
+      - keys
+
+      - donate
+
+      - kit
+      - kits
+
+      - clans
+      - clan
+      - clanchat
+
+      - klinki
+
+      - msg
+      - m
+      - msgtoggle
+      - ignore
+
+      - fisherman
+      - fish
+
+      - tpa
+      - tpacancel
+      - tpadeny
+      - tpahere
+      - tpask
+      - tpyes
+      - tpdeny
+
+      - soultrade
+
+      - spawn
+
+      - group
+      - links
+      - rules
+
+      - ps
+
+      - quest
+      - tops
+
+      - ec
+
+      - near
+      - hat
+      - craft
+      - iteminfo
+      - loom
+      - ext
+      - clear
+      - heal
+      - feed
+      - ptime
+      - repair
+      - fix
+      - head
+      - stonecutter
+      - invsee
+      - trash
+      - nick
+      - realname
+      - free
+      - fly
+      - anvil
+      - food
+      - weeklyreward
+      - baff
+
+      - broadcast
+
+      - code
+      - pay
+      - bal
+      - miner2
+
+    priority: 0
+
+    blocked-command-message: "Неизвестная команда."
+
+    inherited-groups: []
+
+
+  # ==========================================================
+  # HELPER
+  #
+  # Permission:
+  # plhide.group.helper
+  # ==========================================================
+
+  helper:
+
+    commands:
+      - warn
+      - warnings
+      - mute
+      - unmute
+      - mutes
+      - kick
+      - history
+      - staffchat
+      - sc
+      - seen
+      - watch 
+      - unwatch
+
+    tabcomplete:
+      - warn
+      - warnings
+      - mute
+      - unmute
+      - mutes
+      - kick
+      - history
+      - staffchat
+      - sc
+      - seen
+      - watch 
+      - unwatch
+
+    priority: 5
+
+    blocked-command-message: "Неизвестная команда."
+
+    inherited-groups:
+      - default
+
+
+  # ==========================================================
+  # MODERATOR
+  #
+  # Permission:
+  # plhide.group.moderator
+  # ==========================================================
+
+  moderator:
+
+    commands:
+      - ban
+      - unban
+      - tempban
+      - banlist
+      - ipban
+      - banip
+      - unbanip
+      - tp
+      - tphere
+      - vanish
+      - v
+      - watch 
+      - unwatch
+
+    tabcomplete:
+      - ban
+      - unban
+      - tempban
+      - banlist
+      - ipban
+      - banip
+      - unbanip
+      - tp
+      - tphere
+      - vanish
+      - v
+      - watch 
+      - unwatch
+
+    priority: 10
+
+    blocked-command-message: "Неизвестная команда."
+
+    inherited-groups:
+      - default
+      - helper
+
+
+  # ==========================================================
+  # ПОЛНЫЙ BYPASS
+  #
+  # Permission:
+  # plhide.group.bypass
+  # ==========================================================
+
+  bypass:
+
+    commands:
+      - "*"
+
+    tabcomplete:
+      - "*"
+
+    priority: 20
+
+    blocked-command-message: "Неизвестная команда."
+
+    inherited-groups: []
