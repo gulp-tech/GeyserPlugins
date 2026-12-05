@@ -1,0 +1,511 @@
+commands:
+  # ═══════════════════════════════════════════════════════════════
+  # БЛОКИРОВКА ВСЕХ КОМАНД С ДВОЕТОЧИЕМ (worldedit:pos, minecraft:me и т.д.)
+  # ═══════════════════════════════════════════════════════════════
+  blocksyntax:
+    mode: 'PATTERN'
+    commands:
+      - "\\S*:.*"
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[BLOCK]'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cКоманды с двоеточием запрещены!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать команду с двоеточием &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # СТАНДАРТНЫЕ БЛОКИРОВКИ (pl, ver, help, ?, me, about)
+  # ═══════════════════════════════════════════════════════════════
+  vanilla_commands:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'pl'
+      - 'plugins'
+      - 'ver'
+      - 'version'
+      - 'about'
+      - 'help'
+      - '?'
+      - 'me'
+      - 'bukkit'
+      - 'icanhasbukkit'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.vanilla}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # WORLDEDIT — ВСЕ КОМАНДЫ
+  # ═══════════════════════════════════════════════════════════════
+  worldedit_commands:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      # Позиции и выделение
+      - 'pos1'
+      - 'pos2'
+      - 'pos'
+      - 'hpos1'
+      - 'hpos2'
+      - 'sel'
+      - 'desel'
+      - 'deselect'
+      - 'wand'
+      - 'toggleeditwand'
+      - 'toggleplace'
+      - 'expand'
+      - 'contract'
+      - 'shift'
+      - 'inset'
+      - 'outset'
+      - 'chunk'
+      - 'size'
+      - 'trim'
+      # Буфер обмена
+      - 'copy'
+      - 'cut'
+      - 'paste'
+      - 'rotate'
+      - 'flip'
+      - 'clearclipboard'
+      - 'clearhistory'
+      - 'undo'
+      - 'redo'
+      # Редактирование блоков
+      - 'set'
+      - 'replace'
+      - 'overlay'
+      - 'walls'
+      - 'faces'
+      - 'outline'
+      - 'stack'
+      - 'move'
+      - 'smooth'
+      - 'regen'
+      - 'hollow'
+      - 'fill'
+      - 'fillr'
+      - 'drain'
+      - 'fixwater'
+      - 'fixlava'
+      - 'snow'
+      - 'thaw'
+      - 'ext'
+      - 'extinguish'
+      - 'green'
+      - 'pumpkins'
+      - 'forestgen'
+      - 'tree'
+      - 'butcher'
+      - 'remove'
+      - 'removeabove'
+      - 'removebelow'
+      - 'removenear'
+      - 'replacenear'
+      # Генерация
+      - 'sphere'
+      - 'hsphere'
+      - 'cyl'
+      - 'hcyl'
+      - 'pyramid'
+      - 'hpyramid'
+      - 'cone'
+      - 'line'
+      - 'curve'
+      - 'generate'
+      - 'gen'
+      - 'generatebiome'
+      - 'genbiome'
+      - 'feature'
+      - 'structure'
+      # Кисти и инструменты
+      - 'brush'
+      - 'br'
+      - 'mask'
+      - 'gmask'
+      - 'material'
+      - 'range'
+      - 'tool'
+      - 'none'
+      - 'superpickaxe'
+      - 'sp'
+      - 'farwand'
+      - 'selwand'
+      - 'navwand'
+      - 'floodfill'
+      - 'flood'
+      - 'lrbuild'
+      - 'repl'
+      - 'deltree'
+      - 'cycler'
+      - 'info'
+      - 'tracemask'
+      # Схемы и снапшоты
+      - 'schem'
+      - 'schematic'
+      - 'snap'
+      - 'snapshot'
+      # Информация
+      - 'biomeinfo'
+      - 'biomelist'
+      - 'biomels'
+      - 'chunkinfo'
+      - 'listchunks'
+      - 'delchunks'
+      - 'count'
+      - 'distr'
+      - 'searchitem'
+      - 'search'
+      - 'calculate'
+      - 'calc'
+      - 'eval'
+      - 'center'
+      - 'middle'
+      - 'naturalize'
+      # Навигация
+      - 'ascend'
+      - 'asc'
+      - 'descend'
+      - 'desc'
+      - 'ceil'
+      - 'ceiling'
+      - 'jumpto'
+      - 'j'
+      - 'thru'
+      - 'through'
+      - 'up'
+      - 'unstuck'
+      # Прочее
+      - 'fast'
+      - 'perf'
+      - 'reorder'
+      - 'placement'
+      - 'limit'
+      - 'timeout'
+      - 'watchdog'
+      - 'world'
+      - 'update'
+      - 'restore'
+      - 'drawsel'
+      - 'deform'
+      - 'setbiome'
+      - 'replacebiome'
+      - 'flora'
+      - 'forest'
+      - 'revolve'
+      - 'registry'
+      - 'we'
+      - 'worldedit'
+      - '.s'
+      - 'cs'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.worldedit}'
+      - '[LITE_HIDE] perm={ublocker.bypass.worldedit}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cКоманды WorldEdit недоступны!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать WorldEdit команду &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # WORLDEDIT — КОМАНДЫ С ДВОЙНЫМ СЛЭШЕМ (// pattern)
+  # ═══════════════════════════════════════════════════════════════
+  worldedit_double_slash:
+    mode: 'PATTERN'
+    commands:
+      - "/.*"
+    actions:
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.worldedit}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cКоманды WorldEdit недоступны!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать &8(&4//%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # AUTHME — АДМИН КОМАНДЫ (игроки могут /register, /login и т.д.)
+  # ═══════════════════════════════════════════════════════════════
+  authme_admin:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'authme'
+      - 'authmeregister'
+      - 'authmechangepassword'
+      - 'authmeunregister'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.authme}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать AuthMe админ команду &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # ANTIWORLDDOWNLOADER
+  # ═══════════════════════════════════════════════════════════════
+  antiworlddownloader:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'awd'
+      - 'antiworlddownloader'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.awd}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # VPN-SYSTEM
+  # ═══════════════════════════════════════════════════════════════
+  vpn_system:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'vpn'
+      - 'vpn-system'
+      - 'vpnsystem'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.vpn}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # UNIVERSALBLOCKER (сам плагин)
+  # ═══════════════════════════════════════════════════════════════
+  universalblocker:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'ub'
+      - 'ublocker'
+      - 'universalblocker'
+      - 'universalblockerultimate'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.ub}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # UBROADCAST — ВСЕ КОМАНДЫ РАССЫЛКИ
+  # ═══════════════════════════════════════════════════════════════
+  ubroadcast:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'ubc'
+      - 'ubroadcast'
+      - 'bc'
+      - 'bca'
+      - 'bcatoggle'
+      - 'bcp'
+      - 'bcptoggle'
+      - 'bcr'
+      - 'bcrtoggle'
+      - 'bctoggle'
+      - 'broadcast'
+      - 'broadcasta'
+      - 'broadcastp'
+      - 'broadcastr'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.broadcast}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # TRADESYSTEM — АДМИН (игрокам /trade и /tradelog остаются)
+  # ═══════════════════════════════════════════════════════════════
+  tradesystem_admin:
+    mode: 'STRING'
+    block_aliases: false
+    whitelist_mode: false
+    commands:
+      - 'tradesystem'
+      - 'ts'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.tradesystem}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # EXECUTABLEITEMS — ВСЕ КОМАНДЫ
+  # ═══════════════════════════════════════════════════════════════
+  executableitems:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'executableitems'
+      - 'ei'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.ei}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # ITEMEDIT
+  # ═══════════════════════════════════════════════════════════════
+  itemedit:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'itemedit'
+      - 'ie'
+      - 'iedit'
+      - 'ieditor'
+      - 'itemeditor'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.itemedit}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # HEADDATABASE
+  # ═══════════════════════════════════════════════════════════════
+  headdatabase:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'headdatabase'
+      - 'hdb'
+      - 'heads'
+      - 'hd'
+      - 'head'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.hdb}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # PLAYERPOINTS — АДМИН КОМАНДЫ
+  # (игрокам /points balance, /points pay остаются доступны)
+  # ═══════════════════════════════════════════════════════════════
+  playerpoints_admin:
+    mode: 'STRING'
+    block_aliases: false
+    whitelist_mode: false
+    commands:
+      - 'playerpoints'
+      - 'pp'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.pp}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # PLACEHOLDERAPI
+  # ═══════════════════════════════════════════════════════════════
+  placeholderapi:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'placeholderapi'
+      - 'papi'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.papi}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # LUCKPERMS — ВСЕ КОМАНДЫ
+  # ═══════════════════════════════════════════════════════════════
+  luckperms:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'lp'
+      - 'luckperms'
+      - 'perm'
+      - 'perms'
+      - 'permission'
+      - 'permissions'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.lp}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # OP / DEOP / STOP / RELOAD
+  # ═══════════════════════════════════════════════════════════════
+  server_admin:
+    mode: 'STRING'
+    block_aliases: true
+    whitelist_mode: false
+    commands:
+      - 'op'
+      - 'deop'
+      - 'stop'
+      - 'restart'
+      - 'reload'
+      - 'rl'
+      - 'save-all'
+      - 'save-on'
+      - 'save-off'
+    actions:
+      - '[HIDE]'
+      - '[BLOCK_TAB_COMPLETE]'
+      - '[LITE_BLOCK] perm={ublocker.bypass.server}'
+      - '[MESSAGE] &7&l(&c&l!&7&l) &cЭта команда недоступна!'
+      - '[SOUND] ENTITY_ITEM_BREAK;1.0;1.0'
+      - '[NOTIFY] &7&l(&c&l!&7&l) &cИгрок &3%player% &cпопытался использовать серверную команду &8(&4%cmd%&8)! perm={ublocker.notify.commands}'
+
+  # ═══════════════════════════════════════════════════════════════
+  # ПРИМЕР БЛОКИРОВКИ ПО МИРУ (можешь удалить если не нужно)
+  # ═══════════════════════════════════════════════════════════════
+  # condition_example:
+  #   mode: 'STRING'
+  #   commands:
+  #     - "someblockedcommand"
+  #   conditions:
+  #     - '[WORLD] == world_nether'
+  #   actions:
+  #     - '[LITE_BLOCK] perm={ublocker.bypass.nether}'
+  #     - '[MESSAGE] &cКоманда в этом мире заблокирована!'
